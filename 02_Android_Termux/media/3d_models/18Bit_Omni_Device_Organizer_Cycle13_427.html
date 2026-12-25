@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>18-Bit Omni Device Organizer &amp; State Encoder/Decoder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared semantic tokens */
+      --positive: var(--data-3);
+      --warning: var(--data-1);
+      --focus: var(--primary);
+
+      /* Type scale: Focused Tool */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Observatory Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+    }
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    /* Constants Strip */
+    .constants-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .constant-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Typography helpers */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .mono-value {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .hero-figure {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-compact {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 0.15rem var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Form Controls & Buttons */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: 2.25rem;
+    }
+    .text-input:hover, .select-input:hover {
+      border-color: var(--tertiary);
+    }
+    .text-input:focus-visible, .select-input:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Inline status banner */
+    .status-banner {
+      display: none;
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border: var(--hairline);
+    }
+    .status-banner.visible { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+    .status-banner.info { background: var(--sky-tint); color: var(--tertiary); border-color: color-mix(in srgb, var(--tertiary) 35%, transparent); }
+    .status-banner.success { background: var(--mint-tint); color: var(--positive); border-color: color-mix(in srgb, var(--positive) 35%, transparent); }
+    .status-banner.error { background: var(--error-tint); color: var(--error); border-color: color-mix(in srgb, var(--error) 45%, transparent); }
+
+    /* Workbench Layout */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .output-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* 18-Bit Interactive Bitfield */
+    .bitfield-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bit-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .bit-group {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bit-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .bit-btn {
+      min-height: 44px;
+      min-width: 0;
+      padding: 4px 2px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bit-btn:hover {
+      border-color: var(--tertiary);
+    }
+    .bit-btn.is-one {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .bit-idx {
+      font-size: 0.625rem;
+      color: var(--on-surface-variant);
+      opacity: 0.85;
+    }
+
+    /* Preset Chips & Char Stream */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .chip-btn.active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .char-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .char-cell {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 4px 8px;
+      display: grid;
+      justify-items: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+    .char-cell .ch {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .char-cell .cd {
+      color: var(--on-surface-variant);
+      font-size: 0.6875rem;
+    }
+
+    /* 8-Direction Compass Section */
+    .compass-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .viz-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+    }
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table.omni-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.omni-table th {
+      text-align: left;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm);
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+    table.omni-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    table.omni-table th.num,
+    table.omni-table td.num {
+      text-align: right;
+    }
+    table.omni-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.omni-table tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+    table.omni-table tbody tr.row-active {
+      background: var(--brass-tint);
+    }
+    table.omni-table tbody tr.row-reset td {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Organizer Sheets (Primary Devices, Sheet 1, Sheet 2) */
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .sheet-column {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .endpoint-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .endpoint-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .endpoint-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .endpoint-card.active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+    .endpoint-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .endpoint-name {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .endpoint-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .endpoint-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cycle 13 Simulator */
+    .cycle-controls-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .range-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .cycle-viz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* 4:2:7 26-Letter Lookup */
+    .partition-bar {
+      display: grid;
+      grid-template-columns: 4fr 2fr 7fr;
+      gap: 4px;
+      margin-bottom: var(--space-md);
+    }
+    .partition-seg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--hairline);
+    }
+    .seg-4 { background: var(--brass-tint); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .seg-2 { background: var(--sky-tint); color: var(--tertiary); border-color: color-mix(in srgb, var(--tertiary) 40%, transparent); }
+    .seg-7 { background: var(--mint-tint); color: var(--positive); border-color: color-mix(in srgb, var(--positive) 40%, transparent); }
+
+    .alphabet-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(92px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .letter-tile {
+      min-height: 76px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .letter-tile:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .letter-tile.active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+    .letter-tile.tier-4 { border-left: 3px solid var(--data-1); }
+    .letter-tile.tier-2 { border-left: 3px solid var(--data-2); }
+    .letter-tile.tier-7 { border-left: 3px solid var(--data-3); }
+    .letter-pair {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .letter-codes {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Custom Roster row */
+    .custom-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .bit-groups { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive mobile adjustments */
+    @media (max-width: 960px) {
+      .workbench-grid,
+      .compass-grid,
+      .alphabet-layout,
+      .cycle-controls-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-inner {
+        padding: 0 var(--space-md);
+      }
+      .panel, .sheet-column {
+        padding: var(--space-md);
+      }
+      .bit-groups {
+        grid-template-columns: 1fr;
+      }
+      .partition-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">00_e0_Origin &harr; 08_Diagrams &middot; 18-Bit Register Telemetry &amp; Bidirectional Closure</p>
+      <h1 class="title">18-Bit Omni Device <em>Organizer</em> &amp; State Decoder</h1>
+      <p class="hero-lede">
+        Deterministic center-out-and-return register workbench over modulus 2<sup>18</sup> = 262,144 and midpoint 2<sup>17</sup> = 131,072. Encodes device identifiers, host/storage endpoints, and arbitrary ASCII strings onto the inverted 8.25 &times; 11 plane with a +5.145&deg; ecliptic 3D lift, two&rsquo;s-complement 8-direction closure, 12-cycle radial contraction into <code>EXACT_e0_RESET (r = 0)</code>, and a 4:2:7 alphabet lookup across all 26 letters.
+      </p>
+      <div class="constants-strip">
+        <div class="constant-tile">
+          <span class="mono-label">18-Bit Modulus / Mask</span>
+          <span class="hero-figure">262,144</span>
+          <span class="coord-label">0x40000 &middot; Mask 0x3FFFF</span>
+        </div>
+        <div class="constant-tile">
+          <span class="mono-label">Unsigned Midpoint (2^17)</span>
+          <span class="hero-figure">131,072</span>
+          <span class="coord-label">0x20000 &middot; Pivot e_0</span>
+        </div>
+        <div class="constant-tile">
+          <span class="mono-label">Ecliptic 3D Lift (&phi;)</span>
+          <span class="hero-figure">+5.145&deg;</span>
+          <span class="coord-label">0.089797 rad &middot; sin &phi; = 0.089677</span>
+        </div>
+        <div class="constant-tile">
+          <span class="mono-label">Cycle 13 &amp; 4:2:7 Base</span>
+          <span class="hero-figure">0.5 + 12 + 0.5</span>
+          <span class="coord-label">13.0 Cycles &middot; 4+2+7 = 13 &rarr; 26</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: INTERACTIVE ENCODER / DECODER WORKBENCH -->
+    <section aria-labelledby="sec-workbench">
+      <div class="section-header">
+        <div>
+          <span class="coord-label">Section 01 &middot; Encoder &amp; Two&rsquo;s-Complement / 8-Direction Decoder</span>
+          <h2 class="section-title" id="sec-workbench">Live 18-Bit Register <em>Transfiguration</em> Workbench</h2>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-active" id="mode-text-btn" onclick="setEncoderMode('text')">Text / Token Mode</button>
+          <button type="button" class="btn" id="mode-reg-btn" onclick="setEncoderMode('register')">Integer / Hex Mode</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- INPUTS PANEL -->
+        <div class="panel card-wrapper">
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group" style="flex: 1 1 260px;" id="text-input-group">
+              <label class="field-label" for="token-input">Input Token, Device, or Endpoint String</label>
+              <input class="text-input" id="token-input" type="text" value="windows surface0143" oninput="handleTextInput(this.value)">
+            </div>
+            <div class="field-group" style="flex: 1 1 260px; display: none;" id="reg-input-group">
+              <label class="field-label" for="reg-input">18-Bit Register (Decimal 0–262143 or 0xHex)</label>
+              <input class="text-input" id="reg-input" type="text" value="1756" oninput="handleRegisterInput(this.value)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="pinCurrentEntry()">Pin to Roster</button>
+            <button type="button" class="btn" onclick="exportActiveCsv()">Export CSV</button>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <span class="field-label">Quick Presets &amp; Organized Reference Anchors</span>
+            <div class="preset-strip" id="preset-strip"></div>
+          </div>
+
+          <!-- 18-Bit Interactive Bitfield -->
+          <div class="bitfield-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="field-label">Interactive 18-Bit Register Bitfield (b17 &hellip; b0 &middot; Click any bit to toggle)</span>
+              <span class="badge" id="bitfield-octal-badge">Octal: 003334</span>
+            </div>
+            <div class="bit-groups" id="bit-groups"></div>
+          </div>
+
+          <div class="status-banner" id="workbench-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- LIVE OUTPUTS PANEL (LEAD WITH RESULT) -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="coord-label" id="active-label-readout">ACTIVE TOKEN: windows surface0143</span>
+            <span class="badge badge-mint" id="closure-badge">CLOSURE &Delta; = 0 &middot; VERIFIED</span>
+          </div>
+
+          <div class="output-kpi-grid" style="margin-bottom: var(--space-md);">
+            <div class="kpi-card">
+              <span class="mono-label">18-Bit Register (v)</span>
+              <span class="hero-figure" id="out-dec">1,756</span>
+              <span class="mono-value" id="out-hex-bin">0x006DC &middot; Mod 262,144</span>
+              <span class="coord-label" id="out-mid-delta">&Delta; from 2^17: -129,316</span>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">Two&rsquo;s Complement (-v)</span>
+              <span class="hero-figure" id="out-twos">260,388</span>
+              <span class="mono-value" id="out-twos-hex">0x3F924 &middot; (2^18 &minus; v)</span>
+              <span class="badge badge-mint" style="justify-self: start;" id="out-closure-eq">(v + -v) &amp; 0x3FFFF = 0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">+5.145&deg; 3D Lift (&theta; = 0)</span>
+              <span class="hero-figure" id="out-lift-z">+157.47</span>
+              <span class="mono-value" id="out-lift-xyz">(-1748.93, 0.00, +157.47)</span>
+              <span class="coord-label" id="out-planar-xy">Planar 8.25&times;11: (-1756.00, 0.00)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">Bitwise &amp; Parity Gate</span>
+              <span class="hero-figure" id="out-popcount">6 bits</span>
+              <span class="mono-value" id="out-xor-and">XOR: 0x10 (16) &middot; AND: 0x00 (0)</span>
+              <span class="coord-label" id="out-mod256">Mod 256 Carry: 220 (0xDC)</span>
+            </div>
+          </div>
+
+          <div class="observation-well" style="margin-bottom: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); gap: var(--space-sm);">
+              <span class="mono-label">18-Bit Binary Word (b17 &rarr; b0) &amp; Symmetric Mirror</span>
+              <span class="mono-label" id="out-char-count">19 chars</span>
+            </div>
+            <div class="mono-value" id="out-bin18-line" style="font-size: 0.9375rem; word-break: break-all;">000000 000110 110111 00</div>
+          </div>
+
+          <div id="char-stream-wrap">
+            <span class="field-label" style="margin-bottom: var(--space-xs);">Character ASCII &Sigma;_s Decomposition</span>
+            <div class="char-stream" id="char-stream"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-DIRECTION COMPASS & DECODER TABLE -->
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div>
+            <span class="coord-label">8-Direction Compass Decoder &middot; 45&deg; (&pi;/4) Phase Lattice</span>
+            <h3 class="section-title" style="font-size: var(--subhead-size); margin-top: 2px;">Outbound (+1) &harr; Two&rsquo;s-Complement Return (-1) Vector Projection</h3>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-compact btn-active" id="dir-outbound-btn" onclick="setCompassPolarity(1)">Outbound (+1: v)</button>
+            <button type="button" class="btn btn-compact" id="dir-return-btn" onclick="setCompassPolarity(-1)">Return (-1: -v)</button>
+          </div>
+        </div>
+
+        <div class="compass-grid">
+          <div class="viz-well" id="compass-viz-container">
+            <svg id="compass-svg" class="viz-svg" viewBox="0 0 320 320" role="img" aria-label="8-Direction Compass Vector Projection"></svg>
+          </div>
+          <div class="table-scroll">
+            <table class="omni-table">
+              <thead>
+                <tr>
+                  <th>Dir</th>
+                  <th class="num">Angle</th>
+                  <th class="num">Phase &theta; (rad)</th>
+                  <th class="num">sin(&theta;)</th>
+                  <th class="num">Planar (X, Y) 8.25&times;11</th>
+                  <th class="num">3D Lift (X, Y, Z) +5.145&deg;</th>
+                  <th class="num">Closure</th>
+                </tr>
+              </thead>
+              <tbody id="compass-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ORGANIZED DEVICE & ENDPOINT SHEETS -->
+    <section aria-labelledby="sec-organizer">
+      <div class="section-header">
+        <div>
+          <span class="coord-label">Section 02 &middot; Organized Device Topology &amp; Endpoint Registry</span>
+          <h2 class="section-title" id="sec-organizer">Primary Devices, <em>Sheet 1</em> Hosts &amp; <em>Sheet 2</em> Modules</h2>
+        </div>
+        <span class="badge badge-brass" id="grand-total-badge">9 Anchors &middot; &Sigma; = 13,312 (0x03400)</span>
+      </div>
+
+      <div class="sheets-grid">
+        <!-- Primary Devices -->
+        <div class="sheet-column">
+          <div class="sheet-head">
+            <div>
+              <span class="coord-label">Primary Hardware Tier</span>
+              <h3 class="section-title" style="font-size: var(--subhead-size);">3 Organized Primary Devices</h3>
+            </div>
+            <span class="badge badge-brass">&Sigma; = 4,579</span>
+          </div>
+          <div class="endpoint-list" id="primary-devices-list"></div>
+        </div>
+
+        <!-- Sheet 1 Host Endpoints -->
+        <div class="sheet-column">
+          <div class="sheet-head">
+            <div>
+              <span class="coord-label">Sheet 1 &middot; Network &amp; Execution</span>
+              <h3 class="section-title" style="font-size: var(--subhead-size);">Host Endpoints</h3>
+            </div>
+            <span class="badge">&Sigma; = 3,510</span>
+          </div>
+          <div class="endpoint-list" id="sheet1-list"></div>
+        </div>
+
+        <!-- Sheet 2 Storage/Module Endpoints -->
+        <div class="sheet-column">
+          <div class="sheet-head">
+            <div>
+              <span class="coord-label">Sheet 2 &middot; Runtime &amp; Persistence</span>
+              <h3 class="section-title" style="font-size: var(--subhead-size);">Storage &amp; Module Endpoints</h3>
+            </div>
+            <span class="badge badge-mint">&Sigma; = 5,223</span>
+          </div>
+          <div class="endpoint-list" id="sheet2-list"></div>
+        </div>
+      </div>
+
+      <!-- Pinned Custom Roster (State-Persisted) -->
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">Saved Workspace Entries</span>
+            <h3 class="section-title" style="font-size: var(--subhead-size);">Custom Pinned Devices &amp; Tokens</h3>
+          </div>
+          <button type="button" class="btn btn-compact btn-danger" id="clear-custom-btn" onclick="clearCustomEntries(this)">Clear Custom Roster</button>
+        </div>
+        <div id="custom-roster-container" class="endpoint-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 12-CYCLE RADIAL CONTRACTION (CYCLE 13 = 0.5 + 12 + 0.5) -->
+    <section aria-labelledby="sec-cycles">
+      <div class="section-header">
+        <div>
+          <span class="coord-label">Section 03 &middot; Cycle 13 = 0.5 + 12 + 0.5 Convergence</span>
+          <h2 class="section-title" id="sec-cycles">12-Cycle Radial <em>Contraction</em> to EXACT_e0_RESET (r = 0)</h2>
+        </div>
+        <span class="badge badge-mint" id="cycle-active-badge">Cycle 0.0 &middot; r = 1,756</span>
+      </div>
+
+      <div class="panel">
+        <div class="cycle-controls-bar">
+          <div class="field-group">
+            <label class="field-label" for="cycle-slider">Cycle 13 Phase Scrubber (0.0 Entry &rarr; 0.5 Peak &rarr; 12 Contraction Steps &rarr; 13.0 EXACT_e0_RESET)</label>
+            <input class="range-slider" id="cycle-slider" type="range" min="0" max="13" step="1" value="0" oninput="handleCycleSlider(this.value)">
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn" onclick="stepCycle(-1)">Prev</button>
+            <button type="button" class="btn btn-primary" id="play-cycle-btn" onclick="toggleCyclePlayback()">Play Contraction</button>
+            <button type="button" class="btn" onclick="stepCycle(1)">Next</button>
+            <button type="button" class="btn" onclick="setCycleIndex(13)">Jump to e0 Reset</button>
+          </div>
+        </div>
+
+        <div class="cycle-viz-grid">
+          <div class="viz-well" id="spiral-viz-container">
+            <svg id="spiral-svg" class="viz-svg" viewBox="0 0 360 320" role="img" aria-label="12-Cycle Radial Contraction Spiral"></svg>
+          </div>
+          <div class="viz-well" id="lift-decay-container">
+            <svg id="lift-decay-svg" class="viz-svg" viewBox="0 0 420 320" role="img" aria-label="Cycle 13 Radius and +5.145 Degree Z-Lift Decay Profile"></svg>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="omni-table">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Cycle Metric</th>
+                <th class="num">Radius (r)</th>
+                <th class="num">18-Bit Hex</th>
+                <th class="num">Phase &theta;</th>
+                <th class="num">+5.145&deg; Lift Z</th>
+                <th>State Gate</th>
+              </tr>
+            </thead>
+            <tbody id="cycle-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE 4:2:7 LOOKUP ACROSS ALL 26 LETTERS -->
+    <section aria-labelledby="sec-alphabet">
+      <div class="section-header">
+        <div>
+          <span class="coord-label">Section 04 &middot; 4:2:7 Partition &amp; 26-Letter Alphabet Matrix</span>
+          <h2 class="section-title" id="sec-alphabet">Interactive <em>4:2:7</em> Lookup (A–Z / a–z)</h2>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-compact btn-active" id="part-macro-btn" onclick="setPartitionMode('macro')">Macro 8 : 4 : 14</button>
+          <button type="button" class="btn btn-compact" id="part-bilateral-btn" onclick="setPartitionMode('bilateral')">Bilateral 4:2:7 &times; 2</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="partition-bar" id="partition-bar"></div>
+
+        <div class="controls-row" style="margin-bottom: var(--space-md); justify-content: space-between;">
+          <div class="field-group" style="flex: 1 1 220px; max-width: 320px;">
+            <label class="field-label" for="letter-search">Filter Letter, ASCII Code, or Hex</label>
+            <input class="text-input" id="letter-search" type="text" placeholder="e.g. A, 97, 0x41" oninput="handleLetterSearch(this.value)">
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-compact btn-active" id="tier-all-btn" onclick="setTierFilter('all')">All (26)</button>
+            <button type="button" class="btn btn-compact" id="tier-4-btn" onclick="setTierFilter('4')">Tier 4</button>
+            <button type="button" class="btn btn-compact" id="tier-2-btn" onclick="setTierFilter('2')">Tier 2</button>
+            <button type="button" class="btn btn-compact" id="tier-7-btn" onclick="setTierFilter('7')">Tier 7</button>
+          </div>
+        </div>
+
+        <div class="alphabet-layout">
+          <div class="letter-grid" id="letter-grid"></div>
+
+          <div class="panel-compact" id="letter-inspector">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); gap: var(--space-sm);">
+              <span class="coord-label" id="insp-tier-label">TIER 4 &middot; INDEX 1 / 26</span>
+              <button type="button" class="btn btn-compact btn-primary" onclick="appendSelectedLetter()">Append to Encoder</button>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-md);">
+              <span class="title" style="font-size: 2.5rem;" id="insp-glyphs">A / a</span>
+              <span class="mono-value" id="insp-delta">Case Delta: +32 (0x00020)</span>
+            </div>
+            <div class="output-kpi-grid">
+              <div class="observation-well">
+                <span class="mono-label">Uppercase (A–Z)</span>
+                <div class="mono-value" id="insp-upper-dec" style="margin-top: 4px;">Dec: 65 &middot; 0x00041</div>
+                <div class="mono-value" id="insp-upper-bin" style="font-size: 0.75rem; color: var(--on-surface-variant);">000000000001000001</div>
+                <div class="coord-label" id="insp-upper-twos" style="margin-top: 4px;">-v: 262,079 (0x3FFBF)</div>
+                <div class="mono-value" id="insp-upper-z" style="font-size: 0.75rem; color: var(--tertiary);">+5.145&deg; Z: +5.8290</div>
+              </div>
+              <div class="observation-well">
+                <span class="mono-label">Lowercase (a–z)</span>
+                <div class="mono-value" id="insp-lower-dec" style="margin-top: 4px;">Dec: 97 &middot; 0x00061</div>
+                <div class="mono-value" id="insp-lower-bin" style="font-size: 0.75rem; color: var(--on-surface-variant);">000000000001100001</div>
+                <div class="coord-label" id="insp-lower-twos" style="margin-top: 4px;">-v: 262,047 (0x3FF9F)</div>
+                <div class="mono-value" id="insp-lower-z" style="font-size: 0.75rem; color: var(--tertiary);">+5.145&deg; Z: +8.6987</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p style="margin: 0;">
+        Grounded in the GenesisAI Omni-Directional Architecture (<code>00_e0_Origin</code> &harr; <code>08_Diagrams</code>), 18-bit register arithmetic (<code>reg18_omni.ps1</code>, modulus 2<sup>18</sup> = 262,144, midpoint 2<sup>17</sup> = 131,072), +5.145&deg; ecliptic volumetric lift on the inverted 8.25 &times; 11 frame, Cycle 13 radial contraction (<code>0.5 + 12 + 0.5</code>) to <code>EXACT_e0_RESET (r = 0)</code>, and the 4:2:7 twenty-six-letter partition.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const MOD18 = 262144;
+    const MASK18 = 0x3FFFF;
+    const MID18 = 131072;
+    const PHI_DEG = 5.145;
+    const PHI_RAD = (PHI_DEG * Math.PI) / 180.0;
+    const COS_PHI = Math.cos(PHI_RAD);
+    const SIN_PHI = Math.sin(PHI_RAD);
+    const ASPECT = 11.0 / 8.25;
+
+    const ORGANIZED_ITEMS = [
+      { id: `dev-surface`, group: `primary`, name: `windows surface0143`, expected: 1756, role: `Primary Host Workstation` },
+      { id: `dev-aiv`, group: `primary`, name: `windows aiv150ivvi`, expected: 1727, role: `Primary Omni Node` },
+      { id: `dev-this`, group: `primary`, name: `this device`, expected: 1096, role: `Active Local Endpoint` },
+      { id: `s1-com`, group: `sheet1`, name: `com.genesisai`, expected: 1317, role: `Android Package Root` },
+      { id: `s1-local`, group: `sheet1`, name: `localhost:8787`, expected: 1249, role: `Local Gemini Proxy Port` },
+      { id: `s1-scripts`, group: `sheet1`, name: `09_Scripts`, expected: 944, role: `Omni Runner Directory` },
+      { id: `s2-proxy`, group: `sheet2`, name: `proxy.mjs`, expected: 954, role: `Node HTTPS Proxy Module` },
+      { id: `s2-jni`, group: `sheet2`, name: `libgenesis_jni.so`, expected: 1749, role: `Fortran 2018 Shared Library` },
+      { id: `s2-root`, group: `sheet2`, name: `GenesisAI_Transfiguration`, expected: 2520, role: `Ring 00–08 Storage Root` }
+    ];
+
+    const EXTRA_PRESETS = [
+      { label: `7333 (e_0 Lock)`, mode: `register`, value: `7333` },
+      { label: `36666 (73332/2)`, mode: `register`, value: `36666` },
+      { label: `131130 (2^17+58)`, mode: `register`, value: `131130` },
+      { label: `143000 (0143x1k)`, mode: `register`, value: `143000` },
+      { label: `AIV150IVVI`, mode: `text`, value: `AIV150IVVI` },
+      { label: `ZION`, mode: `text`, value: `ZION` }
+    ];
+
+    const DIRECTIONS = [
+      { idx: 0, label: `E (0 deg)`, deg: 0, rad: 0 },
+      { idx: 1, label: `NE (45 deg)`, deg: 45, rad: Math.PI / 4 },
+      { idx: 2, label: `N (90 deg)`, deg: 90, rad: Math.PI / 2 },
+      { idx: 3, label: `NW (135 deg)`, deg: 135, rad: (3 * Math.PI) / 4 },
+      { idx: 4, label: `W (180 deg / 3:14)`, deg: 180, rad: Math.PI },
+      { idx: 5, label: `SW (225 deg)`, deg: 225, rad: (5 * Math.PI) / 4 },
+      { idx: 6, label: `S (270 deg)`, deg: 270, rad: (3 * Math.PI) / 2 },
+      { idx: 7, label: `SE (315 deg)`, deg: 315, rad: (7 * Math.PI) / 4 }
+    ];
+
+    let appState = {
+      mode: `text`,
+      textInput: `windows surface0143`,
+      regValue: 1756,
+      compassPolarity: 1,
+      selectedDir: 0,
+      cycleIdx: 0,
+      partitionMode: `macro`,
+      tierFilter: `all`,
+      letterSearch: ``,
+      selectedLetterIdx: 0,
+      customEntries: []
+    };
+
+    let cycleTimer = null;
+    let statusTimer = null;
+
+    function encodeAscii(str) {
+      let sum = 0;
+      let xorVal = 0;
+      let andVal = str.length > 0 ? 0xFF : 0;
+      const chars = [];
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        sum += code;
+        xorVal ^= code;
+        andVal &= (code & 0xFF);
+        chars.push({ ch: str[i], code: code });
+      }
+      return {
+        rawSum: sum,
+        masked: sum & MASK18,
+        xorVal: xorVal,
+        andVal: andVal,
+        mod256: sum % 256,
+        chars: chars
+      };
+    }
+
+    function fmtHex18(n) {
+      const v = (n & MASK18) >>> 0;
+      return `0x` + v.toString(16).toUpperCase().padStart(5, `0`);
+    }
+
+    function fmtBin18(n) {
+      const v = (n & MASK18) >>> 0;
+      return v.toString(2).padStart(18, `0`);
+    }
+
+    function fmtBin18Grouped(n) {
+      const b = fmtBin18(n);
+      return `${b.slice(0, 6)} ${b.slice(6, 12)} ${b.slice(12, 18)}`;
+    }
+
+    function fmtOct18(n) {
+      const v = (n & MASK18) >>> 0;
+      return v.toString(8).padStart(6, `0`);
+    }
+
+    function popcount18(n) {
+      let v = (n & MASK18) >>> 0;
+      let count = 0;
+      while (v > 0) {
+        count += (v & 1);
+        v >>>= 1;
+      }
+      return count;
+    }
+
+    function compute18Bit(val) {
+      const v = (Math.floor(val) & MASK18) >>> 0;
+      const twos = (MOD18 - v) & MASK18;
+      const closure = (v + twos) & MASK18;
+      const midDelta = v - MID18;
+      const mirror18 = (MID18 - midDelta) & MASK18;
+      const liftX0 = -v * COS_PHI;
+      const liftY0 = 0;
+      const liftZ0 = v * SIN_PHI;
+      return {
+        v: v,
+        twos: twos,
+        closure: closure,
+        midDelta: midDelta,
+        mirror18: mirror18,
+        hex: fmtHex18(v),
+        twosHex: fmtHex18(twos),
+        bin: fmtBin18(v),
+        binGrouped: fmtBin18Grouped(v),
+        octal: fmtOct18(v),
+        popcount: popcount18(v),
+        liftX0: liftX0,
+        liftY0: liftY0,
+        liftZ0: liftZ0,
+        planarX0: -v,
+        planarY0: 0
+      };
+    }
+
+    function getActiveRegisterValue() {
+      if (appState.mode === `text`) {
+        return encodeAscii(appState.textInput).masked;
+      }
+      return (appState.regValue & MASK18) >>> 0;
+    }
+
+    function showStatus(msg, type) {
+      const el = document.getElementById(`workbench-status`);
+      if (!el) return;
+      el.className = `status-banner visible ${type || `info`}`;
+      el.textContent = msg;
+      if (statusTimer) clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () {
+        el.className = `status-banner`;
+      }, 3600);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          mode: appState.mode,
+          textInput: appState.textInput,
+          regValue: appState.regValue,
+          compassPolarity: appState.compassPolarity,
+          selectedDir: appState.selectedDir,
+          cycleIdx: appState.cycleIdx,
+          partitionMode: appState.partitionMode,
+          tierFilter: appState.tierFilter,
+          letterSearch: appState.letterSearch,
+          selectedLetterIdx: appState.selectedLetterIdx,
+          customEntries: appState.customEntries.slice(0, 25)
+        });
+      } catch (e) {
+        // Ignore persistence errors in offline preview
+      }
+    }
+
+    function setEncoderMode(mode) {
+      appState.mode = mode === `register` ? `register` : `text`;
+      const textBtn = document.getElementById(`mode-text-btn`);
+      const regBtn = document.getElementById(`mode-reg-btn`);
+      const textGroup = document.getElementById(`text-input-group`);
+      const regGroup = document.getElementById(`reg-input-group`);
+      const charWrap = document.getElementById(`char-stream-wrap`);
+
+      if (textBtn) textBtn.classList.toggle(`btn-active`, appState.mode === `text`);
+      if (regBtn) regBtn.classList.toggle(`btn-active`, appState.mode === `register`);
+      if (textGroup) textGroup.style.display = appState.mode === `text` ? `grid` : `none`;
+      if (regGroup) regGroup.style.display = appState.mode === `register` ? `grid` : `none`;
+      if (charWrap) charWrap.style.display = appState.mode === `text` ? `block` : `none`;
+
+      if (appState.mode === `register`) {
+        const regInput = document.getElementById(`reg-input`);
+        if (regInput) regInput.value = String(appState.regValue);
+      } else {
+        const tokInput = document.getElementById(`token-input`);
+        if (tokInput) tokInput.value = appState.textInput;
+      }
+
+      renderAllDynamic();
+      persistState();
+    }
+
+    function handleTextInput(val) {
+      appState.textInput = val;
+      appState.regValue = encodeAscii(val).masked;
+      renderAllDynamic();
+      persistState();
+    }
+
+    function handleRegisterInput(val) {
+      const trimmed = val.trim();
+      if (trimmed === ``) {
+        appState.regValue = 0;
+        renderAllDynamic();
+        persistState();
+        return;
+      }
+      let parsed = NaN;
+      if (/^0x[0-9a-f]+$/i.test(trimmed)) {
+        parsed = parseInt(trimmed, 16);
+      } else if (/^-?\d+$/.test(trimmed)) {
+        parsed = parseInt(trimmed, 10);
+      }
+      if (isNaN(parsed)) {
+        showStatus(`Invalid register format. Enter decimal (0–262143) or hex (e.g. 0x22E98).`, `error`);
+        return;
+      }
+      appState.regValue = ((parsed % MOD18) + MOD18) % MOD18;
+      renderAllDynamic();
+      persistState();
+    }
+
+    function loadPresetItem(mode, value) {
+      if (mode === `text`) {
+        appState.textInput = value;
+        appState.regValue = encodeAscii(value).masked;
+        setEncoderMode(`text`);
+      } else {
+        appState.regValue = parseInt(value, 10) & MASK18;
+        setEncoderMode(`register`);
+      }
+      showStatus(`Loaded anchor: ${value}`, `info`);
+    }
+
+    function toggleBit(bitPos) {
+      const current = getActiveRegisterValue();
+      const next = (current ^ (1 << bitPos)) & MASK18;
+      appState.regValue = next;
+      if (appState.mode !== `register`) {
+        setEncoderMode(`register`);
+      } else {
+        const regInput = document.getElementById(`reg-input`);
+        if (regInput) regInput.value = String(next);
+        renderAllDynamic();
+        persistState();
+      }
+    }
+
+    function setCompassPolarity(pol) {
+      appState.compassPolarity = pol === -1 ? -1 : 1;
+      const outBtn = document.getElementById(`dir-outbound-btn`);
+      const retBtn = document.getElementById(`dir-return-btn`);
+      if (outBtn) outBtn.classList.toggle(`btn-active`, appState.compassPolarity === 1);
+      if (retBtn) retBtn.classList.toggle(`btn-active`, appState.compassPolarity === -1);
+      renderCompassSection();
+      persistState();
+    }
+
+    function selectDirection(idx) {
+      appState.selectedDir = idx;
+      renderCompassSection();
+      persistState();
+    }
+
+    function renderPresets() {
+      const strip = document.getElementById(`preset-strip`);
+      if (!strip) return;
+      strip.innerHTML = ``;
+      const activeText = appState.textInput;
+      const activeReg = getActiveRegisterValue();
+
+      ORGANIZED_ITEMS.forEach(function (item) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `chip-btn`;
+        if (appState.mode === `text` && activeText === item.name) btn.classList.add(`active`);
+        btn.textContent = `${item.name} (${item.expected})`;
+        btn.onclick = function () { loadPresetItem(`text`, item.name); };
+        strip.appendChild(btn);
+      });
+
+      EXTRA_PRESETS.forEach(function (p) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `chip-btn`;
+        if (p.mode === `text` && appState.mode === `text` && activeText === p.value) btn.classList.add(`active`);
+        if (p.mode === `register` && appState.mode === `register` && activeReg === Number(p.value)) btn.classList.add(`active`);
+        btn.textContent = p.label;
+        btn.onclick = function () { loadPresetItem(p.mode, p.value); };
+        strip.appendChild(btn);
+      });
+    }
+
+    function renderBitfield(val) {
+      const container = document.getElementById(`bit-groups`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      const octalBadge = document.getElementById(`bitfield-octal-badge`);
+      if (octalBadge) octalBadge.textContent = `Octal: ${fmtOct18(val)}`;
+
+      const ranges = [
+        { label: `High Bits b17..b12`, start: 17, end: 12 },
+        { label: `Mid Bits b11..b6`, start: 11, end: 6 },
+        { label: `Low Bits b5..b0`, start: 5, end: 0 }
+      ];
+
+      ranges.forEach(function (grp) {
+        const box = document.createElement(`div`);
+        box.className = `bit-group`;
+
+        const lbl = document.createElement(`span`);
+        lbl.className = `bit-idx`;
+        lbl.textContent = grp.label;
+        box.appendChild(lbl);
+
+        const row = document.createElement(`div`);
+        row.className = `bit-row`;
+
+        for (let b = grp.start; b >= grp.end; b--) {
+          const isSet = ((val >>> b) & 1) === 1;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `bit-btn` + (isSet ? ` is-one` : ``);
+          btn.setAttribute(`aria-label`, `Bit ${b}: ${isSet ? 1 : 0}`);
+          btn.setAttribute(`aria-pressed`, isSet ? `true` : `false`);
+
+          const bitVal = document.createElement(`span`);
+          bitVal.textContent = isSet ? `1` : `0`;
+          const bitIdx = document.createElement(`span`);
+          bitIdx.className = `bit-idx`;
+          bitIdx.textContent = `b${b}`;
+
+          btn.appendChild(bitVal);
+          btn.appendChild(bitIdx);
+          (function (bitIndex) {
+            btn.onclick = function () { toggleBit(bitIndex); };
+          })(b);
+          row.appendChild(btn);
+        }
+
+        box.appendChild(row);
+        container.appendChild(box);
+      });
+    }
+
+    function renderWorkbenchOutputs() {
+      const val = getActiveRegisterValue();
+      const info = compute18Bit(val);
+      const asciiInfo = appState.mode === `text`
+        ? encodeAscii(appState.textInput)
+        : { rawSum: val, masked: val, xorVal: val & 0xFF, andVal: val & 0xFF, mod256: val % 256, chars: [] };
+
+      const activeLbl = document.getElementById(`active-label-readout`);
+      if (activeLbl) {
+        activeLbl.textContent = appState.mode === `text`
+          ? `ACTIVE TOKEN: ${appState.textInput || `(empty)`}`
+          : `ACTIVE REGISTER: ${info.v.toLocaleString()} (${info.hex})`;
+      }
+
+      const outDec = document.getElementById(`out-dec`);
+      if (outDec) outDec.textContent = info.v.toLocaleString();
+
+      const outHexBin = document.getElementById(`out-hex-bin`);
+      if (outHexBin) outHexBin.textContent = `${info.hex} · Mod 262,144`;
+
+      const outMidDelta = document.getElementById(`out-mid-delta`);
+      if (outMidDelta) {
+        const sign = info.midDelta >= 0 ? `+` : ``;
+        outMidDelta.textContent = `Delta from 2^17: ${sign}${info.midDelta.toLocaleString()}`;
+      }
+
+      const outTwos = document.getElementById(`out-twos`);
+      if (outTwos) outTwos.textContent = info.twos.toLocaleString();
+
+      const outTwosHex = document.getElementById(`out-twos-hex`);
+      if (outTwosHex) outTwosHex.textContent = `${info.twosHex} · (2^18 - v)`;
+
+      const outClosEq = document.getElementById(`out-closure-eq`);
+      if (outClosEq) outClosEq.textContent = `(v + -v) & 0x3FFFF = ${info.closure}`;
+
+      const outLiftZ = document.getElementById(`out-lift-z`);
+      if (outLiftZ) outLiftZ.textContent = `+${info.liftZ0.toFixed(2)}`;
+
+      const outLiftXyz = document.getElementById(`out-lift-xyz`);
+      if (outLiftXyz) outLiftXyz.textContent = `(${info.liftX0.toFixed(2)}, 0.00, +${info.liftZ0.toFixed(2)})`;
+
+      const outPlanar = document.getElementById(`out-planar-xy`);
+      if (outPlanar) outPlanar.textContent = `Planar 8.25x11: (${info.planarX0.toFixed(2)}, 0.00)`;
+
+      const outPop = document.getElementById(`out-popcount`);
+      if (outPop) outPop.textContent = `${info.popcount} / 18 bits`;
+
+      const outXorAnd = document.getElementById(`out-xor-and`);
+      if (outXorAnd) outXorAnd.textContent = `XOR: 0x${asciiInfo.xorVal.toString(16).toUpperCase().padStart(2, `0`)} (${asciiInfo.xorVal}) · AND: 0x${asciiInfo.andVal.toString(16).toUpperCase().padStart(2, `0`)} (${asciiInfo.andVal})`;
+
+      const outMod256 = document.getElementById(`out-mod256`);
+      if (outMod256) outMod256.textContent = `Mod 256 Carry: ${asciiInfo.mod256} (0x${asciiInfo.mod256.toString(16).toUpperCase().padStart(2, `0`)})`;
+
+      const outBinLine = document.getElementById(`out-bin18-line`);
+      if (outBinLine) outBinLine.textContent = `${info.binGrouped}  |  Mirror: ${fmtHex18(info.mirror18)}`;
+
+      const outCount = document.getElementById(`out-char-count`);
+      if (outCount) {
+        outCount.textContent = appState.mode === `text`
+          ? `${asciiInfo.chars.length} chars · Sum ${asciiInfo.rawSum.toLocaleString()}`
+          : `18-Bit Integer`;
+      }
+
+      const streamEl = document.getElementById(`char-stream`);
+      if (streamEl && appState.mode === `text`) {
+        streamEl.innerHTML = ``;
+        if (asciiInfo.chars.length === 0) {
+          const empty = document.createElement(`span`);
+          empty.className = `mono-label`;
+          empty.textContent = `Type characters above to inspect ASCII code points.`;
+          streamEl.appendChild(empty);
+        } else {
+          asciiInfo.chars.forEach(function (c) {
+            const cell = document.createElement(`div`);
+            cell.className = `char-cell`;
+            const glyph = document.createElement(`span`);
+            glyph.className = `ch`;
+            glyph.textContent = c.ch === ` ` ? `SPC` : c.ch;
+            const cd = document.createElement(`span`);
+            cd.className = `cd`;
+            cd.textContent = `${c.code}`;
+            cell.appendChild(glyph);
+            cell.appendChild(cd);
+            streamEl.appendChild(cell);
+          });
+        }
+      }
+
+      renderBitfield(info.v);
+      renderPresets();
+    }
+
+    function renderCompassSection() {
+      const val = getActiveRegisterValue();
+      const info = compute18Bit(val);
+      const r = appState.compassPolarity === 1 ? info.v : info.twos;
+      const tbody = document.getElementById(`compass-tbody`);
+      const svg = document.getElementById(`compass-svg`);
+
+      if (tbody) {
+        tbody.innerHTML = ``;
+        DIRECTIONS.forEach(function (d) {
+          const sinT = Math.sin(d.rad);
+          const cosT = Math.cos(d.rad);
+          const px = -r * cosT;
+          const py = -r * sinT * ASPECT;
+          const lx = -r * COS_PHI * cosT;
+          const ly = -r * COS_PHI * sinT;
+          const lz = r * SIN_PHI;
+
+          const tr = document.createElement(`tr`);
+          if (appState.selectedDir === d.idx) tr.classList.add(`row-active`);
+          tr.onclick = function () { selectDirection(d.idx); };
+
+          tr.innerHTML = `
+            <td>${d.label}</td>
+            <td class="num">${d.deg}&deg;</td>
+            <td class="num">${d.rad.toFixed(4)}</td>
+            <td class="num">${sinT.toFixed(4)}</td>
+            <td class="num">(${px.toFixed(1)}, ${py.toFixed(1)})</td>
+            <td class="num">(${lx.toFixed(1)}, ${ly.toFixed(1)}, +${lz.toFixed(1)})</td>
+            <td class="num"><span class="badge badge-mint">&Delta; = 0</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (svg) {
+        const cx = 160;
+        const cy = 160;
+        const maxR = 112;
+        let markup = ``;
+        // Concentric reference rings
+        [36, 74, 112].forEach(function (rad) {
+          markup += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />`;
+        });
+        // 3:14 equatorial horizon line (0 - 180 deg)
+        markup += `<line x1="${cx - maxR - 14}" y1="${cy}" x2="${cx + maxR + 14}" y2="${cy}" stroke="var(--data-1)" stroke-width="1.2" opacity="0.55" />`;
+        // Polar axis (90 - 270 deg)
+        markup += `<line x1="${cx}" y1="${cy - maxR - 14}" x2="${cx}" y2="${cy + maxR + 14}" stroke="var(--data-2)" stroke-width="1.2" opacity="0.45" />`;
+
+        // 8 direction spokes and nodes
+        DIRECTIONS.forEach(function (d) {
+          const isSel = appState.selectedDir === d.idx;
+          const x = cx + maxR * Math.cos(d.rad);
+          const y = cy - maxR * Math.sin(d.rad);
+          const lx = cx + (maxR + 22) * Math.cos(d.rad);
+          const ly = cy - (maxR + 22) * Math.sin(d.rad);
+          const strokeCol = appState.compassPolarity === 1 ? `var(--data-1)` : `var(--data-2)`;
+
+          markup += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${isSel ? strokeCol : `var(--outline)`}" stroke-width="${isSel ? `2.5` : `1`}" />`;
+          markup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? `7` : `4.5`}" fill="${isSel ? strokeCol : `var(--surface-container-high)`}" stroke="${strokeCol}" stroke-width="1.5" style="cursor:pointer" onclick="selectDirection(${d.idx})" />`;
+          markup += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="${isSel ? `var(--on-surface)` : `var(--on-surface-variant)`}" font-family="var(--font-label)" font-size="10">${d.deg}&deg;</text>`;
+        });
+
+        // Origin e_0 center marker
+        markup += `<circle cx="${cx}" cy="${cy}" r="14" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="1.5" />`;
+        markup += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="10" font-weight="600">e_0</text>`;
+        svg.innerHTML = markup;
+      }
+    }
+
+    function renderSheetsSection() {
+      const activeText = appState.mode === `text` ? appState.textInput : ``;
+      const lists = {
+        primary: document.getElementById(`primary-devices-list`),
+        sheet1: document.getElementById(`sheet1-list`),
+        sheet2: document.getElementById(`sheet2-list`)
+      };
+
+      Object.keys(lists).forEach(function (k) {
+        if (lists[k]) lists[k].innerHTML = ``;
+      });
+
+      ORGANIZED_ITEMS.forEach(function (item) {
+        const target = lists[item.group];
+        if (!target) return;
+        const enc = encodeAscii(item.name);
+        const info = compute18Bit(enc.masked);
+        const isActive = activeText === item.name;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `endpoint-card` + (isActive ? ` active` : ``);
+        btn.onclick = function () { loadPresetItem(`text`, item.name); };
+
+        btn.innerHTML = `
+          <div class="endpoint-top">
+            <span class="endpoint-name">${item.name}</span>
+            <span class="endpoint-val">${info.v} (${info.hex})</span>
+          </div>
+          <div class="endpoint-meta">
+            <span>${item.role}</span>
+            <span>-v: ${info.twosHex}</span>
+            <span>+5.145&deg; Z: +${info.liftZ0.toFixed(2)}</span>
+          </div>
+        `;
+        target.appendChild(btn);
+      });
+
+      renderCustomRoster();
+    }
+
+    function pinCurrentEntry() {
+      const val = getActiveRegisterValue();
+      const label = appState.mode === `text`
+        ? (appState.textInput.trim() || `Empty Token`)
+        : `Register ${val}`;
+      const exists = appState.customEntries.some(function (e) {
+        return e.label === label && e.val === val && e.mode === appState.mode;
+      });
+      if (exists) {
+        showStatus(`"${label}" is already pinned in your custom roster.`, `info`);
+        return;
+      }
+      appState.customEntries.unshift({
+        id: `c-${Date.now()}`,
+        label: label,
+        val: val,
+        mode: appState.mode
+      });
+      renderCustomRoster();
+      persistState();
+      showStatus(`Pinned "${label}" (${fmtHex18(val)}) to custom roster.`, `success`);
+    }
+
+    function removeCustomEntry(idx) {
+      appState.customEntries.splice(idx, 1);
+      renderCustomRoster();
+      persistState();
+    }
+
+    function clearCustomEntries(btn) {
+      if (appState.customEntries.length === 0) {
+        showStatus(`Custom roster is already empty.`, `info`);
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm`;
+        setTimeout(function () {
+          btn.dataset.armed = `false`;
+          btn.textContent = `Clear Custom Roster`;
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Clear Custom Roster`;
+      appState.customEntries = [];
+      renderCustomRoster();
+      persistState();
+      showStatus(`Custom roster cleared.`, `info`);
+    }
+
+    function renderCustomRoster() {
+      const container = document.getElementById(`custom-roster-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      if (appState.customEntries.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `observation-well`;
+        empty.innerHTML = `<span class="mono-label">No custom pinned entries yet.</span> <span style="color: var(--on-surface-variant); margin-left: var(--space-sm);">Encode any token or register above and click <strong>Pin to Roster</strong> to save it across sessions.</span>`;
+        container.appendChild(empty);
+        return;
+      }
+
+      appState.customEntries.forEach(function (entry, idx) {
+        const info = compute18Bit(entry.val);
+        const row = document.createElement(`div`);
+        row.className = `custom-item-row`;
+
+        const left = document.createElement(`div`);
+        left.style.display = `grid`;
+        left.style.gap = `2px`;
+        const lblSpan = document.createElement(`span`);
+        lblSpan.className = `mono-value`;
+        lblSpan.style.fontWeight = `600`;
+        lblSpan.textContent = entry.label;
+        const metaSpan = document.createElement(`span`);
+        metaSpan.className = `mono-label`;
+        metaSpan.textContent = `${info.v.toLocaleString()} · ${info.hex} · -v ${info.twosHex} · Z +${info.liftZ0.toFixed(2)}`;
+        left.appendChild(lblSpan);
+        left.appendChild(metaSpan);
+
+        const actions = document.createElement(`div`);
+        actions.className = `controls-row`;
+
+        const loadBtn = document.createElement(`button`);
+        loadBtn.type = `button`;
+        loadBtn.className = `btn btn-compact`;
+        loadBtn.textContent = `Load`;
+        loadBtn.onclick = function () {
+          loadPresetItem(entry.mode, entry.mode === `text` ? entry.label : String(entry.val));
+        };
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `btn btn-compact btn-danger`;
+        delBtn.textContent = `Remove`;
+        delBtn.onclick = function () { removeCustomEntry(idx); };
+
+        actions.appendChild(loadBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(left);
+        row.appendChild(actions);
+        container.appendChild(row);
+      });
+    }
+
+    function buildCycle13Data(r0) {
+      // Cycle 13 = 0.5 (Entry) + 12 (Radial Contraction) + 0.5 (Closing Reset)
+      const steps = [];
+      // Index 0: Entry +0.5 phase launch
+      steps.push({
+        idx: 0,
+        stage: `0.5 Entry`,
+        cycleVal: `0.5`,
+        r: r0,
+        thetaDeg: 180,
+        thetaRad: Math.PI,
+        gate: `OUTBOUND_PEAK (+0.5)`
+      });
+      // Indices 1..12: 12 radial contraction cycles
+      for (let c = 1; c <= 12; c++) {
+        const frac = (12 - c) / 12;
+        const rc = Math.round(r0 * frac);
+        const deg = 180 + c * 30;
+        const rad = (deg * Math.PI) / 180;
+        steps.push({
+          idx: c,
+          stage: `Cycle ${c}`,
+          cycleVal: `${(0.5 + c).toFixed(1)}`,
+          r: rc,
+          thetaDeg: deg % 360,
+          thetaRad: rad,
+          gate: c < 12 ? `CONTRACTION_${c}/12` : `RADIAL_CONVERGE_0`
+        });
+      }
+      // Index 13: Closing +0.5 half-turn -> EXACT_e0_RESET (r = 0)
+      steps.push({
+        idx: 13,
+        stage: `13.0 Exit (+0.5)`,
+        cycleVal: `13.0`,
+        r: 0,
+        thetaDeg: 0,
+        thetaRad: 2 * Math.PI,
+        gate: `EXACT_e0_RESET (r=0)`
+      });
+      return steps;
+    }
+
+    function handleCycleSlider(val) {
+      appState.cycleIdx = Math.max(0, Math.min(13, parseInt(val, 10) || 0));
+      renderCycleSection();
+      persistState();
+    }
+
+    function setCycleIndex(idx) {
+      appState.cycleIdx = Math.max(0, Math.min(13, idx));
+      const slider = document.getElementById(`cycle-slider`);
+      if (slider) slider.value = String(appState.cycleIdx);
+      renderCycleSection();
+      persistState();
+    }
+
+    function stepCycle(delta) {
+      setCycleIndex((appState.cycleIdx + delta + 14) % 14);
+    }
+
+    function toggleCyclePlayback() {
+      const btn = document.getElementById(`play-cycle-btn`);
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+        if (btn) btn.textContent = `Play Contraction`;
+        return;
+      }
+      if (btn) btn.textContent = `Pause Contraction`;
+      cycleTimer = setInterval(function () {
+        const next = (appState.cycleIdx + 1) % 14;
+        setCycleIndex(next);
+        if (next === 13) {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+          if (btn) btn.textContent = `Play Contraction`;
+        }
+      }, 450);
+    }
+
+    function renderCycleSection() {
+      const r0 = getActiveRegisterValue();
+      const steps = buildCycle13Data(r0);
+      const cur = steps[appState.cycleIdx] || steps[0];
+
+      const slider = document.getElementById(`cycle-slider`);
+      if (slider) slider.value = String(appState.cycleIdx);
+
+      const badge = document.getElementById(`cycle-active-badge`);
+      if (badge) {
+        badge.textContent = `${cur.stage} · r = ${cur.r.toLocaleString()} · ${cur.gate}`;
+        badge.className = cur.idx === 13 ? `badge badge-mint` : `badge badge-brass`;
+      }
+
+      const tbody = document.getElementById(`cycle-tbody`);
+      if (tbody) {
+        tbody.innerHTML = ``;
+        steps.forEach(function (s) {
+          const lz = s.r * SIN_PHI;
+          const tr = document.createElement(`tr`);
+          if (s.idx === appState.cycleIdx) tr.classList.add(`row-active`);
+          if (s.idx === 13) tr.classList.add(`row-reset`);
+          tr.onclick = function () { setCycleIndex(s.idx); };
+          tr.innerHTML = `
+            <td>${s.stage}</td>
+            <td>${s.cycleVal} / 13.0</td>
+            <td class="num">${s.r.toLocaleString()}</td>
+            <td class="num">${fmtHex18(s.r)}</td>
+            <td class="num">${s.thetaDeg}&deg; (${s.thetaRad.toFixed(3)})</td>
+            <td class="num">+${lz.toFixed(3)}</td>
+            <td>${s.gate}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render Spiral Contraction SVG
+      const spiralSvg = document.getElementById(`spiral-svg`);
+      if (spiralSvg) {
+        const cx = 180;
+        const cy = 160;
+        const maxPx = 122;
+        const denom = r0 > 0 ? r0 : 1;
+        let sm = ``;
+        [0.25, 0.5, 0.75, 1.0].forEach(function (f) {
+          sm += `<circle cx="${cx}" cy="${cy}" r="${(maxPx * f).toFixed(1)}" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />`;
+        });
+        sm += `<line x1="${cx - maxPx - 14}" y1="${cy}" x2="${cx + maxPx + 14}" y2="${cy}" stroke="var(--outline)" stroke-width="1" />`;
+        sm += `<line x1="${cx}" y1="${cy - maxPx - 14}" x2="${cx}" y2="${cy + maxPx + 14}" stroke="var(--outline)" stroke-width="1" />`;
+
+        let pathPts = ``;
+        steps.forEach(function (s, i) {
+          const radPx = (s.r / denom) * maxPx;
+          const x = cx + radPx * Math.cos(s.thetaRad);
+          const y = cy - radPx * Math.sin(s.thetaRad);
+          pathPts += (i === 0 ? `M` : `L`) + `${x.toFixed(1)},${y.toFixed(1)} `;
+        });
+        sm += `<path d="${pathPts}" fill="none" stroke="var(--data-2)" stroke-width="1.8" opacity="0.85" />`;
+
+        steps.forEach(function (s) {
+          const radPx = (s.r / denom) * maxPx;
+          const x = cx + radPx * Math.cos(s.thetaRad);
+          const y = cy - radPx * Math.sin(s.thetaRad);
+          const isCur = s.idx === appState.cycleIdx;
+          const fill = s.idx === 13 ? `var(--data-3)` : (isCur ? `var(--data-1)` : `var(--surface-container-high)`);
+          const stroke = s.idx === 13 ? `var(--data-3)` : `var(--data-1)`;
+          sm += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isCur ? `6.5` : `3.5`}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" style="cursor:pointer" onclick="setCycleIndex(${s.idx})" />`;
+        });
+
+        sm += `<text x="14" y="22" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">12-CYCLE SPIRAL CONTRACTION</text>`;
+        sm += `<text x="${cx}" y="${cy + maxPx + 28}" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">Origin (0,0,0) = EXACT_e0_RESET</text>`;
+        spiralSvg.innerHTML = sm;
+      }
+
+      // Render +5.145 deg 3D Lift Decay Chart SVG
+      const decaySvg = document.getElementById(`lift-decay-svg`);
+      if (decaySvg) {
+        const padL = 56;
+        const padR = 20;
+        const padT = 36;
+        const padB = 42;
+        const w = 420 - padL - padR;
+        const h = 320 - padT - padB;
+        const denom = r0 > 0 ? r0 : 1;
+
+        let dm = ``;
+        // Gridlines
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(function (f) {
+          const y = padT + h * (1 - f);
+          const lbl = Math.round(r0 * f);
+          dm += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + w}" y2="${y.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" />`;
+          dm += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${lbl}</text>`;
+        });
+
+        let areaPts = `M${padL},${padT + h} `;
+        let linePts = ``;
+        let liftPts = ``;
+
+        steps.forEach(function (s, i) {
+          const x = padL + (i / 13) * w;
+          const yR = padT + h * (1 - s.r / denom);
+          // Scale Z lift visually against r0 * sin(phi) normalized or relative
+          const yZ = padT + h * (1 - (s.r * SIN_PHI) / denom);
+          areaPts += `L${x.toFixed(1)},${yR.toFixed(1)} `;
+          linePts += (i === 0 ? `M` : `L`) + `${x.toFixed(1)},${yR.toFixed(1)} `;
+          liftPts += (i === 0 ? `M` : `L`) + `${x.toFixed(1)},${yZ.toFixed(1)} `;
+        });
+        areaPts += `L${padL + w},${padT + h} Z`;
+
+        dm += `<path d="${areaPts}" fill="var(--brass-tint)" />`;
+        dm += `<path d="${linePts}" fill="none" stroke="var(--data-1)" stroke-width="2" />`;
+        dm += `<path d="${liftPts}" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 2" />`;
+
+        steps.forEach(function (s, i) {
+          const x = padL + (i / 13) * w;
+          const yR = padT + h * (1 - s.r / denom);
+          const isCur = s.idx === appState.cycleIdx;
+          if (isCur || s.idx === 0 || s.idx === 13) {
+            dm += `<circle cx="${x.toFixed(1)}" cy="${yR.toFixed(1)}" r="${isCur ? `6` : `4`}" fill="${s.idx === 13 ? `var(--data-3)` : `var(--data-1)`}" />`;
+          }
+          if (i % 3 === 0 || i === 13) {
+            dm += `<text x="${x.toFixed(1)}" y="${padT + h + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${s.idx === 0 ? `0.5` : (s.idx === 13 ? `13` : s.idx)}</text>`;
+          }
+        });
+
+        dm += `<text x="${padL}" y="20" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">RADIUS r (SOLID) &amp; +5.145&deg; Z-LIFT (DASHED)</text>`;
+        dm += `<text x="${padL + w / 2}" y="${padT + h + 34}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Cycle 13 Progression (0.5 + 12 + 0.5)</text>`;
+        decaySvg.innerHTML = dm;
+      }
+    }
+
+    function getAlphabetPartitionInfo(idx0) {
+      // idx0 is 0..25
+      if (appState.partitionMode === `macro`) {
+        // 2 * (4 : 2 : 7) = 8 : 4 : 14 -> A-H (0..7), I-L (8..11), M-Z (12..25)
+        if (idx0 < 8) return { tier: `4`, label: `Macro Tier 4 (8 letters: A–H)` };
+        if (idx0 < 12) return { tier: `2`, label: `Macro Tier 2 (4 letters: I–L)` };
+        return { tier: `7`, label: `Macro Tier 7 (14 letters: M–Z)` };
+      } else {
+        // Bilateral Half-Fold: A-M (0..12) [4:2:7] and N-Z (13..25) [4:2:7]
+        const local = idx0 % 13;
+        const half = idx0 < 13 ? `First Half A–M` : `Second Half N–Z`;
+        if (local < 4) return { tier: `4`, label: `${half} · Tier 4` };
+        if (local < 6) return { tier: `2`, label: `${half} · Tier 2` };
+        return { tier: `7`, label: `${half} · Tier 7` };
+      }
+    }
+
+    function setPartitionMode(mode) {
+      appState.partitionMode = mode === `bilateral` ? `bilateral` : `macro`;
+      const mBtn = document.getElementById(`part-macro-btn`);
+      const bBtn = document.getElementById(`part-bilateral-btn`);
+      if (mBtn) mBtn.classList.toggle(`btn-active`, appState.partitionMode === `macro`);
+      if (bBtn) bBtn.classList.toggle(`btn-active`, appState.partitionMode === `bilateral`);
+      renderAlphabetSection();
+      persistState();
+    }
+
+    function setTierFilter(tier) {
+      appState.tierFilter = tier;
+      [`all`, `4`, `2`, `7`].forEach(function (t) {
+        const b = document.getElementById(`tier-${t}-btn`);
+        if (b) b.classList.toggle(`btn-active`, appState.tierFilter === t);
+      });
+      renderAlphabetSection();
+      persistState();
+    }
+
+    function handleLetterSearch(val) {
+      appState.letterSearch = val;
+      renderAlphabetSection();
+      persistState();
+    }
+
+    function selectLetter(idx0) {
+      appState.selectedLetterIdx = Math.max(0, Math.min(25, idx0));
+      renderAlphabetSection();
+      persistState();
+    }
+
+    function appendSelectedLetter() {
+      const upper = String.fromCharCode(65 + appState.selectedLetterIdx);
+      const lower = String.fromCharCode(97 + appState.selectedLetterIdx);
+      appState.textInput = `${appState.textInput}${lower}`;
+      appState.regValue = encodeAscii(appState.textInput).masked;
+      setEncoderMode(`text`);
+      showStatus(`Appended "${lower}" (${upper}/${lower}) to active token.`, `success`);
+    }
+
+    function renderAlphabetSection() {
+      const bar = document.getElementById(`partition-bar`);
+      if (bar) {
+        if (appState.partitionMode === `macro`) {
+          bar.innerHTML = `
+            <div class="partition-seg seg-4"><span>Tier 4 (8 Letters)</span><span>A–H / a–h</span></div>
+            <div class="partition-seg seg-2"><span>Tier 2 (4)</span><span>I–L / i–l</span></div>
+            <div class="partition-seg seg-7"><span>Tier 7 (14 Letters)</span><span>M–Z / m–z</span></div>
+          `;
+        } else {
+          bar.innerHTML = `
+            <div class="partition-seg seg-4"><span>Tier 4 (4+4 = 8)</span><span>A–D &amp; N–Q</span></div>
+            <div class="partition-seg seg-2"><span>Tier 2 (2+2 = 4)</span><span>E–F &amp; R–S</span></div>
+            <div class="partition-seg seg-7"><span>Tier 7 (7+7 = 14)</span><span>G–M &amp; T–Z</span></div>
+          `;
+        }
+      }
+
+      const grid = document.getElementById(`letter-grid`);
+      const q = appState.letterSearch.trim().toLowerCase();
+      if (grid) {
+        grid.innerHTML = ``;
+        let shown = 0;
+        for (let i = 0; i < 26; i++) {
+          const uc = 65 + i;
+          const lc = 97 + i;
+          const uChar = String.fromCharCode(uc);
+          const lChar = String.fromCharCode(lc);
+          const pInfo = getAlphabetPartitionInfo(i);
+
+          if (appState.tierFilter !== `all` && pInfo.tier !== appState.tierFilter) continue;
+          if (q !== ``) {
+            const hay = `${uChar} ${lChar} ${uc} ${lc} ${fmtHex18(uc)} ${fmtHex18(lc)}`.toLowerCase();
+            if (!hay.includes(q)) continue;
+          }
+
+          shown++;
+          const tile = document.createElement(`button`);
+          tile.type = `button`;
+          tile.className = `letter-tile tier-${pInfo.tier}` + (appState.selectedLetterIdx === i ? ` active` : ``);
+          (function (idx) {
+            tile.onclick = function () { selectLetter(idx); };
+          })(i);
+
+          tile.innerHTML = `
+            <span class="letter-pair">${uChar} / ${lChar}</span>
+            <span class="letter-codes">${uc} / ${lc}</span>
+            <span class="coord-label" style="font-size: 0.65rem;">Tier ${pInfo.tier} &middot; #${i + 1}</span>
+          `;
+          grid.appendChild(tile);
+        }
+
+        if (shown === 0) {
+          const empty = document.createElement(`div`);
+          empty.className = `observation-well`;
+          empty.style.gridColumn = `1 / -1`;
+          empty.innerHTML = `<span class="mono-label">No matching letters in current filter.</span>`;
+          grid.appendChild(empty);
+        }
+      }
+
+      // Render Letter Inspector
+      const idx = appState.selectedLetterIdx;
+      const uCode = 65 + idx;
+      const lCode = 97 + idx;
+      const uInfo = compute18Bit(uCode);
+      const lInfo = compute18Bit(lCode);
+      const pInfo = getAlphabetPartitionInfo(idx);
+
+      const tierLbl = document.getElementById(`insp-tier-label`);
+      if (tierLbl) tierLbl.textContent = `${pInfo.label.toUpperCase()} · INDEX ${idx + 1} / 26`;
+
+      const glyphs = document.getElementById(`insp-glyphs`);
+      if (glyphs) glyphs.textContent = `${String.fromCharCode(uCode)} / ${String.fromCharCode(lCode)}`;
+
+      const delta = document.getElementById(`insp-delta`);
+      if (delta) delta.textContent = `Case Delta: +32 (0x00020)`;
+
+      const uDec = document.getElementById(`insp-upper-dec`);
+      if (uDec) uDec.textContent = `Dec: ${uCode} · ${uInfo.hex}`;
+      const uBin = document.getElementById(`insp-upper-bin`);
+      if (uBin) uBin.textContent = uInfo.binGrouped;
+      const uTwos = document.getElementById(`insp-upper-twos`);
+      if (uTwos) uTwos.textContent = `-v: ${uInfo.twos.toLocaleString()} (${uInfo.twosHex})`;
+      const uZ = document.getElementById(`insp-upper-z`);
+      if (uZ) uZ.textContent = `+5.145 deg Z: +${uInfo.liftZ0.toFixed(4)}`;
+
+      const lDec = document.getElementById(`insp-lower-dec`);
+      if (lDec) lDec.textContent = `Dec: ${lCode} · ${lInfo.hex}`;
+      const lBin = document.getElementById(`insp-lower-bin`);
+      if (lBin) lBin.textContent = lInfo.binGrouped;
+      const lTwos = document.getElementById(`insp-lower-twos`);
+      if (lTwos) lTwos.textContent = `-v: ${lInfo.twos.toLocaleString()} (${lInfo.twosHex})`;
+      const lZ = document.getElementById(`insp-lower-z`);
+      if (lZ) lZ.textContent = `+5.145 deg Z: +${lInfo.liftZ0.toFixed(4)}`;
+    }
+
+    function exportActiveCsv() {
+      const val = getActiveRegisterValue();
+      const info = compute18Bit(val);
+      const tokenLabel = appState.mode === `text` ? appState.textInput : `REG_${val}`;
+      const lines = [
+        `section,label,decimal,hex18,bin18,mid_delta,twos_comp,twos_hex,closure_delta,lift_x,lift_y,lift_z`
+      ];
+      lines.push(`ACTIVE,"${tokenLabel.replace(/"/g, `""`)}",${info.v},${info.hex},${info.bin},${info.midDelta},${info.twos},${info.twosHex},${info.closure},${info.liftX0.toFixed(4)},0.0000,${info.liftZ0.toFixed(4)}`);
+
+      const steps = buildCycle13Data(info.v);
+      steps.forEach(function (s) {
+        const lz = s.r * SIN_PHI;
+        const lx = -s.r * COS_PHI * Math.cos(s.thetaRad);
+        const ly = -s.r * COS_PHI * Math.sin(s.thetaRad);
+        lines.push(`CYCLE_13,"${s.stage}",${s.r},${fmtHex18(s.r)},${fmtBin18(s.r)},${s.r - MID18},${(MOD18 - s.r) & MASK18},${fmtHex18(MOD18 - s.r)},0,${lx.toFixed(4)},${ly.toFixed(4)},${lz.toFixed(4)}`);
+      });
+
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `omni_18bit_state.csv`
+        });
+        showStatus(`Exported omni_18bit_state.csv (${lines.length - 1} rows).`, `success`);
+      } else {
+        showStatus(`CSV prepared (${lines.length - 1} rows).`, `info`);
+      }
+    }
+
+    function renderAllDynamic() {
+      renderWorkbenchOutputs();
+      renderCompassSection();
+      renderSheetsSection();
+      renderCycleSection();
+      renderAlphabetSection();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode === `text` || saved.mode === `register`) appState.mode = saved.mode;
+            if (typeof saved.textInput === `string`) appState.textInput = saved.textInput;
+            if (typeof saved.regValue === `number`) appState.regValue = saved.regValue & MASK18;
+            if (saved.compassPolarity === 1 || saved.compassPolarity === -1) appState.compassPolarity = saved.compassPolarity;
+            if (typeof saved.selectedDir === `number`) appState.selectedDir = saved.selectedDir;
+            if (typeof saved.cycleIdx === `number`) appState.cycleIdx = Math.max(0, Math.min(13, saved.cycleIdx));
+            if (saved.partitionMode === `macro` || saved.partitionMode === `bilateral`) appState.partitionMode = saved.partitionMode;
+            if (typeof saved.tierFilter === `string`) appState.tierFilter = saved.tierFilter;
+            if (typeof saved.letterSearch === `string`) appState.letterSearch = saved.letterSearch;
+            if (typeof saved.selectedLetterIdx === `number`) appState.selectedLetterIdx = Math.max(0, Math.min(25, saved.selectedLetterIdx));
+            if (Array.isArray(saved.customEntries)) appState.customEntries = saved.customEntries;
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      const tokInput = document.getElementById(`token-input`);
+      if (tokInput) tokInput.value = appState.textInput;
+      const regInput = document.getElementById(`reg-input`);
+      if (regInput) regInput.value = String(appState.regValue);
+      const searchInput = document.getElementById(`letter-search`);
+      if (searchInput) searchInput.value = appState.letterSearch;
+
+      setEncoderMode(appState.mode);
+      setCompassPolarity(appState.compassPolarity);
+      setPartitionMode(appState.partitionMode);
+      setTierFilter(appState.tierFilter);
+      renderAllDynamic();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

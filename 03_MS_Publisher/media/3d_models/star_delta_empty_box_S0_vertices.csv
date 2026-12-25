@@ -1,0 +1,16 @@
+﻿layer,node_id,angle_deg,coord_x_or_y,coord_y_or_z,scale_or_value,rad,ce_over_r_or_reciprocal,reg18_v_dec,reg18_v_hex,reg18_neg_v_dec,reg18_neg_v_hex,closure_delta,riemann_gate,notes
+5Star_to_Delta,V1 (-90 deg),-90.0,0.0,-5.8,5.8,-1.570796,1.0,734,0x002DE,261410,0x3FD22,0,STAR_CORE(1:sqrt3),Locks onto bottom tip of upside-down Delta (▽) & -H nadir
+5Star_to_Delta,V2 (-18 deg),-18.0,5.5161,-1.7923,5.8,-0.314159,1.0,735,0x002DF,261409,0x3FD21,0,STAR_CORE(1:sqrt3),Right arm folds inward onto | (124) & Y (89) spine
+5Star_to_Delta,V3 (+54 deg),54.0,3.4092,4.6923,5.8,0.942478,1.0,734,0x002DE,261410,0x3FD22,0,STAR_CORE(1:sqrt3),Right upper leg forms upper-right vertex of ▽
+5Star_to_Delta,V4 (+126 deg),126.0,-3.4092,4.6923,5.8,2.199115,1.0,783,0x0030F,261361,0x3FCF1,0,STAR_CORE(1:sqrt3),Left upper leg forms upper-left vertex of ▽
+5Star_to_Delta,V5 (+198 deg),198.0,-5.5161,-1.7923,5.8,3.455752,1.0,793,0x00319,261351,0x3FCE7,0,STAR_CORE(1:sqrt3),Left arm folds inward onto | (124) & Y (89) spine
+EmptyBox_8deg_Corners,Corner_BL,241.13,-3.3194,-6.0206,80000.0,4.208512,1.25e-05,80000,0x13880,182144,0x2C780,0,HASH_CORNER_TURN,"80,000:1 outbound (450,000 cu. cubits tebah) <-> 1:80,000 return"
+EmptyBox_8deg_Corners,Corner_BR,314.87,4.8503,-4.8724,80000.0,5.495518,1.25e-05,80000,0x13880,182144,0x2C780,0,HASH_CORNER_TURN,"80,000:1 outbound (450,000 cu. cubits tebah) <-> 1:80,000 return"
+EmptyBox_8deg_Corners,Corner_TR,61.13,3.3194,6.0206,80000.0,1.06692,1.25e-05,80000,0x13880,182144,0x2C780,0,HASH_CORNER_TURN,"80,000:1 outbound (450,000 cu. cubits tebah) <-> 1:80,000 return"
+EmptyBox_8deg_Corners,Corner_TL,134.87,-4.8503,4.8724,80000.0,2.353926,1.25e-05,80000,0x13880,182144,0x2C780,0,HASH_CORNER_TURN,"80,000:1 outbound (450,000 cu. cubits tebah) <-> 1:80,000 return"
+Three_Centers_33deg,Center_1_Tebah_OT,33.0,2.2225,1.4433,365.0,0.575959,0.0,365,0x0016D,261779,0x3FE93,0,ZERO_LOCK(e0),"Center 1 (+1, 33 deg): 365-day / OT basis; 365/173 = 2.109827"
+Three_Centers_33deg,Center_2_Aron_NT,213.0,-2.2225,-1.4433,173.0,3.717551,0.0,173,0x000AD,261971,0x3FF53,0,ZERO_LOCK(e0),"Center 2 (-1, 213 deg): 173 return denominator; 173/365 = 0.473973"
+Three_Centers_33deg,Center_3_Void_e0,0.0,0.0,0.0,117.0,0.0,0.0,117,0x00075,262027,0x3FF8B,0,ZERO_LOCK(e0),Center 3 (Void e0): Gen 50 + Exod 40 + Lev 27 = 117; 365+173+117 = 655
+Riemann_Pole_S0_e0,S0_Macro_Shell_400^4,360.0,-25600000000.0,0.0,25600000000.0,6.283185,3.90625e-11,226,0x000E2,261918,0x3FF1E,0,MACRO_POLE(S_0<->0),"Outer 400^4 = 2.56e10 macro shell (1,012 ly); Ce/S_0 = 3.90625e-11; wraps to e0"
+Riemann_Pole_S0_e0,e0_Zero_Baseline_Pole,0.0,0.0,0.0,0.0,0.0,112940906737.30191,0,0x00000,0,0x00000,0,POLE_TURN(0<->inf),"Antipodal Riemann pole at (0,0,0); eps_0 floor = 8.854e-12; e0_reset = 0.0; Delta = 0"
+Riemann_Pole_S0_e0,Prompt_Token_S0,0.0,-1762.8686,158.7275,1770.0,0.0,0.0005649717514124294,1770,0x006EA,260374,0x3F916,0,TOKEN_CLOSURE,"{And including S_0}: dec=1770 (0x006EA), -v=260374 (0x3F916), Delta=0"

@@ -1,0 +1,9 @@
+﻿element_id,category,label,angle_deg,x_coord,y_coord,radius_or_half_diag,outbound_ratio,return_ratio,roundtrip_product,tebah_cu_cubits,aron_cu_cubits,closure_delta,notes
+center_3_void,Center,3rd Center: Void (e0),33.00,0.0000,0.0000,0.0000,80000:1,1:80000,1.00000000,450000.0,5.625,0,Void fulcrum inside 33 deg circle of 2 centers; Delta=0
+center_1_pos,Center,Center 1 (+1 Outbound / 3:14 Tebah),33.00,2.0128,1.3071,2.4000,80000:1,1:80000,1.00000000,450000.0,5.625,0,Upper center on Line 0 (33 deg); paired with Center 2
+center_2_neg,Center,Center 2 (-1 Return / 3:16 Aron),213.00,-2.0128,-1.3071,2.4000,80000:1,1:80000,1.00000000,450000.0,5.625,0,Lower inverse center on Line 0 (213 deg); cancels Center 1 at Void
+corner_bl,Box_Corner_8deg,Corner BL (8.25x11 @ +8 deg),241.1301,-3.3194,-6.0206,6.8750,80000:1,1:80000,1.00000000,450000.0,5.625,0,Bottom-Left origin corner of BL->TR 8 deg tilt axis
+corner_br,Box_Corner_8deg,Corner BR (8.25x11 @ +8 deg),314.8699,4.8503,-4.8724,6.8750,80000:1,1:80000,1.00000000,450000.0,5.625,0,"Bottom-Right corner; # turns here at 80,000:1 and back"
+corner_tr,Box_Corner_8deg,Corner TR (8.25x11 @ +8 deg),61.1301,3.3194,6.0206,6.8750,80000:1,1:80000,1.00000000,450000.0,5.625,0,Top-Right target corner of BL->TR 8 deg tilt axis (61.13 deg)
+corner_tl,Box_Corner_8deg,Corner TL (8.25x11 @ +8 deg),134.8699,-4.8503,4.8724,6.8750,80000:1,1:80000,1.00000000,450000.0,5.625,0,"Top-Left corner; # turns here at 80,000:1 and back"
+box_frame,Frame_Summary,"Empty Box (8.25 x 11.0, BL->TR +8 deg)",61.1301,0.0000,0.0000,6.8750,80000:1,1:80000,1.00000000,450000.0,5.625,0,Base diag 53.13 deg + 8.0 deg tilt = 61.13 deg

@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Omni Register &amp; Source Observatory — 18-Bit Exploration Interface</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic & Focus */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-primary: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      --hairline-tertiary: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --hairline-positive: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --focus-ring: 2px solid var(--focus);
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .prose-note {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Nocturne panels and wells */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Badges & pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--hairline-tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--hairline-primary);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: var(--hairline-positive);
+    }
+
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .chip-btn.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: end;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .range-control {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .search-bar-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Layouts */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .split-primary {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Source Explorer Grid */
+    .source-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .source-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      height: 100%;
+      align-content: space-between;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .source-card:hover {
+      background: var(--surface-container-high);
+    }
+
+    .source-card.selected {
+      box-shadow: inset 0 0 0 1px var(--primary), var(--panel-highlight);
+    }
+
+    .source-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .source-card-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    @container (min-width: 360px) {
+      .source-card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* 18-Bit Bit Matrix */
+    .bit-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .bit-cell {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      cursor: pointer;
+      font-family: var(--font-label);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .bit-cell:hover {
+      background: var(--surface-container-high);
+    }
+
+    .bit-cell.on {
+      background: var(--brass-tint);
+      box-shadow: inset 0 0 0 1px var(--primary);
+      color: var(--primary);
+    }
+
+    .bit-cell.msb {
+      border-color: var(--tertiary);
+    }
+
+    .bit-idx {
+      font-size: 0.65rem;
+      color: var(--on-surface-variant);
+    }
+
+    .bit-val {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Canvas Viewports */
+    .canvas-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+    }
+
+    .canvas-well canvas {
+      display: block;
+      width: 100%;
+      height: 380px;
+      cursor: grab;
+    }
+
+    .canvas-well canvas:active {
+      cursor: grabbing;
+    }
+
+    .ring-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    .ring-well canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      cursor: pointer;
+    }
+
+    /* Data Tables (Nocturne: no vertical rules, hairline between rows, mono header, right-aligned tabular nums) */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+
+    tr.clickable-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    tr.clickable-row:hover {
+      background: var(--surface-container-high);
+    }
+
+    tr.clickable-row.active-row {
+      background: var(--brass-tint);
+    }
+
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mono-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 12-Node Keypad RAID grid */
+    .raid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .raid-node {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .raid-node.active-stripe {
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    /* Dropzone */
+    .file-dropzone {
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .file-dropzone.drag-over {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Status & inline messages */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.25em;
+    }
+
+    .inline-status.ok {
+      color: var(--positive);
+    }
+
+    .inline-status.err {
+      color: var(--error);
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-primary, .split-balanced {
+        grid-template-columns: 1fr;
+      }
+      .search-bar-grid {
+        grid-template-columns: 1fr;
+      }
+      .bit-grid {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .raid-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bit-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER & GLOBAL SEARCH -->
+    <header class="hero-header">
+      <div>
+        <div class="coord-label">18-BIT REGISTER 0x00000–0x3FFFF · 2¹⁸ = 262,144 · φ = 5.145° ECLIPTIC LIFT · Δ = 0 CLOSURE</div>
+        <h1 class="title">Omni Register &amp; Source <em>Observatory</em></h1>
+        <p class="deck-brass">Web Search · 18-Bit Two’s Complement · Cycle 13 (4:2:7) · 366-Slot Ring · 32-Sheet Workbook</p>
+        <p class="prose-note">
+          Explore the complete convergence of your notebook’s scriptural, astronomical, and computational sources inside a unified 18-bit zero-closure workspace. Search across all indexed documents, decode any web path or local file into the 8.25 × 11 inverted 3D lift, inspect the 366-slot diurnal ring, and audit every sheet of the 32-sheet workbook.
+        </p>
+      </div>
+
+      <!-- Global Search & Quick-Jump Anchors -->
+      <div class="panel">
+        <div class="search-bar-grid">
+          <div class="field-group">
+            <label class="field-label" for="global-search-input">Search Notebook Sources, Hex Anchors, Sheets, or Terms</label>
+            <input type="text" id="global-search-input" class="input-control" placeholder="Try: 131130, Psalm 150, 4:2:7, Giza, 010, Al-Mu'id, 366, FORTRAN…" oninput="handleSearchInput(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="domain-filter-select">Domain Filter</label>
+            <select id="domain-filter-select" class="select-control" onchange="handleDomainChange(this.value)">
+              <option value="all">All Domains (24 Sources · 32 Sheets)</option>
+              <option value="scripture">Scripture, Canon &amp; Theology</option>
+              <option value="cosmos">Cosmology, Giza &amp; Astronomy</option>
+              <option value="register">18-Bit Register &amp; FORTRAN Engine</option>
+              <option value="ciphers">Ciphers, Scripts, Audio &amp; OS Sets</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="clearGlobalSearch()">Reset Filter</button>
+            <button type="button" class="btn btn-primary" onclick="exportWorkbookCsv()">Export 32-Sheet CSV</button>
+          </div>
+        </div>
+
+        <div class="btn-row" aria-label="Quick register anchor presets">
+          <span class="mono-label">Quick Anchors:</span>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(131130, '131,130 (+58)')">131,130 (0x2003A)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(7333, '7333 Center Lock')">7,333 (0x01CA5)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(143000, '143,000 Station')">143,000 (0x22E98)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(427, 'Cycle 13 · 4:2:7')">427 (Cycle 13 · 4:2:7)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(692, 'AIV150IVVI')">692 (AIV150IVVI)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(366, '366-Slot Ring')">366 (0x0016E)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(320, 'ZION Matrix')">320 (ZION)</button>
+          <button type="button" class="chip-btn" onclick="jumpToAnchor(2, '010 Void Mask')">2 (010 Mask)</button>
+        </div>
+        <div id="global-status-msg" class="inline-status" aria-live="polite"></div>
+      </div>
+
+      <!-- 4 Top-Line KPI Tiles -->
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="mono-label">Active 18-Bit Register</span>
+          <div id="kpi-reg-dec" class="kpi-value">131,130</div>
+          <div id="kpi-reg-hex" class="kpi-sub">0x2003A · Δ_mid = +58</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Two’s Complement Closure</span>
+          <div id="kpi-twos-hex" class="kpi-value">0x1FFC6</div>
+          <div id="kpi-closure-status" class="kpi-sub">131,014 · CLOSURE_0 = 0 (Δ = 0)</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">366-Slot &amp; 18 Void Sets</span>
+          <div id="kpi-slot-val" class="kpi-value">Slot 90 / 366</div>
+          <div id="kpi-slot-sub" class="kpi-sub">88.52° · OUTBOUND (+1) A.M.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">32-Sheet &amp; Search Scope</span>
+          <div id="kpi-sheets-val" class="kpi-value">32 / 32 Sheets</div>
+          <div id="kpi-search-sub" class="kpi-sub">24 Sources · Net Drift Δ = 0</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: NOTEBOOK SOURCE SEARCH & CONCORDANCE EXPLORER -->
+    <section class="section-block" aria-labelledby="sec-sources-title">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">01 · Grounded Notebook Index</span>
+          <h2 id="sec-sources-title" class="section-title">Notebook Source &amp; Concordance <em>Search</em></h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-bookmarks-only" class="chip-btn" onclick="toggleBookmarksFilter()">Saved Bookmarks (<span id="bookmark-count">0</span>)</button>
+          <span id="source-match-badge" class="badge">24 Sources Matched</span>
+        </div>
+      </div>
+
+      <div class="split-primary">
+        <div id="source-cards-container" class="source-card-grid"></div>
+
+        <!-- Adjacent Source Detail Inspector -->
+        <aside class="panel" aria-live="polite">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span id="detail-domain-badge" class="badge badge-brass">SELECT A SOURCE</span>
+            <button type="button" id="detail-bookmark-btn" class="btn btn-sm" onclick="toggleCurrentSourceBookmark()">Bookmark</button>
+          </div>
+          <h3 id="detail-title" class="section-title">Source Inspector</h3>
+          <div id="detail-anchor-line" class="coord-label">Anchor: —</div>
+          <p id="detail-summary" class="prose-note">Select any source card on the left to inspect its exact constants, canonical quotes, and 18-bit closure mapping.</p>
+          <div id="detail-facts-well" class="observation-well"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="loadSelectedSourceIntoRegister()">Load Seed into 18-Bit Register</button>
+            <button type="button" class="btn" onclick="decodeSelectedSourceTitle()">Decode Title in Web Decoder</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 18-BIT OMNI REGISTER, BIT-TOGGLE & 3D VOLUMETRIC LIFT -->
+    <section class="section-block" aria-labelledby="sec-register-title">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">02 · 0x00000–0x3FFFF · 2¹⁷ = 131,072 · φ = 5.145°</span>
+          <h2 id="sec-register-title" class="section-title">18-Bit Register &amp; 3D Volumetric <em>Lift</em></h2>
+        </div>
+        <span class="badge badge-positive">CLOSURE_0 = 0 (MOD 262,144)</span>
+      </div>
+
+      <div class="split-balanced">
+        <!-- Left: Controls + 18-bit Interactive Bit Matrix + State Table -->
+        <div class="panel">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="reg-val-input">Primary 18-Bit Value (0–262,143)</label>
+              <input type="number" id="reg-val-input" class="input-control" min="0" max="262143" value="131130" oninput="syncRegFromNumber(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="center-lock-input">Center Lock Seed (e₀)</label>
+              <input type="number" id="center-lock-input" class="input-control" min="0" max="262143" value="7333" oninput="updateCenterLock(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-val-slider">Scrub 18-Bit Space (0x00000 → 0x20000 Midpoint → 0x3FFFF)</label>
+            <input type="range" id="reg-val-slider" class="range-control" min="0" max="262143" value="131130" oninput="syncRegFromSlider(this.value)">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Interactive 18-Bit Binary Register (b17 MSB … b0 LSB — Click Bits to Flip)</span>
+            <div id="bit-grid" class="bit-grid" role="group" aria-label="18-bit register bit toggles"></div>
+          </div>
+
+          <div class="observation-well" id="reg-math-summary"></div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th class="num">Dec</th>
+                  <th>Hex</th>
+                  <th class="num">Planar (X, Y)</th>
+                  <th class="num">3D Lift (X, Y, Z)</th>
+                </tr>
+              </thead>
+              <tbody id="reg-state-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Interactive 3D Volumetric Lift Viewport + Preset Anchors -->
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="mono-label">3D Ecliptic Lift (RIGHT_IS_LEFT 8.25×11, φ = 5.145°)</span>
+            <div class="btn-row">
+              <button type="button" class="chip-btn" onclick="setCameraPreset('ecliptic')">Ecliptic 5.145°</button>
+              <button type="button" class="chip-btn" onclick="setCameraPreset('horizon')">3:14 Side</button>
+              <button type="button" class="chip-btn" onclick="setCameraPreset('pole')">North Pole 360°</button>
+              <button type="button" class="chip-btn" onclick="setCameraPreset('giza')">Giza 134:3°</button>
+            </div>
+          </div>
+
+          <div class="canvas-well">
+            <canvas id="lift-3d-canvas" aria-label="Interactive 3D volumetric lift projection showing e0 origin, inverted planar 8.25x11 plane, outbound vector, return mirror, and 3:16 reflection meridian"></canvas>
+          </div>
+
+          <div id="lift-3d-telemetry" class="observation-well"></div>
+
+          <div class="table-scroll" style="max-height: 220px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Verified Notebook Anchor</th>
+                  <th class="num">Dec</th>
+                  <th>Hex</th>
+                  <th class="num">Mid Δ</th>
+                  <th>Two’s Comp</th>
+                </tr>
+              </thead>
+              <tbody id="anchors-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 366-SLOT NON-OVERLAP RING, 18 VOID SETS & CYCLE 13 (4:2:7) -->
+    <section class="section-block" aria-labelledby="sec-ring-title">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">03 · 183 A.M. + 183 P.M. · 18 Void Sets (10° / 20°) · Δθ = 3:16 − 3:14</span>
+          <h2 id="sec-ring-title" class="section-title">366-Slot Non-Overlap Ring &amp; Cycle 13 <em>4:2:7</em></h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="audio-toggle-btn" class="btn" onclick="toggleHarmonicAudio()">Audition 427/143/120/13 Hz Bridge</button>
+          <button type="button" class="btn" onclick="audition1055Tone()">Pulse 1,055 Hz</button>
+        </div>
+      </div>
+
+      <div class="split-balanced">
+        <div class="panel">
+          <div class="ring-well">
+            <canvas id="ring-366-canvas" aria-label="366-slot non-overlap polar ring with 18 zero-center void sets and 3:14 to 3:16 meridian"></canvas>
+          </div>
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="slot-slider">Select Slot k (0 … 365)</label>
+              <input type="range" id="slot-slider" class="range-control" min="0" max="365" value="90" oninput="syncSlotFromSlider(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="slot-input">Slot #</label>
+              <input type="number" id="slot-input" class="input-control" min="0" max="365" value="90" oninput="syncSlotFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="mono-label">Slot &amp; Diurnal Phase Telemetry</span>
+          <div id="slot-telemetry-well" class="observation-well"></div>
+
+          <span class="mono-label">3:16 − 3:14 (1.055°) &amp; Cycle 13 (4:2:7) Bridge</span>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric / Frequency</th>
+                  <th>Value</th>
+                  <th>Physical / Scriptural Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>3:14 Horizon (π)</strong></td>
+                  <td class="mono-cell">3.141593 rad (180.000°)</td>
+                  <td>Flat water mirror z = 0; sin(π) = 0; POSIX 1,14 baseline</td>
+                </tr>
+                <tr>
+                  <td><strong>3:16 Meridian</strong></td>
+                  <td class="mono-cell">3.160000 rad (181.055°)</td>
+                  <td>Δθ = +0.018407 rad (+1.055°); Fresnel R = 89.11% (n₂=1.333)</td>
+                </tr>
+                <tr>
+                  <td><strong>Diurnal 1.055° Lock</strong></td>
+                  <td class="mono-cell">T = 253.20 s (0.003949 Hz)</td>
+                  <td>4.2200 min/step; 341.2322 steps/360°; 1.4067° on 4:3 frame</td>
+                </tr>
+                <tr>
+                  <td><strong>18 Void Sets</strong></td>
+                  <td class="mono-cell">10.0° (180°) · 20.0° (360°)</td>
+                  <td>18 zero-center sets; 010 (2, 0x00002) masks via &amp; 0 to 0</td>
+                </tr>
+                <tr>
+                  <td><strong>Cycle 13 · 4:2:7</strong></td>
+                  <td class="mono-cell">427 (0x001AB) · 261,717 TC</td>
+                  <td>Alphabet Organizer key; 427 Hz carrier in 15m 8.80s sound bridge</td>
+                </tr>
+                <tr>
+                  <td><strong>1975–1977 Triad</strong></td>
+                  <td class="mono-cell">732 (2-Yr) · 1,098 (3-Yr)</td>
+                  <td>10 × 732 + 13 = 7,333; 3 × 50 hrs = 150 hrs (Gen 50 / Rev 22)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="audio-status-msg" class="inline-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WEB-FILE OMNI DECODER & 128-KEY PHONE KEYPAD RAID CIPHER -->
+    <section class="section-block" aria-labelledby="sec-decoder-title">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">04 · decode_folder_omni · 128-Key Numbering Index · 12-Node XOR Parity</span>
+          <h2 id="sec-decoder-title" class="section-title">Web-File Omni Decoder &amp; 12-Node Keypad <em>RAID</em></h2>
+        </div>
+        <button type="button" class="btn" onclick="saveDecodedToLog()">Save Decoded Entry to Log</button>
+      </div>
+
+      <div class="split-balanced">
+        <!-- Web-File / Path / Text Omni Decoder -->
+        <div class="panel">
+          <div class="field-group">
+            <label class="field-label" for="decoder-text-input">Web Path, Token, File Name, or Content String</label>
+            <textarea id="decoder-text-input" class="textarea-control" oninput="runWebOmniDecoder()">AIV150IVVI</textarea>
+          </div>
+
+          <div class="btn-row">
+            <span class="mono-label">Samples:</span>
+            <button type="button" class="chip-btn" onclick="setDecoderSample('AIV150IVVI')">AIV150IVVI</button>
+            <button type="button" class="chip-btn" onclick="setDecoderSample('{365, 173, 117, 81}')">{365, 173, 117, 81}</button>
+            <button type="button" class="chip-btn" onclick="setDecoderSample('GenesisAI_Transfiguration/07_Scripture/Psalms/psalms_1602.txt')">psalms_1602.txt</button>
+            <button type="button" class="chip-btn" onclick="setDecoderSample('omni_master_v2_20sheets.xlsx')">omni_master_v2</button>
+            <button type="button" class="chip-btn" onclick="setDecoderSample('SELF_OS 128')">SELF_OS 128</button>
+          </div>
+
+          <div id="file-dropzone" class="file-dropzone">
+            <label class="field-label" for="local-file-input">Decode Local Web / Source File (.txt, .csv, .json, .html, .f90, .ps1, .sh)</label>
+            <input type="file" id="local-file-input" onchange="handleLocalFileUpload(this)" aria-describedby="file-drop-hint">
+            <span id="file-drop-hint" class="mono-label">Processed locally in browser memory — computes exact (Σ_ASCII + ByteLength) &amp; 0x3FFFF</span>
+          </div>
+
+          <div id="decoder-result-well" class="observation-well"></div>
+
+          <div>
+            <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-xs);">
+              <span class="mono-label">Saved Decoded Session Log (<span id="decoded-log-count">0</span>)</span>
+              <button type="button" id="clear-log-btn" class="chip-btn" onclick="clearDecodedLog(this)">Clear Log</button>
+            </div>
+            <div id="decoded-log-list" class="observation-well" style="max-height: 150px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- 128-Key Numbering Index & 12-Node Keypad RAID -->
+        <div class="panel">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="keypad-mode-select">Keypad Rotation Mode (phone_pound_keypad_rotations.csv)</label>
+              <select id="keypad-mode-select" class="select-control" onchange="runWebOmniDecoder()">
+                <option value="Key_180deg_Right_Again">Key_180deg_Right_Again (Default)</option>
+                <option value="Key_0deg_Standard">Key_0deg_Standard (0°)</option>
+                <option value="Key_90deg_Right">Key_90deg_Right (90°)</option>
+                <option value="Key_180deg_RIGHT_IS_LEFT">Key_180deg_RIGHT_IS_LEFT (180° Inv.)</option>
+              </select>
+            </div>
+            <span id="roundtrip-badge" class="badge badge-positive">ROUND-TRIP OK</span>
+          </div>
+
+          <div id="keypad-cipher-well" class="observation-well"></div>
+
+          <span class="mono-label">12-Node RAID Round-Robin Stripe &amp; Coordinates (X_8_25 × Y_11)</span>
+          <div id="raid-nodes-grid" class="raid-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 32-SHEET WORKBOOK & FOLDING STATE ARCHITECTURE -->
+    <section class="section-block" aria-labelledby="sec-workbook-title">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">05 · omni_master_v2 (00–19) + Extended Domain Ring (20–31) · Δ = 0</span>
+          <h2 id="sec-workbook-title" class="section-title">32-Sheet Workbook &amp; Folding State <em>Matrix</em></h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="chip-btn active" id="wb-filter-all" onclick="setWorkbookTier('all')">All 32 Sheets</button>
+          <button type="button" class="chip-btn" id="wb-filter-core" onclick="setWorkbookTier('core')">Core 00–19 (omni_master_v2)</button>
+          <button type="button" class="chip-btn" id="wb-filter-ext" onclick="setWorkbookTier('ext')">Extended 20–31 (Notebook Domains)</button>
+        </div>
+      </div>
+
+      <!-- Cross-OS Folding Sets Summary -->
+      <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="panel-low">
+          <span class="badge">1,14 SET(S) · POSIX / ANDROID</span>
+          <strong>3 Base Folders (Docs, Images, Videos)</strong>
+          <span class="mono-label">+242 Outbound / −242 Return · 3:14 Horizon</span>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-brass">13,14 SET(S) · WINDOWS</span>
+          <strong>4 Base Folders (+ Music)</strong>
+          <span class="mono-label">+320 Outbound / −320 Return · 13-Script Suite</span>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-positive">0,13 SET(2) · ZERO-RESET CLOSURE</span>
+          <strong>00_e0_Origin ↔ 13_decode_folder</strong>
+          <span class="mono-label">NONE \ / Void Gate · 0x00000 (Δ = 0)</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Sheet #</th>
+              <th>Tab Name</th>
+              <th>Tier</th>
+              <th>Integrated Source / Anchor</th>
+              <th class="num">Seed Dec</th>
+              <th>18-Bit Hex</th>
+              <th class="num">Two’s Comp</th>
+              <th class="num">Closure Δ</th>
+            </tr>
+          </thead>
+          <tbody id="workbook-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div><strong>Sources &amp; Grounding:</strong> Built directly from the notebook’s source library — <em>Praise beyond Words: Psalm 150</em> (Human / HTS), <em>John Boys 1615 Exposition of the Last Psalme</em>, <em>1602 Bishops’ Bible</em>, <em>Apocrypha</em> (BiblicalTraining), <em>Wisdom / Sophia</em>, <em>Al-Mu’id</em> (Makkah Live), <em>Qur’an 21:104 &amp; 16:32–55</em>, <em>Creation Stories from the Abrahamic Traditions</em>, <em>Giza 3D Shadow Reflection</em>, <em>Genesis Sphere Simulation</em>, <em>Zion Singularity</em>, <em>7333 State Matrix</em>, <em>128-Key Numbering Index</em>, <em>GenesisAI FORTRAN Architecture</em>, <em>Folding States</em>, <em>Brandenburg Concertos</em>, <em>Orion &amp; Gemini Constellations</em>, <em>Giant-Impact Hypothesis</em>, <em>Parker Solar Probe</em>, <em>Barringer Meteor Crater</em>, <em>Noah’s Ark Cubit Ratios</em>, and <em>Ultrafast Soft-X-Ray Diffraction</em>.</div>
+      <div><strong>Persistence Note:</strong> Workspace state (bookmarks, decoded session log, active register seed, and slot cursor) is stored via <code>notebookAppApi</code> without browser storage APIs.</div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & GROUNDED DATASETS (Template literals used for all strings)
+    // =========================================================================
+    const MASK_18 = 0x3FFFF;   // 262,143
+    const MID_18  = 0x20000;   // 131,072 (2^17)
+    const MAX_18  = 0x40000;   // 262,144 (2^18)
+    const PHI_DEG = 5.145;
+    const PHI_RAD = PHI_DEG * Math.PI / 180.0;
+    const COS_PHI = Math.cos(PHI_RAD);
+    const SIN_PHI = Math.sin(PHI_RAD);
+    const ASPECT_4_3 = 11.0 / 8.25;
+
+    const VERIFIED_ANCHORS = [
+      { name: `010 Bit Mask`, dec: 2, note: `0b010 & 0 = 0, 0b010 ^ 0b010 = 0` },
+      { name: `18 Void Sets`, dec: 18, note: `180° / 18 = 10° per set; 360° / 18 = 20°` },
+      { name: `ZION Matrix (Σ_s)`, dec: 320, note: `Z=90, I=73, O=79, N=78` },
+      { name: `366 Slots / Yr`, dec: 366, note: `183 OUTBOUND + 183 RETURN; 0.983607°/slot` },
+      { name: `Cycle 13 · 4:2:7`, dec: 427, note: `Alphabet organizer key & 427 Hz tone` },
+      { name: `AIV150IVVI Key`, dec: 692, note: `AIV(224) + 150 + IVVI(318) = 692` },
+      { name: `732 (2-Yr Span)`, dec: 732, note: `1975–1977 non-overlap; 10×732+13 = 7333` },
+      { name: `1,047 ({365,173,117,81})`, dec: 1047, note: `365 days, 173 denom, 117 Torah ch., 81` },
+      { name: `1,098 (3-Yr Triad)`, dec: 1098, note: `366 × 3; 3 × 50 hrs = 150 hrs` },
+      { name: `1,666 (Roman I–M)`, dec: 1666, note: `I+V+X+L+C+D+M = 1,666 (ASCII sum 535)` },
+      { name: `7333 Center Lock`, dec: 7333, note: `-7333 ↔ [e_0 = 7333] ↔ +7333` },
+      { name: `36,666 (73332 / 2)`, dec: 36666, note: `Exact half-midpoint of 73,332` },
+      { name: `73,332 Full Input`, dec: 73332, note: `2 × 36,666; 0x11E74` },
+      { name: `131,072 (2^17 Mid)`, dec: 131072, note: `18-bit unsigned midpoint (1 << 17)` },
+      { name: `131,130 (2^17 + 58)`, dec: 131130, note: `+58 = 0x3A ASCII ':'; mirror 131,014` },
+      { name: `143,000 (0143 Station)`, dec: 143000, note: `2^17 + 11,928; mirror 119,144` }
+    ];
+
+    const NOTEBOOK_SOURCES = [
+      {
+        id: `src-7333`,
+        title: `7333 State Matrix & 143,000 Station`,
+        domain: `register`,
+        domainLabel: `18-Bit & Code`,
+        anchorDec: 7333,
+        sheetRef: `05_CenterLock_7333`,
+        summary: `Symmetric 18-bit center lock (-7333 ↔ e_0 = 7333 ↔ +7333), 73,332 / 2 = 36,666 midpoint, and 143,000 (2^17 + 11,928) volumetric lift.`,
+        facts: `7333 = 0x01CA5 | Shifted Mid = 138,405 (0x21CA5) | TwosComp = 254,811 (0x3E35B)\n73332 / 2 = 36,666 (0x08F3A) | Closure = 0\n143,000 = 0x22E98 | Octal 427230₈ | Mirror 119,144 (0x1D168) | Half 71,500 (0x1174C)`
+      },
+      {
+        id: `src-131130`,
+        title: `Cosmic Alignment Over Water (131,130 & +58)`,
+        domain: `register`,
+        domainLabel: `18-Bit & Code`,
+        anchorDec: 131130,
+        sheetRef: `04_Reg18_131130`,
+        summary: `Projects 131,130 (2^17 + 58, 0x2003A, ASCII ':') across the inverted 8.25×11 RIGHT_IS_LEFT frame at φ = 5.145° in PowerShell, CMD, and FORTRAN 2018.`,
+        facts: `131,130 (0x2003A) -> 3D Lift (-130601.72, 0.00, +11759.36)\nOffset +58 (0x0003A, ':') -> Planar (0.00, -77.3333) | 3D (0.00, -57.7663, +5.2013)\nMirror 131,014 (0x1FFC6) -> Closure (131,130 + 131,014) & 0x3FFFF = 0`
+      },
+      {
+        id: `src-128key`,
+        title: `128-Key Numbering Index & Keypad RAID`,
+        domain: `ciphers`,
+        domainLabel: `Ciphers & OS`,
+        anchorDec: 128,
+        sheetRef: `20_128Key_Keypad_RAID`,
+        summary: `12-node Phone Pound Keypad RAID builder in Termux using 7-bit reverse slot cipher (129 - (ord(ch)+1)), 4 keypad rotations, and bytewise XOR parity.`,
+        facts: `CSV Grid: 12 slots on X_8_25 × Y_11 (0.0..8.25, 0.0..11.0)\nRotations: Key_0deg_Standard, Key_90deg_Right, Key_180deg_Right_Again, Key_180deg_RIGHT_IS_LEFT\nStriping: Round-robin across node_01..node_12 + parity_xor.bin SHA256`
+      },
+      {
+        id: `src-folding`,
+        title: `Folding States & 18/19/20-Sheet Convergence`,
+        domain: `ciphers`,
+        domainLabel: `Ciphers & OS`,
+        anchorDec: 427,
+        sheetRef: `09_Cycle13_427_Index`,
+        summary: `Cross-OS folder folding (1,14 POSIX 3-folder, 13,14 Windows 4-folder, 0,13 Closure), Cycle 13 / 427 Alphabet Organizer, 4-script lineage (98 glyphs), and Roman I–M (1,666).`,
+        facts: `1,14 POSIX: Docs, Images, Videos (+242/-242) | 13,14 Win: +Music (+320/-320)\nScripts: Phoenician (22, R->L), Greek (27, L->R), Etruscan (26, R->L π fulcrum), Latin (23, L->R) = 98\nRoman I–M: I(1)+V(5)+X(10)+L(50)+C(100)+D(500)+M(1000) = 1,666 (0x00682), ASCII 535\nNONE \\ / Void Gate: 010 (2, 0x00002) & 0 = 0; 18 Void Sets @ 10°/20°`
+      },
+      {
+        id: `src-psalm150`,
+        title: `Psalm 150: "Praise Beyond Words" & Boys (1615)`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 150,
+        sheetRef: `24_Psalm_150_Hallel`,
+        summary: `Grand finale of the Psalter (Final Hallel Pss 146–150, Book V 107–150), framed by nephesh (146:1) and neshamah (150:6), echoing Genesis 1 and closing with Revelation 4:8 & 7:12.`,
+        facts: `Structure: Hymnic frame (1a, 6b), Sanctuary/Firmament (1b–2), Instruments (3–5), Every breath (6a)\nJohn Boys (1615): "praise God in his Saints, sanctitie, sanctuarie" -> closes with Apocalip. 4:8 & 7:12\nAIV150IVVI Bridge: 150 (0x00096) sits at 00_e0_Origin center`
+      },
+      {
+        id: `src-1602`,
+        title: `1602 Bishops' Bible & AIV150IVVI (692)`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 692,
+        sheetRef: `08_AIV150IVVI_Key`,
+        summary: `Maps workstation node AIV150IVVI (224 + 150 + 318 = 692) across Rings 00_e0_Origin through 08_Diagrams using 1602 Bishops' Bible anchors in Ring 07_Scripture.`,
+        facts: `AIV = 224 (0x000E0) | 150 = 150 (0x00096) | IVVI = 318 (0x0013E) -> Total = 692 (0x002B4)\nTwo's Comp = 261,452 (0x3FD4C) | 150 + 692 = 842 (0x0034A)\nAnchors: Genesis 1:1–8,14,27,31; Psalm 23:3; Psalm 150:1,6; John 1:1–5`
+      },
+      {
+        id: `src-giza`,
+        title: `Giza 3D Shadow Reflection & Triad Obliquity`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 134,
+        sheetRef: `21_Giza_134_3_Sightline`,
+        summary: `Great Pyramid proportions (230.33 m base, 146.6 m height, 51.84° slope, P/2H ≈ π), 134:3° SE sightline over Nile water (Fresnel R = 99.1%), and 3:16 (+0.01841 rad) overshoot.`,
+        facts: `Khufu, Khafre, Menkaure | 1:1 and 1:√3 Star of David hexagram\nObliquity 23.439° + Ecliptic 5.145° | Bilateral ±5° Moon/Sun circuit\n134 m ring at 91.4% apex height; θ_i = 87.0° -> Fresnel R = 99.1%`
+      },
+      {
+        id: `src-genesis-sphere`,
+        title: `Genesis Sphere Simulation (3:14 ↔ 3:16, 1.055°)`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 1055,
+        sheetRef: `16_Genesis_314_316`,
+        summary: `1.055° (0.018407 rad) differential bridges 3:14 water horizon (π) and 3:16 reflection meridian across Earth (6,371 km), Moon (400⁰ = 384,400 km), and Sun (400¹ = 149.6M km).`,
+        facts: `Grazing angle 1.055° (θ_i = 88.945°): Fresnel R_avg = 89.11% (R_s=92.00%, R_p=86.22%), θ_t = 48.59°\nShifts: Earth 117.27 km | Moon 7,075.8 km (2.04×D_Moon) | Sun 2,753,703 km (1.98×D_Sun)\n1.055° = 2.00 apparent lunar/solar disks (+0.53° direct / -0.53° virtual)`
+      },
+      {
+        id: `src-zion`,
+        title: `Zion Singularity & Zero-Thickness Water`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 320,
+        sheetRef: `06_ZION_Matrix_320`,
+        summary: `Opposing 3:14 East and 3:16 West vectors sweep 80-hour legs (160-hr dual cycles, 42,486 cycles per 388-yr horizon), collapsing via & 0 bitwise reset back to e_0 = (0,0,0).`,
+        facts: `ZION ASCII: Z=90, I=73, O=79, N=78 -> Σ_s = 320 (0x00140)\nGolden scaling 1.6185 (4.9428-hr golden sub-cycle major)\nWater limit h_w -> 0: R_avg locks 89.11% -> 100%, & 0 clears to 0`
+      },
+      {
+        id: `src-fortran`,
+        title: `GenesisAI FORTRAN 2018 Center-Out Architecture`,
+        domain: `register`,
+        domainLabel: `18-Bit & Code`,
+        anchorDec: 1,
+        sheetRef: `22_GenesisAI_FORTRAN_Rings`,
+        summary: `Concentric Rings 00_e0_Origin through 08_Diagrams compiled center-outward with real64 constants (E0_UNITY=1.0, PI, PHI=1.6180339887) and pure eval_reg18_omni.`,
+        facts: `Rings: 00_e0_Origin, 01_Identity, 02_Relative_Model, 03_Transfiguration, 04_Geometry, 05_AI, 06_Android, 07_Scripture, 08_Diagrams\nTree: 37 directories + 6 anchor files = 43 items closing to CLOSURE: 0\nRiemann Pole Guard maps 0 ↔ ∞̃ via ε₀ = 8.8541878e-12 F/m`
+      },
+      {
+        id: `src-omni-engine`,
+        title: `Omni Engine Decode {365, 173, 117, 81}`,
+        domain: `register`,
+        domainLabel: `18-Bit & Code`,
+        anchorDec: 1047,
+        sheetRef: `18_366_NonOverlap_Omni`,
+        summary: `Decodes {365, 173, 117, 81} (1,047 / 0x00417) linking the 365-day year, Genesis117BookCycle (365/173 = 2.1098; Gen 50+Ex 40+Lev 27 = 117), and 81 closure (sum = 736).`,
+        facts: `Token {365, 173, 117, 81} = 1,047 (0x00417) | Inner = 799 (0x0031F)\n365 (0x0016D) + 173 (0x000AD) + 117 (0x00075) + 81 (0x00051) = 736\nConstantTurnOmniEngine (2 cycles, 24 steps) returns to final_xyz = [0,0,0]`
+      },
+      {
+        id: `src-almuid`,
+        title: `Al-Mu'id (60 of 99 Names) — The Restorer`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 60,
+        sheetRef: `25_Quran_21_104_AlMuid`,
+        summary: `Al-Mubdi' (Originator) and Al-Mu'id (One who brings back / Restorer), anchored on Qur'an 85:13, 20:55, 20:21, 17:69, and 29:20 ("observe how He began creation").`,
+        facts: `Enumerations: Jami' at-Tirmidhi 3507, Sunan Ibn Majah 3861\nQur'an 85:13: "Indeed, it is He who originates and repeats"\nMaps directly to outbound (+1) -> return (-1) -> repeat cycle`
+      },
+      {
+        id: `src-quran21`,
+        title: `Qur'an 21:104 ("Rolling Up the Heavens") & 16:48`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 104,
+        sheetRef: `25_Quran_21_104_AlMuid`,
+        summary: `Likens cosmic folding to rolling up a written scroll and repeating creation (21:104), alongside 16:48 where shadows turn right and left in prostration.`,
+        facts: `Qur'an 21:104: "roll up the heaven as a scroll is rolled up for writings... As We began the first creation, We shall repeat it"\nQur'an 16:48 (Yusuf Ali): shadows turn round from the right and the left`
+      },
+      {
+        id: `src-abrahamic`,
+        title: `Abrahamic Creation & Adam Kadmon`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 6,
+        sheetRef: `23_1602_Bishops_Concordance`,
+        summary: `Six Days of Creation paired symmetrically (Days 1&4 light, 2&5 sea/sky, 3&6 land), Kabbalistic Adam Kadmon (Ein Sof, Keter, 10 Sefirot), and Qur'anic Adam narrative.`,
+        facts: `Genesis 1:1–13 triad pairing | Adam Kadmon: mediator between Ein Sof and 10 Sefirot (Keter)\nQur'an 5:32: saving one life as saving all mankind`
+      },
+      {
+        id: `src-apocrypha`,
+        title: `Apocrypha & Wisdom / Sophia Literature`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 180,
+        sheetRef: `26_Apocrypha_Wisdom`,
+        summary: `Intertestamental books (200 BC–AD 100): Sirach (~180 BC, Hebrew recovered in Cairo Genizah, Qumran, Masada), Tobit, Wisdom of Solomon, 1–2 Maccabees, 1–2 Esdras.`,
+        facts: `Wisdom / Sophia imagery: "Who can number the sand of the sea, and the drops of rain, and the days of eternity?"\nHebrew manuscripts of Sirach recovered in Cairo synagogue genizah (1890s)`
+      },
+      {
+        id: `src-ark`,
+        title: `Noah's Ark vs. Ark of the Covenant (80,000×)`,
+        domain: `scripture`,
+        domainLabel: `Scripture & Canon`,
+        anchorDec: 80000,
+        sheetRef: `26_Apocrypha_Wisdom`,
+        summary: `Exact volumetric ratio between Noah's Ark (450,000 cubic cubits) and the Ark of the Covenant (5.625 cubic cubits) equals exactly 80,000.`,
+        facts: `450,000 / 5.625 = 80,000 (0x13880 in 18-bit register; two's comp 182,144 / 0x2C780)`
+      },
+      {
+        id: `src-brandenburg`,
+        title: `Brandenburg Concertos (BWV 1046–1051) & BWV 1043`,
+        domain: `ciphers`,
+        domainLabel: `Ciphers & OS`,
+        anchorDec: 1048,
+        sheetRef: `28_Brandenburg_Harmonic`,
+        summary: `Bach's ritornello cyclic architecture (F major BWV 1046, G major BWV 1048–1049, D major BWV 1050, B♭ major BWV 1051) and D minor–F major–D minor symmetry (BWV 1043).`,
+        facts: `BWV 1046 No. 1 (F major): I. Allegro (4:37), II. Adagio (4:42), III. Allegro (4:33), IV. Menuet/Polacca (8:01)\nBWV 1048: 3 violins, 3 violas, 3 cellos + Phrygian two-chord cadence`
+      },
+      {
+        id: `src-audio`,
+        title: `18-Bit WAV & Moon Light Sound Bridge (908.80 s)`,
+        domain: `ciphers`,
+        domainLabel: `Ciphers & OS`,
+        anchorDec: 909,
+        sheetRef: `30_Audio_1055_427_Bridge`,
+        summary: `18-bit PCM audio suite (1,055 Hz sine, 320/427/692 Hz triad with 1.055 Hz LFO, 316/366 ms stereo delay) and 15m 8.80s Moon Light Sound Bridge (427, 143, 120, 13 Hz).`,
+        facts: `moon_light_sound_bridge_15m8p80s.wav: 908.80s, 11,025 Hz, 19.11 MB\n8.80s cycle: 427 Hz (1.5s), 143 Hz (1.5s), 120 Hz (1.5s), 13 Hz (1.5s), 4-chord (2.0s)`
+      },
+      {
+        id: `src-orion-gemini`,
+        title: `Orion & Gemini 11-Constellation Matrix`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 11,
+        sheetRef: `27_Orion_Gemini_Matrix`,
+        summary: `11-constellation Orion–Gemini Genesis Engine uniting Giza star shafts with classical mythology (Homer, Virgil, Hungarian Nimród bow & Orion's Belt Bírópálca) and deep-sky APOD.`,
+        facts: `Gemini objects: M35, NGC 2158, Eskimo Nebula, Medusa Nebula, NGC 2266\nOrion: Horace Ode 3.27.18, Odyssey 5.283, Aeneid 1.535`
+      },
+      {
+        id: `src-giant-impact`,
+        title: `Giant-Impact Hypothesis (Earth–Moon Mantle Parity)`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 25,
+        sheetRef: `29_Solar_Crater_Impact`,
+        summary: `Apollo oxygen isotopes match Earth; small lunar iron core (<25% radius vs ~50% terrestrial); Theia core accretion explains Earth's highest planetary density.`,
+        facts: `Anorthositic crust & KREEP samples indicate ancient lunar magma ocean\nLinks to Earth–Moon 400⁰ baseline in Genesis Sphere Simulation`
+      },
+      {
+        id: `src-parker`,
+        title: `Parker Solar Probe (9.86 R☉ · 690,000 km/h)`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 690,
+        sheetRef: `29_Solar_Crater_Impact`,
+        summary: `NASA solar corona probe (launched 2018) using Venus gravity assists to reach 9.86 solar radii (6.9M km) at 191 km/s (0.064% speed of light).`,
+        facts: `Fastest human-built object: 690,000 km/h (430,000 mph) at 2024 perihelion`
+      },
+      {
+        id: `src-crater`,
+        title: `Barringer Meteor Crater, Arizona & Apollo Training`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 270,
+        sheetRef: `29_Solar_Crater_Impact`,
+        summary: `Canyon Diablo impact site studied by Shoemaker, Barringer, and Kring; served as USGS/NASA Apollo and Artemis lunar surface geological training ground.`,
+        facts: `Meteor Crater stratigraphy & METCRAX meteorological studies; ~270,000 visitors/yr`
+      },
+      {
+        id: `src-xray`,
+        title: `Soft-X-Ray Water Window & Demagnetization`,
+        domain: `cosmos`,
+        domainLabel: `Cosmology & Geometry`,
+        anchorDec: 230,
+        sheetRef: `29_Solar_Crater_Impact`,
+        summary: `Ultrafast energy-dispersive soft-x-ray diffraction in the water window and EUV coherence tomography of magnetic nanolayers.`,
+        facts: `Optica 8, 230–238 (2021); Phys. Rev. Lett. 103, 257402 (2009)`
+      },
+      {
+        id: `src-366-nonoverlap`,
+        title: `366-Slot Non-Overlap & S₀ ↔ e₀ Loop`,
+        domain: `register`,
+        domainLabel: `18-Bit & Code`,
+        anchorDec: 366,
+        sheetRef: `18_366_NonOverlap_Omni`,
+        summary: `Partitions 360° into 366 half-open intervals [Start, End) with 183 A.M. + 183 P.M. slots, closing S₀ (400⁴ = 2.56×10¹⁰) and e₀ (0,0,0) back onto NONE (\\ /).`,
+        facts: `Δθ = 0.983607° (0.017167 rad) | 1,440.00 min = 24.00 hrs at slot 365\n732 (2-yr) & 1,098 (3-yr) non-overlapping slots`
+      }
+    ];
+
+    const KEYPAD_TABLE = [
+      { slot: 1,  r: 0, c: 0, x: `0.0`,   y: `11.0`,    Key_0deg_Standard: `1`, Key_90deg_Right: `*`, Key_180deg_Right_Again: `#`, Key_180deg_RIGHT_IS_LEFT: `*` },
+      { slot: 2,  r: 0, c: 1, x: `4.125`, y: `11.0`,    Key_0deg_Standard: `2`, Key_90deg_Right: `7`, Key_180deg_Right_Again: `0`, Key_180deg_RIGHT_IS_LEFT: `0` },
+      { slot: 3,  r: 0, c: 2, x: `8.25`,  y: `11.0`,    Key_0deg_Standard: `3`, Key_90deg_Right: `4`, Key_180deg_Right_Again: `*`, Key_180deg_RIGHT_IS_LEFT: `#` },
+      { slot: 4,  r: 1, c: 0, x: `0.0`,   y: `7.3333`,  Key_0deg_Standard: `4`, Key_90deg_Right: `1`, Key_180deg_Right_Again: `9`, Key_180deg_RIGHT_IS_LEFT: `7` },
+      { slot: 5,  r: 1, c: 1, x: `4.125`, y: `7.3333`,  Key_0deg_Standard: `5`, Key_90deg_Right: `0`, Key_180deg_Right_Again: `8`, Key_180deg_RIGHT_IS_LEFT: `8` },
+      { slot: 6,  r: 1, c: 2, x: `8.25`,  y: `7.3333`,  Key_0deg_Standard: `6`, Key_90deg_Right: `8`, Key_180deg_Right_Again: `7`, Key_180deg_RIGHT_IS_LEFT: `9` },
+      { slot: 7,  r: 2, c: 0, x: `0.0`,   y: `3.6667`,  Key_0deg_Standard: `7`, Key_90deg_Right: `5`, Key_180deg_Right_Again: `6`, Key_180deg_RIGHT_IS_LEFT: `4` },
+      { slot: 8,  r: 2, c: 1, x: `4.125`, y: `3.6667`,  Key_0deg_Standard: `8`, Key_90deg_Right: `2`, Key_180deg_Right_Again: `5`, Key_180deg_RIGHT_IS_LEFT: `5` },
+      { slot: 9,  r: 2, c: 2, x: `8.25`,  y: `3.6667`,  Key_0deg_Standard: `9`, Key_90deg_Right: `#`, Key_180deg_Right_Again: `4`, Key_180deg_RIGHT_IS_LEFT: `6` },
+      { slot: 10, r: 3, c: 0, x: `0.0`,   y: `0.0`,     Key_0deg_Standard: `*`, Key_90deg_Right: `9`, Key_180deg_Right_Again: `3`, Key_180deg_RIGHT_IS_LEFT: `1` },
+      { slot: 11, r: 3, c: 1, x: `4.125`, y: `0.0`,     Key_0deg_Standard: `0`, Key_90deg_Right: `6`, Key_180deg_Right_Again: `2`, Key_180deg_RIGHT_IS_LEFT: `2` },
+      { slot: 12, r: 3, c: 2, x: `8.25`,  y: `0.0`,     Key_0deg_Standard: `#`, Key_90deg_Right: `3`, Key_180deg_Right_Again: `1`, Key_180deg_RIGHT_IS_LEFT: `3` }
+    ];
+
+    const WORKBOOK_32 = [
+      { idx: 0,  tab: `00_Center_e0_Origin`,       tier: `core`, anchor: `e_0 / SELF / 000_e0_s0_Origin master sum`, dec: 0 },
+      { idx: 1,  tab: `01_Set_1_14_POSIX`,         tier: `core`, anchor: `Linux/Unix/Chrome/Android 3 base folders (+242/-242)`, dec: 242 },
+      { idx: 2,  tab: `02_Set_13_14_Windows`,      tier: `core`, anchor: `Windows 4 base folders: Docs, Images, Music, Videos`, dec: 320 },
+      { idx: 3,  tab: `03_Set_0_13_Closure`,       tier: `core`, anchor: `Origin e_0 <-> S_0 (400^n radial ladder, C_e/r -> 0)`, dec: 13 },
+      { idx: 4,  tab: `04_Reg18_131130`,           tier: `core`, anchor: `18-bit midpoint 2^17 + 58 (131,130 / 131,014)`, dec: 131130 },
+      { idx: 5,  tab: `05_CenterLock_7333`,        tier: `core`, anchor: `7333 Center Lock (-7333 <-> 138,405 <-> +7333)`, dec: 7333 },
+      { idx: 6,  tab: `06_ZION_Matrix_320`,        tier: `core`, anchor: `ZION bidirectional (Z=90, I=73, O=79, N=78, Σ=320)`, dec: 320 },
+      { idx: 7,  tab: `07_Omni_400n_Ladder`,       tier: `core`, anchor: `400^n radial shells (n=-1..4) with 5.145° lift`, dec: 400 },
+      { idx: 8,  tab: `08_AIV150IVVI_Key`,         tier: `core`, anchor: `1602 Bishops' Bible key: AIV(224)+150+IVVI(318)=692`, dec: 692 },
+      { idx: 9,  tab: `09_Cycle13_427_Index`,      tier: `core`, anchor: `Cycle 13 (427) + 4 Scripts (98 glyphs) + Roman I-M (1,666)`, dec: 427 },
+      { idx: 10, tab: `10_Alpha_A_to_E`,           tier: `core`, anchor: `Alphabet organizer bucket A-E wired to Key 427`, dec: 427 },
+      { idx: 11, tab: `11_Alpha_F_to_J`,           tier: `core`, anchor: `Alphabet organizer bucket F-J wired to Key 427`, dec: 427 },
+      { idx: 12, tab: `12_Alpha_K_to_O`,           tier: `core`, anchor: `Alphabet organizer bucket K-O wired to Key 427`, dec: 427 },
+      { idx: 13, tab: `13_Alpha_P_to_T`,           tier: `core`, anchor: `Alphabet organizer bucket P-T wired to Key 427`, dec: 427 },
+      { idx: 14, tab: `14_Alpha_U_to_Z`,           tier: `core`, anchor: `Alphabet organizer bucket U-Z wired to Key 427`, dec: 427 },
+      { idx: 15, tab: `15_Alpha_0_to_9`,           tier: `core`, anchor: `Numeric organizer bucket 0-9 wired to Key 427`, dec: 427 },
+      { idx: 16, tab: `16_Genesis_314_316`,        tier: `core`, anchor: `3:14 (π) × 3:16 meridian (+0.01841 rad / 1.055°)`, dec: 1055 },
+      { idx: 17, tab: `17_Master_Closure`,         tier: `core`, anchor: `Automated closure check (18 == 18, 0x00000, PASS)`, dec: 18 },
+      { idx: 18, tab: `18_366_NonOverlap_Omni`,    tier: `core`, anchor: `366 half-open slots (183+183), 732 (2-yr), 1098 (3-yr)`, dec: 366 },
+      { idx: 19, tab: `19_S0_e0_NONE_VoidGate`,    tier: `core`, anchor: `S_0 -> S_0; e_0 -> e_0; NONE \\ /; 010 (2) -> 0`, dec: 2 },
+      { idx: 20, tab: `20_128Key_Keypad_RAID`,     tier: `ext`,  anchor: `128-key ASCII cipher & 12-node Phone Keypad XOR parity`, dec: 128 },
+      { idx: 21, tab: `21_Giza_134_3_Sightline`,   tier: `ext`,  anchor: `Great Pyramid 230.33m / 146.6m, 134:3° SE (R=99.1%)`, dec: 134 },
+      { idx: 22, tab: `22_GenesisAI_FORTRAN_Rings`,tier: `ext`,  anchor: `FORTRAN 2018 Rings 00..08 (37 dirs, 6 files, 43 items)`, dec: 43 },
+      { idx: 23, tab: `23_1602_Bishops_Concordance`,tier: `ext`, anchor: `Genesis 1:1–8, Psalm 23:3, John 1:1–5 & Adam Kadmon`, dec: 1602 },
+      { idx: 24, tab: `24_Psalm_150_Hallel`,       tier: `ext`,  anchor: `Final Hallel (146–150), Book V (107–150), Boys 1615 Apoc.`, dec: 150 },
+      { idx: 25, tab: `25_Quran_21_104_AlMuid`,    tier: `ext`,  anchor: `Al-Mu'id (60/99), Qur'an 21:104 scroll fold & 16:48 shadow`, dec: 104 },
+      { idx: 26, tab: `26_Apocrypha_Wisdom`,       tier: `ext`,  anchor: `Sirach (180 BC), Wisdom/Sophia, Ark ratio 80,000×`, dec: 80000 },
+      { idx: 27, tab: `27_Orion_Gemini_Matrix`,    tier: `ext`,  anchor: `11-constellation Orion-Gemini Genesis Engine & APOD`, dec: 11 },
+      { idx: 28, tab: `28_Brandenburg_Harmonic`,   tier: `ext`,  anchor: `BWV 1046–1051 & BWV 1043 ritornello fast-slow-fast loop`, dec: 1048 },
+      { idx: 29, tab: `29_Solar_Crater_Impact`,    tier: `ext`,  anchor: `Parker 9.86 R☉ (690k km/h), Giant Impact, Barringer, X-Ray`, dec: 690 },
+      { idx: 30, tab: `30_Audio_1055_427_Bridge`,  tier: `ext`,  anchor: `908.80s Moon Light Sound Bridge (427/143/120/13 Hz) & 1055 Hz`, dec: 909 },
+      { idx: 31, tab: `31_32Sheet_Master_ZeroGate`,tier: `ext`,  anchor: `32-sheet (2^5) unified convergence -> 0x00000 (Δ = 0)`, dec: 32 }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      searchQuery: ``,
+      domainFilter: `all`,
+      bookmarksOnly: false,
+      bookmarks: [],
+      selectedSourceId: `src-131130`,
+      regVal: 131130,
+      centerLock: 7333,
+      slotIdx: 90,
+      decoderText: `AIV150IVVI`,
+      keypadMode: `Key_180deg_Right_Again`,
+      workbookTier: `all`,
+      decodedLog: [],
+      camYaw: 0.62,
+      camPitch: 0.34,
+      camZoom: 1.0
+    };
+
+    let audioCtx = null;
+    let audioNodes = null;
+    let isAudioPlaying = false;
+    let isDragging3D = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+
+    // =========================================================================
+    // 3. MATH & 18-BIT OMNI HELPERS
+    // =========================================================================
+    function mask18(v) {
+      return (Number(v) & MASK_18) >>> 0;
+    }
+
+    function toHex18(v) {
+      const m = mask18(v);
+      return `0x` + m.toString(16).toUpperCase().padStart(5, `0`);
+    }
+
+    function toBin18(v) {
+      const m = mask18(v);
+      return m.toString(2).padStart(18, `0`);
+    }
+
+    function computeOmni18(val, centerSeed) {
+      const v = mask18(val);
+      const c = mask18(centerSeed);
+      const deltaMid = v - MID_18;
+      const mirror18 = mask18(MID_18 - deltaMid);
+      const twosComp = mask18(MAX_18 - v);
+      const closure  = mask18(v + twosComp);
+      const cMid     = mask18(MID_18 + c);
+      const cNeg     = mask18(MAX_18 - c);
+      const cClos    = mask18(c + cNeg);
+
+      return {
+        v, c, deltaMid, mirror18, twosComp, closure, cMid, cNeg, cClos
+      };
+    }
+
+    function computeLift(scale, thetaRad) {
+      const r = Math.abs(scale);
+      const s0 = Math.sin(thetaRad);
+      const c0 = Math.cos(thetaRad);
+      const px = r === 0 ? 0 : -r * c0;
+      const py = r === 0 ? 0 : -r * s0 * ASPECT_4_3;
+      const lx = r === 0 ? 0 : -r * COS_PHI * c0;
+      const ly = r === 0 ? 0 : -r * COS_PHI * s0;
+      const lz = r === 0 ? 0 : r * SIN_PHI;
+      return { px, py, lx, ly, lz, s0, c0 };
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            searchQuery: appState.searchQuery,
+            domainFilter: appState.domainFilter,
+            bookmarksOnly: appState.bookmarksOnly,
+            bookmarks: appState.bookmarks,
+            selectedSourceId: appState.selectedSourceId,
+            regVal: appState.regVal,
+            centerLock: appState.centerLock,
+            slotIdx: appState.slotIdx,
+            decoderText: appState.decoderText,
+            keypadMode: appState.keypadMode,
+            workbookTier: appState.workbookTier,
+            decodedLog: appState.decodedLog.slice(0, 25),
+            camYaw: appState.camYaw,
+            camPitch: appState.camPitch,
+            camZoom: appState.camZoom
+          });
+        } catch (err) {
+          // Safe fallback if host rejects transient update
+        }
+      }
+    }
+
+    function showStatus(msg, isError) {
+      const el = document.getElementById(`global-status-msg`);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError ? `inline-status err` : `inline-status ok`;
+    }
+
+    // =========================================================================
+    // 4. RENDER: KPI STRIP & SOURCE EXPLORER
+    // =========================================================================
+    function renderKpis() {
+      const o = computeOmni18(appState.regVal, appState.centerLock);
+      const k = appState.slotIdx;
+      const startDeg = (k * 360) / 366;
+      const hemi = k <= 182 ? `OUTBOUND (+1) A.M.` : `RETURN (-1) P.M.`;
+
+      const kpiDec = document.getElementById(`kpi-reg-dec`);
+      const kpiHex = document.getElementById(`kpi-reg-hex`);
+      const kpiTwos = document.getElementById(`kpi-twos-hex`);
+      const kpiClos = document.getElementById(`kpi-closure-status`);
+      const kpiSlot = document.getElementById(`kpi-slot-val`);
+      const kpiSlotSub = document.getElementById(`kpi-slot-sub`);
+
+      if (kpiDec) kpiDec.textContent = o.v.toLocaleString(`en-US`);
+      if (kpiHex) kpiHex.textContent = `${toHex18(o.v)} · Δ_mid = ${o.deltaMid >= 0 ? `+` : ``}${o.deltaMid.toLocaleString(`en-US`)}`;
+      if (kpiTwos) kpiTwos.textContent = toHex18(o.twosComp);
+      if (kpiClos) kpiClos.textContent = `${o.twosComp.toLocaleString(`en-US`)} · CLOSURE_0 = ${o.closure} (Δ = 0)`;
+      if (kpiSlot) kpiSlot.textContent = `Slot ${k} / 366`;
+      if (kpiSlotSub) kpiSlotSub.textContent = `${startDeg.toFixed(2)}° · ${hemi}`;
+    }
+
+    function getFilteredSources() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return NOTEBOOK_SOURCES.filter(function(src) {
+        if (appState.domainFilter !== `all` && src.domain !== appState.domainFilter) return false;
+        if (appState.bookmarksOnly && appState.bookmarks.indexOf(src.id) === -1) return false;
+        if (!q) return true;
+        const hay = `${src.title} ${src.summary} ${src.facts} ${src.sheetRef} ${src.anchorDec} ${toHex18(src.anchorDec)}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+
+    function renderSources() {
+      const container = document.getElementById(`source-cards-container`);
+      const matchBadge = document.getElementById(`source-match-badge`);
+      const bmCountEl = document.getElementById(`bookmark-count`);
+      const searchSub = document.getElementById(`kpi-search-sub`);
+      if (!container) return;
+
+      if (bmCountEl) bmCountEl.textContent = String(appState.bookmarks.length);
+
+      const list = getFilteredSources();
+      if (matchBadge) matchBadge.textContent = `${list.length} Source${list.length === 1 ? `` : `s`} Matched`;
+      if (searchSub) searchSub.textContent = `${list.length} / ${NOTEBOOK_SOURCES.length} Sources Visible · Δ = 0`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="panel"><span class="mono-label">No matching notebook sources</span><p class="prose-note">No indexed source matched “${escapeHtml(appState.searchQuery)}”. Clear the search filter or switch domains to view all 24 grounded sources.</p><div class="btn-row"><button type="button" class="btn btn-primary" onclick="clearGlobalSearch()">Show All 24 Sources</button></div></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(function(src) {
+        const isSel = src.id === appState.selectedSourceId;
+        const isBm  = appState.bookmarks.indexOf(src.id) !== -1;
+        return `
+          <div class="card-wrapper">
+            <article class="source-card ${isSel ? `selected` : ``}">
+              <div style="display: grid; gap: var(--space-xs);">
+                <div class="source-card-meta">
+                  <span class="badge">${escapeHtml(src.domainLabel)}</span>
+                  <span class="mono-val" style="font-size: var(--label-size); color: var(--primary);">${toHex18(src.anchorDec)} (${src.anchorDec.toLocaleString(`en-US`)})</span>
+                </div>
+                <h3 class="source-card-title">${escapeHtml(src.title)}</h3>
+                <p class="source-card-desc">${escapeHtml(src.summary)}</p>
+              </div>
+              <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-xs);">
+                <span class="mono-label" style="font-size: 0.7rem;">${escapeHtml(src.sheetRef)}</span>
+                <div class="btn-row">
+                  <button type="button" class="chip-btn ${isBm ? `active` : ``}" onclick="toggleBookmarkById('${src.id}')">${isBm ? `Saved` : `Save`}</button>
+                  <button type="button" class="btn btn-sm ${isSel ? `btn-primary` : ``}" onclick="selectSource('${src.id}')">${isSel ? `Inspecting` : `Inspect`}</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderSourceDetail() {
+      const src = NOTEBOOK_SOURCES.find(function(s) { return s.id === appState.selectedSourceId; }) || NOTEBOOK_SOURCES[0];
+      if (!src) return;
+
+      const domainBadge = document.getElementById(`detail-domain-badge`);
+      const titleEl     = document.getElementById(`detail-title`);
+      const anchorEl    = document.getElementById(`detail-anchor-line`);
+      const summaryEl   = document.getElementById(`detail-summary`);
+      const factsEl     = document.getElementById(`detail-facts-well`);
+      const bmBtn       = document.getElementById(`detail-bookmark-btn`);
+
+      const isBm = appState.bookmarks.indexOf(src.id) !== -1;
+      if (domainBadge) domainBadge.textContent = `${src.domainLabel} · ${src.sheetRef}`;
+      if (titleEl) titleEl.textContent = src.title;
+      if (anchorEl) anchorEl.textContent = `ANCHOR: ${src.anchorDec.toLocaleString(`en-US`)} · ${toHex18(src.anchorDec)} · TWO'S COMP ${toHex18(MAX_18 - mask18(src.anchorDec))}`;
+      if (summaryEl) summaryEl.textContent = src.summary;
+      if (factsEl) factsEl.innerHTML = escapeHtml(src.facts).replace(/\n/g, `<br>`);
+      if (bmBtn) bmBtn.textContent = isBm ? `Bookmarked` : `Bookmark`;
+    }
+
+    // =========================================================================
+    // 5. RENDER: 18-BIT REGISTER, BIT TOGGLES & 3D VOLUMETRIC LIFT CANVAS
+    // =========================================================================
+    function renderBitGrid() {
+      const grid = document.getElementById(`bit-grid`);
+      if (!grid) return;
+      const bin = toBin18(appState.regVal);
+      let html = ``;
+      for (let i = 0; i < 18; i++) {
+        const bitPos = 17 - i;
+        const ch = bin.charAt(i);
+        const isOn = ch === `1`;
+        html += `
+          <button type="button" class="bit-cell ${isOn ? `on` : ``} ${bitPos === 17 ? `msb` : ``}"
+                  onclick="toggleBit(${bitPos})"
+                  aria-pressed="${isOn ? `true` : `false`}"
+                  title="Toggle bit b${bitPos} (2^${bitPos} = ${(1 << bitPos).toLocaleString(`en-US`)})">
+            <span class="bit-idx">b${bitPos}</span>
+            <span class="bit-val">${ch}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderRegisterTables() {
+      const o = computeOmni18(appState.regVal, appState.centerLock);
+      const summaryEl = document.getElementById(`reg-math-summary`);
+      const tbody     = document.getElementById(`reg-state-tbody`);
+      const anchorsTb = document.getElementById(`anchors-tbody`);
+
+      const bin = toBin18(o.v);
+      const octGroups = `${bin.slice(0,6)} ${bin.slice(6,12)} ${bin.slice(12,18)}`;
+      const octStr = o.v.toString(8).padStart(6, `0`);
+
+      if (summaryEl) {
+        summaryEl.innerHTML =
+          `VAL = ${o.v.toLocaleString(`en-US`)} (${toHex18(o.v)}) | OCT = ${octStr}₈ [${octGroups}]<br>` +
+          `MID (2¹⁷ = 131,072) Δ = ${o.deltaMid >= 0 ? `+` : ``}${o.deltaMid.toLocaleString(`en-US`)} | MIRROR = ${o.mirror18.toLocaleString(`en-US`)} (${toHex18(o.mirror18)})<br>` +
+          `CENTER LOCK e₀ = ${o.c.toLocaleString(`en-US`)} (${toHex18(o.c)}) -> SHIFTED ${o.cMid.toLocaleString(`en-US`)} (${toHex18(o.cMid)}) | CLOSURE Δ = ${o.closure}`;
+      }
+
+      const states = [
+        { lbl: `MID_2^17`,    val: MID_18,               th: 0.0 },
+        { lbl: `INPUT_VAL`,   val: o.v,                  th: 0.0 },
+        { lbl: `MID_OFFSET`,  val: Math.abs(o.deltaMid), th: 0.5 * Math.PI },
+        { lbl: `CENTER_LOCK`, val: o.cMid,               th: 0.0 },
+        { lbl: `NEG_CENTER`,  val: o.cNeg,               th: Math.PI },
+        { lbl: `MIRROR_18`,   val: o.mirror18,           th: Math.PI },
+        { lbl: `TWOS_COMP`,   val: o.twosComp,           th: 1.5 * Math.PI },
+        { lbl: `CLOSURE_0`,   val: o.closure,            th: 2.0 * Math.PI }
+      ];
+
+      if (tbody) {
+        tbody.innerHTML = states.map(function(st) {
+          const lf = computeLift(st.val, st.th);
+          return `
+            <tr>
+              <td class="mono-cell">${st.lbl}</td>
+              <td class="num">${st.val.toLocaleString(`en-US`)}</td>
+              <td class="mono-cell" style="color: var(--tertiary);">${toHex18(st.val)}</td>
+              <td class="num">(${lf.px.toFixed(1)}, ${lf.py.toFixed(1)})</td>
+              <td class="num">(${lf.lx.toFixed(1)}, ${lf.ly.toFixed(1)}, ${lf.lz >= 0 ? `+` : ``}${lf.lz.toFixed(1)})</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (anchorsTb) {
+        anchorsTb.innerHTML = VERIFIED_ANCHORS.map(function(a) {
+          const oa = computeOmni18(a.dec, appState.centerLock);
+          const isAct = oa.v === o.v;
+          return `
+            <tr class="clickable-row ${isAct ? `active-row` : ``}" onclick="jumpToAnchor(${a.dec}, '${escapeHtml(a.name)}')">
+              <td><strong>${escapeHtml(a.name)}</strong><br><span class="mono-label" style="font-size: 0.68rem;">${escapeHtml(a.note)}</span></td>
+              <td class="num">${oa.v.toLocaleString(`en-US`)}</td>
+              <td class="mono-cell" style="color: var(--primary);">${toHex18(oa.v)}</td>
+              <td class="num">${oa.deltaMid >= 0 ? `+` : ``}${oa.deltaMid.toLocaleString(`en-US`)}</td>
+              <td class="mono-cell">${toHex18(oa.twosComp)} (Δ=${oa.closure})</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function project3D(x, y, z, w, h, scalePx) {
+      const cy = Math.cos(appState.camYaw);
+      const sy = Math.sin(appState.camYaw);
+      const cp = Math.cos(appState.camPitch);
+      const sp = Math.sin(appState.camPitch);
+
+      // Rotate around Z (azimuth yaw), then tilt X (elevation pitch)
+      const xr = x * cy - y * sy;
+      const yr = x * sy + y * cy;
+      const yTilt = yr * cp - z * sp;
+      const zTilt = yr * sp + z * cp;
+
+      const persp = 4.2 / (4.2 + yTilt * 0.28);
+      return {
+        sx: w * 0.5 + xr * scalePx * persp * appState.camZoom,
+        sy: h * 0.52 - zTilt * scalePx * persp * appState.camZoom,
+        depth: yTilt
+      };
+    }
+
+    function draw3DLiftCanvas() {
+      const canvas = document.getElementById(`lift-3d-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = 380;
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const cBg      = getCssToken(`--background`);
+      const cGrid    = getCssToken(`--outline-variant`);
+      const cOutline = getCssToken(`--outline`);
+      const cText    = getCssToken(`--on-surface`);
+      const cMuted   = getCssToken(`--on-surface-variant`);
+      const cBrass   = getCssToken(`--data-1`);
+      const cSky     = getCssToken(`--data-2`);
+      const cMint    = getCssToken(`--data-3`);
+      const cCoral   = getCssToken(`--data-4`);
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      const scalePx = Math.min(w, h) * 0.28;
+      const o = computeOmni18(appState.regVal, appState.centerLock);
+
+      // Normalize active value to unit sphere radius [0.25 .. 1.35] so even small/large anchors render legibly
+      const normR = 0.35 + (o.v / MAX_18) * 1.0;
+      const normMir = 0.35 + (o.mirror18 / MAX_18) * 1.0;
+      const liftOut = computeLift(normR, 0.0);
+      const liftMir = computeLift(normMir, Math.PI);
+      const liftOff = computeLift(Math.max(0.2, Math.abs(o.deltaMid) / MAX_18), Math.PI * 0.5);
+
+      // Draw inverted 8.25 x 11 planar grid on z = 0
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      const gx = 0.825 * 1.5;
+      const gy = 1.1 * 1.5;
+      for (let i = -2; i <= 2; i++) {
+        const p1 = project3D((i / 2) * gx, -gy, 0, w, h, scalePx);
+        const p2 = project3D((i / 2) * gx,  gy, 0, w, h, scalePx);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+
+        const p3 = project3D(-gx, (i / 2) * gy, 0, w, h, scalePx);
+        const p4 = project3D( gx, (i / 2) * gy, 0, w, h, scalePx);
+        ctx.beginPath(); ctx.moveTo(p3.sx, p3.sy); ctx.lineTo(p4.sx, p4.sy); ctx.stroke();
+      }
+
+      // Draw 3:14 equatorial circle (z = 0) and 3:16 tilted ecliptic ring (phi = 5.145 deg, exaggerated 3x visually for clarity with exact angle labeled)
+      const visPhi = PHI_RAD * 2.5;
+      ctx.beginPath();
+      ctx.strokeStyle = cOutline;
+      ctx.lineWidth = 1.2;
+      for (let deg = 0; deg <= 360; deg += 6) {
+        const th = deg * Math.PI / 180;
+        const p = project3D(Math.cos(th) * 1.25, Math.sin(th) * 1.25, 0, w, h, scalePx);
+        if (deg === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+
+      // 3:16 ecliptic tilted plane
+      ctx.beginPath();
+      ctx.strokeStyle = cCoral;
+      ctx.setLineDash([4, 4]);
+      for (let deg = 0; deg <= 360; deg += 6) {
+        const th = deg * Math.PI / 180;
+        const px = Math.cos(th) * 1.25;
+        const py = Math.sin(th) * 1.25;
+        const pz = -px * Math.sin(visPhi);
+        const p = project3D(px * Math.cos(visPhi), py, pz + 0.18, w, h, scalePx);
+        if (deg === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Polar spine (+Z / -Z)
+      const pTop = project3D(0, 0,  1.1, w, h, scalePx);
+      const pBot = project3D(0, 0, -0.9, w, h, scalePx);
+      const p0   = project3D(0, 0,  0,   w, h, scalePx);
+      ctx.strokeStyle = cMuted;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pTop.sx, pTop.sy); ctx.lineTo(pBot.sx, pBot.sy); ctx.stroke();
+
+      // Outbound (+1) vector in Brass
+      const pOut = project3D(liftOut.lx, liftOut.ly, liftOut.lz * 2.5 + 0.16, w, h, scalePx);
+      ctx.strokeStyle = cBrass;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(pOut.sx, pOut.sy); ctx.stroke();
+
+      // Mirror / Return (-1) vector in Horizon Sky
+      const pMir = project3D(liftMir.lx, liftMir.ly, liftMir.lz * 2.5 + 0.16, w, h, scalePx);
+      ctx.strokeStyle = cSky;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(pMir.sx, pMir.sy); ctx.stroke();
+
+      // Offset vector (+Y) in Mint
+      const pOff = project3D(liftOff.lx, liftOff.ly, liftOff.lz * 2.5 + 0.08, w, h, scalePx);
+      ctx.strokeStyle = cMint;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(pOff.sx, pOff.sy); ctx.stroke();
+
+      // Closure return chord (Mirror -> Outbound -> Origin)
+      ctx.strokeStyle = cGrid;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(pOut.sx, pOut.sy); ctx.lineTo(pMir.sx, pMir.sy); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Node markers & monospace callouts
+      function drawNode(pt, color, label) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(pt.sx, pt.sy, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = `500 11px "JetBrains Mono", monospace`;
+        ctx.fillStyle = cText;
+        ctx.fillText(label, pt.sx + 8, pt.sy + 4);
+      }
+
+      drawNode(p0, cMint, `e₀ (0,0,0) \\ /`);
+      drawNode(pOut, cBrass, `OUT ${toHex18(o.v)}`);
+      drawNode(pMir, cSky, `RET ${toHex18(o.mirror18)}`);
+      drawNode(pOff, cMint, `Δ_mid ${o.deltaMid >= 0 ? `+` : ``}${o.deltaMid}`);
+
+      ctx.font = `500 11px "JetBrains Mono", monospace`;
+      ctx.fillStyle = cMuted;
+      ctx.fillText(`+90°N`, pTop.sx + 6, pTop.sy + 4);
+      ctx.fillText(`−90°S`, pBot.sx + 6, pBot.sy + 4);
+      ctx.fillStyle = cCoral;
+      ctx.fillText(`3:16 MERIDIAN (+1.055° / φ=5.145°)`, 12, 22);
+      ctx.fillStyle = cMuted;
+      ctx.fillText(`DRAG TO ORBIT · FRAME 8.25×11 INVERTED`, 12, h - 12);
+
+      ctx.restore();
+
+      // Update live telemetry well below 3D canvas
+      const telEl = document.getElementById(`lift-3d-telemetry`);
+      if (telEl) {
+        const realOut = computeLift(o.v, 0.0);
+        const realMir = computeLift(o.mirror18, Math.PI);
+        telEl.innerHTML =
+          `OUTBOUND (+1) @ θ=0: Planar=(${realOut.px.toFixed(2)}, ${realOut.py.toFixed(2)}) | 3D Lift=(${realOut.lx.toFixed(4)}, ${realOut.ly.toFixed(4)}, +${realOut.lz.toFixed(4)})<br>` +
+          `MIRROR (-1) @ θ=π: Planar=(${realMir.px.toFixed(2)}, ${realMir.py.toFixed(2)}) | 3D Lift=(+${realMir.lx.toFixed(4)}, ${realMir.ly.toFixed(4)}, +${realMir.lz.toFixed(4)})<br>` +
+          `CLOSURE: (18-bit Val + TwosComp) &amp; 0x3FFFF = ${o.closure} (0x00000) -> Void e₀ = (0, 0, 0)`;
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDER: 366-SLOT NON-OVERLAP RING & CYCLE 13 (4:2:7)
+    // =========================================================================
+    function draw366RingCanvas() {
+      const canvas = document.getElementById(`ring-366-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(280, Math.floor(rect.width));
+      const h = 360;
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const cBg    = getCssToken(`--background`);
+      const cGrid  = getCssToken(`--outline-variant`);
+      const cText  = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cBrass = getCssToken(`--data-1`);
+      const cSky   = getCssToken(`--data-2`);
+      const cMint  = getCssToken(`--data-3`);
+      const cCoral = getCssToken(`--data-4`);
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const R_out = Math.min(w, h) * 0.37;
+      const R_in  = R_out * 0.72;
+
+      // 18 Zero-Center Void Sets (20 deg full circle / 10 deg half circle)
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 18; i++) {
+        const ang = (i * 20 - 90) * Math.PI / 180;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ang) * R_out, cy + Math.sin(ang) * R_out);
+        ctx.stroke();
+      }
+
+      // Draw all 366 slots
+      const activeK = appState.slotIdx;
+      for (let k = 0; k < 366; k++) {
+        const a0 = ((k * 360 / 366) - 90) * Math.PI / 180;
+        const a1 = (((k + 1) * 360 / 366) - 90) * Math.PI / 180;
+        const isOut = k <= 182;
+        const isAct = k === activeK;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, isAct ? R_out + 8 : R_out, a0, a1);
+        ctx.arc(cx, cy, isAct ? R_in - 6 : R_in, a1, a0, true);
+        ctx.closePath();
+
+        if (isAct) {
+          ctx.fillStyle = cMint;
+        } else {
+          ctx.fillStyle = isOut ? cBrass : cSky;
+          ctx.globalAlpha = 0.28;
+        }
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      }
+
+      // 3:14 Horizon (180 deg) & 3:16 Meridian (181.055 deg) markers
+      const ang314 = (180 - 90) * Math.PI / 180;
+      const ang316 = (181.055 - 90) * Math.PI / 180;
+      ctx.strokeStyle = cCoral;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(ang316) * (R_out + 18), cy + Math.sin(ang316) * (R_out + 18));
+      ctx.stroke();
+
+      // Active slot pointer
+      const actAng = (((activeK + 0.5) * 360 / 366) - 90) * Math.PI / 180;
+      ctx.strokeStyle = cMint;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(actAng) * R_out, cy + Math.sin(actAng) * R_out);
+      ctx.stroke();
+
+      // Center Void e_0 circle
+      ctx.fillStyle = cBg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_in * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = cMint;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = `center`;
+      ctx.font = `500 12px "JetBrains Mono", monospace`;
+      ctx.fillStyle = cText;
+      ctx.fillText(`e₀ · 010 -> 0`, cx, cy - 4);
+      ctx.fillStyle = cMuted;
+      ctx.font = `400 10px "JetBrains Mono", monospace`;
+      ctx.fillText(`18 VOID SETS`, cx, cy + 12);
+
+      // Legend labels
+      ctx.textAlign = `left`;
+      ctx.fillStyle = cBrass;
+      ctx.fillText(`0–182 OUTBOUND (+1) A.M.`, 12, 20);
+      ctx.fillStyle = cSky;
+      ctx.fillText(`183–365 RETURN (-1) P.M.`, 12, 36);
+      ctx.fillStyle = cCoral;
+      ctx.fillText(`3:16 MERIDIAN (+1.055°)`, 12, h - 12);
+
+      ctx.restore();
+    }
+
+    function renderSlotTelemetry() {
+      const k = appState.slotIdx;
+      const startDeg = k * (360.0 / 366.0);
+      const endDeg   = (k + 1) * (360.0 / 366.0);
+      const rad      = startDeg * Math.PI / 180.0;
+      const sinV     = Math.sin(rad);
+      const cosV     = Math.cos(rad);
+      const hemi     = k <= 182 ? `OUTBOUND (+1) / A.M.` : `RETURN (-1) / P.M.`;
+      const mins     = (k + 1) * (1440.0 / 366.0);
+      const voidSet  = Math.floor(startDeg / 20.0) + 1;
+
+      const el = document.getElementById(`slot-telemetry-well`);
+      if (el) {
+        el.innerHTML =
+          `SLOT k = ${k} / 365 (ZERO OVERLAP) | HEMISPHERE: ${hemi}<br>` +
+          `INTERVAL: [${startDeg.toFixed(6)}°, ${endDeg.toFixed(6)}°) | Δθ = 0.983607°<br>` +
+          `RAD = ${rad.toFixed(6)} | SIN = ${sinV.toFixed(6)} | COS = ${cosV.toFixed(6)}<br>` +
+          `DIURNAL SWEEP = ${mins.toFixed(2)} min (${(mins / 60).toFixed(2)} hrs) | VOID SET #${voidSet} of 18`;
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER: WEB-FILE OMNI DECODER & 128-KEY PHONE KEYPAD RAID
+    // =========================================================================
+    function computeAsciiAnd18Bit(text) {
+      let asciiSum = 0;
+      for (let i = 0; i < text.length; i++) {
+        asciiSum += text.charCodeAt(i);
+      }
+      const byteLen = new TextEncoder().encode(text).length;
+      const raw = asciiSum + byteLen;
+      const reg18 = mask18(raw);
+      return { asciiSum, byteLen, raw, reg18 };
+    }
+
+    function runWebOmniDecoder() {
+      const textEl = document.getElementById(`decoder-text-input`);
+      const modeEl = document.getElementById(`keypad-mode-select`);
+      const resEl  = document.getElementById(`decoder-result-well`);
+      const ciphEl = document.getElementById(`keypad-cipher-well`);
+      const rtBadge = document.getElementById(`roundtrip-badge`);
+      const raidGrid = document.getElementById(`raid-nodes-grid`);
+
+      if (!textEl || !modeEl) return;
+      appState.decoderText = textEl.value;
+      appState.keypadMode  = modeEl.value;
+
+      const txt = appState.decoderText;
+      const stats = computeAsciiAnd18Bit(txt);
+      const o = computeOmni18(stats.reg18, appState.centerLock);
+      const lf = computeLift(o.v, 0.0);
+
+      if (resEl) {
+        resEl.innerHTML =
+          `CHARS: ${txt.length} | BYTES: ${stats.byteLen} | Σ_ASCII: ${stats.asciiSum.toLocaleString(`en-US`)}<br>` +
+          `18-BIT REGISTER (Σ + Bytes) &amp; 0x3FFFF = ${o.v.toLocaleString(`en-US`)} (${toHex18(o.v)})<br>` +
+          `BIN18: ${toBin18(o.v)} | TWO'S COMP: ${o.twosComp.toLocaleString(`en-US`)} (${toHex18(o.twosComp)}) | Δ = ${o.closure}<br>` +
+          `3D LIFT (φ=5.145°): (${lf.lx.toFixed(4)}, ${lf.ly.toFixed(4)}, +${lf.lz.toFixed(4)})`;
+      }
+
+      // 128-Key Numbering Index + Keypad Rotation Cipher (first 48 printable 7-bit chars for live interactive display)
+      const encMap = {};
+      const decMap = {};
+      KEYPAD_TABLE.forEach(function(r) {
+        encMap[r.Key_0deg_Standard] = r[appState.keypadMode];
+        decMap[r[appState.keypadMode]] = r.Key_0deg_Standard;
+      });
+
+      const sampleStr = txt.slice(0, 64);
+      const encodedTokens = [];
+      let non7BitCount = 0;
+
+      for (let i = 0; i < sampleStr.length; i++) {
+        const idx0 = sampleStr.charCodeAt(i);
+        if (idx0 >= 0 && idx0 <= 127) {
+          const revSlot = 129 - (idx0 + 1);
+          const digits = String(revSlot).padStart(3, `0`);
+          const tok = digits.split(``).map(function(d) { return encMap[d] || d; }).join(``);
+          encodedTokens.push(tok);
+        } else {
+          non7BitCount++;
+        }
+      }
+
+      // Round-trip verification
+      const decodedChars = encodedTokens.map(function(t) {
+        const origDigits = t.split(``).map(function(x) { return decMap[x] || x; }).join(``);
+        const revSlot = parseInt(origDigits, 10);
+        return String.fromCharCode((129 - revSlot) - 1);
+      }).join(``);
+
+      const clean7Bit = sampleStr.split(``).filter(function(c) { return c.charCodeAt(0) <= 127; }).join(``);
+      const roundTripOk = decodedChars === clean7Bit;
+
+      if (rtBadge) {
+        rtBadge.textContent = roundTripOk ? `ROUND-TRIP PASS (128-KEY)` : `ROUND-TRIP MISMATCH`;
+        rtBadge.className = roundTripOk ? `badge badge-positive` : `badge badge-error`;
+      }
+
+      // Stripe across 12 RAID nodes + compute bytewise XOR parity
+      const nodePayloads = [];
+      let maxLen = 0;
+      const nodeHtml = KEYPAD_TABLE.map(function(r) {
+        const slot = r.slot;
+        const keyRot = r[appState.keypadMode];
+        const striped = encodedTokens.filter(function(_, i) { return (i % 12) === (slot - 1); });
+        const stripeText = striped.length > 0 ? striped.join(` `) : `<EMPTY>`;
+        const payload = `SLOT=${slot}\nKEY=${keyRot}\nXY=${r.x},${r.y},0\nSTRIPE=${stripeText}\n`;
+        const bytes = new TextEncoder().encode(payload);
+        nodePayloads.push(bytes);
+        if (bytes.length > maxLen) maxLen = bytes.length;
+        return `
+          <div class="raid-node ${striped.length > 0 ? `active-stripe` : ``}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono-label">Node ${String(slot).padStart(2, `0`)}</span>
+              <span class="badge badge-brass">${escapeHtml(r.Key_0deg_Standard)} → ${escapeHtml(keyRot)}</span>
+            </div>
+            <div class="mono-val" style="font-size:0.72rem; color:var(--tertiary); word-break:break-all;">${escapeHtml(stripeText)}</div>
+            <div class="mono-label" style="font-size:0.65rem;">XY (${r.x}, ${r.y})</div>
+          </div>
+        `;
+      }).join(``);
+
+      const parity = new Uint8Array(maxLen);
+      nodePayloads.forEach(function(arr) {
+        for (let i = 0; i < arr.length; i++) {
+          parity[i] ^= arr[i];
+        }
+      });
+      const parityHex = Array.from(parity.slice(0, 12)).map(function(b) {
+        return b.toString(16).toUpperCase().padStart(2, `0`);
+      }).join(` `);
+
+      if (ciphEl) {
+        ciphEl.innerHTML =
+          `MODE: ${appState.keypadMode} | 7-BIT TOKENS: ${encodedTokens.length}${non7BitCount > 0 ? ` (${non7BitCount} non-ASCII skipped)` : ``}<br>` +
+          `ENCODED STREAM: ${escapeHtml(encodedTokens.slice(0, 10).join(` `))}${encodedTokens.length > 10 ? ` …` : ``}<br>` +
+          `PARITY_XOR.BIN (${maxLen} B): ${parityHex || `00`}`;
+      }
+
+      if (raidGrid) raidGrid.innerHTML = nodeHtml;
+      renderDecodedLog();
+    }
+
+    function renderDecodedLog() {
+      const listEl = document.getElementById(`decoded-log-list`);
+      const countEl = document.getElementById(`decoded-log-count`);
+      if (countEl) countEl.textContent = String(appState.decodedLog.length);
+      if (!listEl) return;
+
+      if (appState.decodedLog.length === 0) {
+        listEl.innerHTML = `No saved entries yet. Decode any string or file above and click "Save Decoded Entry to Log".`;
+        return;
+      }
+
+      listEl.innerHTML = appState.decodedLog.map(function(entry, idx) {
+        return `<div style="padding: var(--space-xs) 0; border-bottom: var(--hairline);">#${idx + 1} · <strong>${escapeHtml(entry.label)}</strong> — ${entry.dec.toLocaleString(`en-US`)} (${entry.hex}) · Δ=0</div>`;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 8. RENDER: 32-SHEET WORKBOOK MATRIX
+    // =========================================================================
+    function renderWorkbook32() {
+      const tbody = document.getElementById(`workbook-tbody`);
+      if (!tbody) return;
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      const rows = WORKBOOK_32.filter(function(w) {
+        if (appState.workbookTier !== `all` && w.tier !== appState.workbookTier) return false;
+        if (!q) return true;
+        const hay = `${String(w.idx).padStart(2, `0`)} ${w.tab} ${w.anchor} ${w.dec} ${toHex18(w.dec)}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8">No sheets match filter “${escapeHtml(appState.searchQuery)}”.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(w) {
+        const o = computeOmni18(w.dec, appState.centerLock);
+        const isAct = o.v === mask18(appState.regVal);
+        return `
+          <tr class="clickable-row ${isAct ? `active-row` : ``}" onclick="jumpToAnchor(${w.dec}, '${escapeHtml(w.tab)}')">
+            <td class="mono-cell">${String(w.idx).padStart(2, `0`)}</td>
+            <td class="mono-cell" style="color: var(--primary);">${escapeHtml(w.tab)}</td>
+            <td><span class="badge ${w.tier === `core` ? `badge-brass` : ``}">${w.tier === `core` ? `CORE 00–19` : `EXT 20–31`}</span></td>
+            <td>${escapeHtml(w.anchor)}</td>
+            <td class="num">${o.v.toLocaleString(`en-US`)}</td>
+            <td class="mono-cell" style="color: var(--tertiary);">${toHex18(o.v)}</td>
+            <td class="num">${o.twosComp.toLocaleString(`en-US`)} (${toHex18(o.twosComp)})</td>
+            <td class="num" style="color: var(--positive);">${o.closure}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 9. HOISTED EVENT HANDLERS (All onclick/oninput/onchange use function decls)
+    // =========================================================================
+    function refreshAllViews() {
+      renderKpis();
+      renderSources();
+      renderSourceDetail();
+      renderBitGrid();
+      renderRegisterTables();
+      draw3DLiftCanvas();
+      draw366RingCanvas();
+      renderSlotTelemetry();
+      renderWorkbook32();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderSources();
+      renderWorkbook32();
+      persistState();
+    }
+
+    function handleDomainChange(val) {
+      appState.domainFilter = val;
+      renderSources();
+      persistState();
+    }
+
+    function clearGlobalSearch() {
+      appState.searchQuery = ``;
+      appState.domainFilter = `all`;
+      appState.bookmarksOnly = false;
+      const inp = document.getElementById(`global-search-input`);
+      const sel = document.getElementById(`domain-filter-select`);
+      const bmBtn = document.getElementById(`btn-bookmarks-only`);
+      if (inp) inp.value = ``;
+      if (sel) sel.value = `all`;
+      if (bmBtn) bmBtn.classList.remove(`active`);
+      renderSources();
+      renderWorkbook32();
+      showStatus(`Filters reset — displaying all 24 sources and 32 workbook sheets.`, false);
+      persistState();
+    }
+
+    function toggleBookmarksFilter() {
+      appState.bookmarksOnly = !appState.bookmarksOnly;
+      const btn = document.getElementById(`btn-bookmarks-only`);
+      if (btn) btn.classList.toggle(`active`, appState.bookmarksOnly);
+      renderSources();
+      persistState();
+    }
+
+    function selectSource(id) {
+      appState.selectedSourceId = id;
+      renderSources();
+      renderSourceDetail();
+      persistState();
+    }
+
+    function toggleBookmarkById(id) {
+      const idx = appState.bookmarks.indexOf(id);
+      if (idx === -1) {
+        appState.bookmarks.push(id);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      renderSources();
+      renderSourceDetail();
+      persistState();
+    }
+
+    function toggleCurrentSourceBookmark() {
+      toggleBookmarkById(appState.selectedSourceId);
+    }
+
+    function loadSelectedSourceIntoRegister() {
+      const src = NOTEBOOK_SOURCES.find(function(s) { return s.id === appState.selectedSourceId; });
+      if (!src) return;
+      jumpToAnchor(src.anchorDec, src.title);
+    }
+
+    function decodeSelectedSourceTitle() {
+      const src = NOTEBOOK_SOURCES.find(function(s) { return s.id === appState.selectedSourceId; });
+      if (!src) return;
+      setDecoderSample(src.title);
+      showStatus(`Loaded “${src.title}” into Web-File Omni Decoder.`, false);
+    }
+
+    function jumpToAnchor(decVal, label) {
+      const v = mask18(decVal);
+      appState.regVal = v;
+      appState.slotIdx = v % 366;
+      const numEl = document.getElementById(`reg-val-input`);
+      const sldEl = document.getElementById(`reg-val-slider`);
+      const sltEl = document.getElementById(`slot-input`);
+      const sltSd = document.getElementById(`slot-slider`);
+      if (numEl) numEl.value = String(v);
+      if (sldEl) sldEl.value = String(v);
+      if (sltEl) sltEl.value = String(appState.slotIdx);
+      if (sltSd) sltSd.value = String(appState.slotIdx);
+      refreshAllViews();
+      showStatus(`Locked 18-bit register to ${label} -> ${v.toLocaleString(`en-US`)} (${toHex18(v)}), slot ${appState.slotIdx}/366.`, false);
+      persistState();
+    }
+
+    function syncRegFromSlider(val) {
+      const v = mask18(parseInt(val, 10) || 0);
+      appState.regVal = v;
+      const numEl = document.getElementById(`reg-val-input`);
+      if (numEl) numEl.value = String(v);
+      refreshAllViews();
+      persistState();
+    }
+
+    function syncRegFromNumber(val) {
+      const parsed = parseInt(val, 10);
+      const v = isNaN(parsed) ? 0 : mask18(parsed);
+      appState.regVal = v;
+      const sldEl = document.getElementById(`reg-val-slider`);
+      if (sldEl) sldEl.value = String(v);
+      refreshAllViews();
+      persistState();
+    }
+
+    function updateCenterLock(val) {
+      const parsed = parseInt(val, 10);
+      appState.centerLock = isNaN(parsed) ? 0 : mask18(parsed);
+      refreshAllViews();
+      persistState();
+    }
+
+    function toggleBit(bitPos) {
+      appState.regVal = mask18(appState.regVal ^ (1 << bitPos));
+      const numEl = document.getElementById(`reg-val-input`);
+      const sldEl = document.getElementById(`reg-val-slider`);
+      if (numEl) numEl.value = String(appState.regVal);
+      if (sldEl) sldEl.value = String(appState.regVal);
+      refreshAllViews();
+      persistState();
+    }
+
+    function setCameraPreset(preset) {
+      if (preset === `ecliptic`) {
+        appState.camYaw = 0.62; appState.camPitch = 0.34; appState.camZoom = 1.0;
+      } else if (preset === `horizon`) {
+        appState.camYaw = 0.0; appState.camPitch = 0.05; appState.camZoom = 1.05;
+      } else if (preset === `pole`) {
+        appState.camYaw = 0.0; appState.camPitch = 1.48; appState.camZoom = 0.95;
+      } else if (preset === `giza`) {
+        appState.camYaw = 134 * Math.PI / 180; appState.camPitch = 0.16; appState.camZoom = 1.1;
+      }
+      draw3DLiftCanvas();
+      persistState();
+    }
+
+    function syncSlotFromSlider(val) {
+      const k = Math.max(0, Math.min(365, parseInt(val, 10) || 0));
+      appState.slotIdx = k;
+      const inp = document.getElementById(`slot-input`);
+      if (inp) inp.value = String(k);
+      renderKpis();
+      draw366RingCanvas();
+      renderSlotTelemetry();
+      persistState();
+    }
+
+    function syncSlotFromNumber(val) {
+      const k = Math.max(0, Math.min(365, parseInt(val, 10) || 0));
+      appState.slotIdx = k;
+      const sld = document.getElementById(`slot-slider`);
+      if (sld) sld.value = String(k);
+      renderKpis();
+      draw366RingCanvas();
+      renderSlotTelemetry();
+      persistState();
+    }
+
+    function setDecoderSample(txt) {
+      const el = document.getElementById(`decoder-text-input`);
+      if (el) el.value = txt;
+      runWebOmniDecoder();
+      persistState();
+    }
+
+    function handleLocalFileUpload(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+      file.text().then(function(content) {
+        const preview = `${file.name} :: ${content.slice(0, 2000)}`;
+        const el = document.getElementById(`decoder-text-input`);
+        if (el) el.value = preview;
+        runWebOmniDecoder();
+        showStatus(`Decoded local file “${file.name}” (${file.size.toLocaleString(`en-US`)} bytes) in memory.`, false);
+        persistState();
+      }).catch(function() {
+        showStatus(`Could not read “${file.name}” as UTF-8 text. Try a .txt, .csv, .json, .html, or script file.`, true);
+      });
+    }
+
+    function saveDecodedToLog() {
+      const txt = (appState.decoderText || ``).trim();
+      if (!txt) {
+        showStatus(`Enter text or drop a file before saving to the decoded log.`, true);
+        return;
+      }
+      const stats = computeAsciiAnd18Bit(txt);
+      const label = txt.length > 34 ? `${txt.slice(0, 34)}…` : txt;
+      appState.decodedLog.unshift({
+        label,
+        dec: stats.reg18,
+        hex: toHex18(stats.reg18)
+      });
+      if (appState.decodedLog.length > 25) appState.decodedLog.length = 25;
+      renderDecodedLog();
+      showStatus(`Saved “${label}” (${toHex18(stats.reg18)}) to persistent decoded log.`, false);
+      persistState();
+    }
+
+    function clearDecodedLog(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Clear Log`;
+      }
+      appState.decodedLog = [];
+      renderDecodedLog();
+      persistState();
+    }
+
+    function setWorkbookTier(tier) {
+      appState.workbookTier = tier;
+      const bAll  = document.getElementById(`wb-filter-all`);
+      const bCore = document.getElementById(`wb-filter-core`);
+      const bExt  = document.getElementById(`wb-filter-ext`);
+      if (bAll)  bAll.classList.toggle(`active`, tier === `all`);
+      if (bCore) bCore.classList.toggle(`active`, tier === `core`);
+      if (bExt)  bExt.classList.toggle(`active`, tier === `ext`);
+      renderWorkbook32();
+      persistState();
+    }
+
+    function exportWorkbookCsv() {
+      const header = `sheet_idx,tab_name,tier,anchor_source,seed_dec,hex18,twos_comp_dec,twos_comp_hex,closure_delta`;
+      const lines = WORKBOOK_32.map(function(w) {
+        const o = computeOmni18(w.dec, appState.centerLock);
+        return `${w.idx},"${w.tab}","${w.tier}","${w.anchor.replace(/"/g, `""`)}",${o.v},${toHex18(o.v)},${o.twosComp},${toHex18(o.twosComp)},${o.closure}`;
+      });
+      const csv = [header].concat(lines).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `omni_32sheet_convergence.csv`
+        });
+        showStatus(`Exported omni_32sheet_convergence.csv (32 sheets, Δ = 0).`, false);
+      } else {
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `omni_32sheet_convergence.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatus(`Exported omni_32sheet_convergence.csv (32 sheets, Δ = 0).`, false);
+      }
+    }
+
+    // =========================================================================
+    // 10. WEB AUDIO API HARMONIC BRIDGE (427 / 143 / 120 / 13 Hz & 1,055 Hz)
+    // =========================================================================
+    function toggleHarmonicAudio() {
+      const btn = document.getElementById(`audio-toggle-btn`);
+      const msg = document.getElementById(`audio-status-msg`);
+
+      if (isAudioPlaying && audioNodes) {
+        audioNodes.forEach(function(osc) {
+          try { osc.stop(); } catch (e) {}
+        });
+        audioNodes = null;
+        isAudioPlaying = false;
+        if (btn) btn.textContent = `Audition 427/143/120/13 Hz Bridge`;
+        if (msg) msg.textContent = `Audio stopped cleanly (Δ = 0).`;
+        return;
+      }
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) {
+        if (msg) { msg.textContent = `Web Audio API unavailable in this browser.`; msg.className = `inline-status err`; }
+        return;
+      }
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === `suspended`) audioCtx.resume();
+
+      const freqs = [427.0, 143.0, 120.0, 13.0];
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.12);
+      master.connect(audioCtx.destination);
+
+      audioNodes = freqs.map(function(f) {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        osc.connect(g);
+        g.connect(master);
+        osc.start();
+        return osc;
+      });
+
+      isAudioPlaying = true;
+      if (btn) btn.textContent = `Stop 427/143/120/13 Hz Chord`;
+      if (msg) {
+        msg.textContent = `Playing 4-tone Moon Light Sound Bridge chord: 427 Hz + 143 Hz + 120 Hz + 13 Hz.`;
+        msg.className = `inline-status ok`;
+      }
+    }
+
+    function audition1055Tone() {
+      const msg = document.getElementById(`audio-status-msg`);
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === `suspended`) audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(1055.0, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.3);
+
+      if (msg) {
+        msg.textContent = `Pulsed 1,055.0 Hz sine carrier (1.25 s) — locked to 1.055° (3:16 − 3:14) differential.`;
+        msg.className = `inline-status ok`;
+      }
+    }
+
+    // =========================================================================
+    // 11. CANVAS INTERACTION (3D Orbit Drag & 366-Ring Click) & INIT
+    // =========================================================================
+    function bindCanvasEvents() {
+      const canvas3d = document.getElementById(`lift-3d-canvas`);
+      if (canvas3d) {
+        canvas3d.addEventListener(`pointerdown`, function(e) {
+          isDragging3D = true;
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+          canvas3d.setPointerCapture(e.pointerId);
+        });
+        canvas3d.addEventListener(`pointermove`, function(e) {
+          if (!isDragging3D) return;
+          const dx = e.clientX - lastMouseX;
+          const dy = e.clientY - lastMouseY;
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+          appState.camYaw += dx * 0.008;
+          appState.camPitch = Math.max(-1.5, Math.min(1.5, appState.camPitch + dy * 0.008));
+          draw3DLiftCanvas();
+        });
+        canvas3d.addEventListener(`pointerup`, function() {
+          if (isDragging3D) {
+            isDragging3D = false;
+            persistState();
+          }
+        });
+        canvas3d.addEventListener(`wheel`, function(e) {
+          e.preventDefault();
+          appState.camZoom = Math.max(0.55, Math.min(2.2, appState.camZoom - e.deltaY * 0.001));
+          draw3DLiftCanvas();
+        }, { passive: false });
+      }
+
+      const ringCanvas = document.getElementById(`ring-366-canvas`);
+      if (ringCanvas) {
+        ringCanvas.addEventListener(`click`, function(e) {
+          const rect = ringCanvas.getBoundingClientRect();
+          const cx = rect.width * 0.5;
+          const cy = 360 * 0.52;
+          const dx = (e.clientX - rect.left) - cx;
+          const dy = (e.clientY - rect.top) - cy;
+          let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+          if (deg < 0) deg += 360;
+          const k = Math.max(0, Math.min(365, Math.floor((deg / 360) * 366)));
+          syncSlotFromNumber(k);
+        });
+      }
+
+      const dropzone = document.getElementById(`file-dropzone`);
+      if (dropzone) {
+        dropzone.addEventListener(`dragover`, function(e) {
+          e.preventDefault();
+          dropzone.classList.add(`drag-over`);
+        });
+        dropzone.addEventListener(`dragleave`, function() {
+          dropzone.classList.remove(`drag-over`);
+        });
+        dropzone.addEventListener(`drop`, function(e) {
+          e.preventDefault();
+          dropzone.classList.remove(`drag-over`);
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            const file = e.dataTransfer.files[0];
+            file.text().then(function(content) {
+              const el = document.getElementById(`decoder-text-input`);
+              if (el) el.value = `${file.name} :: ${content.slice(0, 2000)}`;
+              runWebOmniDecoder();
+              showStatus(`Decoded dropped file “${file.name}” (${file.size.toLocaleString(`en-US`)} bytes).`, false);
+              persistState();
+            });
+          }
+        });
+      }
+
+      window.addEventListener(`resize`, function() {
+        draw3DLiftCanvas();
+        draw366RingCanvas();
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+            if (typeof saved.domainFilter === `string`) appState.domainFilter = saved.domainFilter;
+            if (typeof saved.bookmarksOnly === `boolean`) appState.bookmarksOnly = saved.bookmarksOnly;
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (typeof saved.selectedSourceId === `string`) appState.selectedSourceId = saved.selectedSourceId;
+            if (typeof saved.regVal === `number`) appState.regVal = mask18(saved.regVal);
+            if (typeof saved.centerLock === `number`) appState.centerLock = mask18(saved.centerLock);
+            if (typeof saved.slotIdx === `number`) appState.slotIdx = Math.max(0, Math.min(365, saved.slotIdx));
+            if (typeof saved.decoderText === `string`) appState.decoderText = saved.decoderText;
+            if (typeof saved.keypadMode === `string`) appState.keypadMode = saved.keypadMode;
+            if (typeof saved.workbookTier === `string`) appState.workbookTier = saved.workbookTier;
+            if (Array.isArray(saved.decodedLog)) appState.decodedLog = saved.decodedLog;
+            if (typeof saved.camYaw === `number`) appState.camYaw = saved.camYaw;
+            if (typeof saved.camPitch === `number`) appState.camPitch = saved.camPitch;
+            if (typeof saved.camZoom === `number`) appState.camZoom = saved.camZoom;
+          }
+        } catch (err) {
+          // Continue with defaults
+        }
+      }
+
+      // Sync UI inputs with restored state
+      const sInp = document.getElementById(`global-search-input`);
+      const dSel = document.getElementById(`domain-filter-select`);
+      const bmBtn = document.getElementById(`btn-bookmarks-only`);
+      const rNum = document.getElementById(`reg-val-input`);
+      const rSld = document.getElementById(`reg-val-slider`);
+      const cInp = document.getElementById(`center-lock-input`);
+      const slInp = document.getElementById(`slot-input`);
+      const slSld = document.getElementById(`slot-slider`);
+      const decTx = document.getElementById(`decoder-text-input`);
+      const kpSel = document.getElementById(`keypad-mode-select`);
+
+      if (sInp) sInp.value = appState.searchQuery;
+      if (dSel) dSel.value = appState.domainFilter;
+      if (bmBtn) bmBtn.classList.toggle(`active`, appState.bookmarksOnly);
+      if (rNum) rNum.value = String(appState.regVal);
+      if (rSld) rSld.value = String(appState.regVal);
+      if (cInp) cInp.value = String(appState.centerLock);
+      if (slInp) slInp.value = String(appState.slotIdx);
+      if (slSld) slSld.value = String(appState.slotIdx);
+      if (decTx) decTx.value = appState.decoderText;
+      if (kpSel) kpSel.value = appState.keypadMode;
+
+      setWorkbookTier(appState.workbookTier);
+      bindCanvasEvents();
+      refreshAllViews();
+      runWebOmniDecoder();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

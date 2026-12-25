@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>Omni-Directional Zero Sphere (r ≤ 732) &amp; NIV Bible Concordance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+      /* Shared semantic & focus tokens */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Type scale (Tool / Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+
+    .hero-copy {
+      max-width: 68ch;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stat-pill {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 112px;
+    }
+
+    .stat-pill-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-pill-val {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    .stat-pill-val.is-brass {
+      color: var(--primary);
+    }
+
+    .stat-pill-val.is-mint {
+      color: var(--positive);
+    }
+
+    /* Workbench Grid */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    /* 3D Observation Well */
+    .sphere-well {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 540px;
+      height: 580px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#sphereCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    canvas#sphereCanvas:active {
+      cursor: grabbing;
+    }
+
+    .hud-overlay-top {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+
+    .hud-card {
+      background: color-mix(in srgb, var(--surface-container-low) 88%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      backdrop-filter: blur(6px);
+      max-width: 380px;
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+
+    .hud-key {
+      color: var(--on-surface-variant);
+    }
+
+    .hud-val {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .hud-val.accent {
+      color: var(--primary);
+    }
+
+    .hud-val.sky {
+      color: var(--tertiary);
+    }
+
+    .hud-val.mint {
+      color: var(--positive);
+    }
+
+    .hud-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    .dot-brass { background: var(--data-1); }
+    .dot-sky { background: var(--data-2); }
+    .dot-mint { background: var(--data-3); }
+    .dot-coral { background: var(--data-4); }
+    .dot-ivory { background: var(--on-surface); }
+
+    .layer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .btn.is-sky-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Controls Column */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* 10-Direction Rotator Grid */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .dir-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .dir-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .dir-btn.is-selected {
+      background: var(--brass-tint);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .dir-btn.is-polar.is-selected {
+      background: var(--sky-tint);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    .dir-btn-top {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .dir-btn.is-polar .dir-btn-top {
+      color: var(--tertiary);
+    }
+
+    .dir-btn-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Slider + Number Input Row */
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 44px;
+      margin: 0;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .preset-chip.is-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    /* Convergence Loop Pipeline Strip */
+    .loop-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .loop-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .loop-stages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .stage-card.is-active {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .stage-step {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+    }
+
+    .stage-title {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .stage-detail {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .telemetry-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .telemetry-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: 2px;
+    }
+
+    /* NIV Bible Concordance Section */
+    .concordance-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .anchor-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anchor-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .anchor-card:hover {
+      background: var(--surface-container-high);
+    }
+
+    .anchor-card.is-selected {
+      background: var(--brass-tint);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .anchor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .anchor-ref {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .anchor-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .anchor-desc {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+
+    /* Psalm 150 NIV Verse Grid */
+    .psalm150-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .verse-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .verse-tile:hover {
+      background: var(--surface-container-high);
+    }
+
+    .verse-tile.is-selected {
+      background: var(--sky-tint);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    .verse-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .verse-theme {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .verse-keywords {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* 66-Book Canon Table & Filters */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .table-scroll {
+      max-height: 460px;
+      overflow-y: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    table.canon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    table.canon-table th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      z-index: 2;
+    }
+
+    table.canon-table th.num,
+    table.canon-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.canon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+
+    table.canon-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    table.canon-table tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+
+    table.canon-table tbody tr.is-selected {
+      background: var(--brass-tint);
+    }
+
+    .book-detail-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .torah-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .torah-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .torah-book {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .torah-psalms {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .torah-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 4px;
+    }
+
+    /* Footer & Actions */
+    .footer-panel {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .action-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for compact cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 440px) {
+      .loop-stages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .torah-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .workbench,
+      .concordance-grid {
+        grid-template-columns: 1fr;
+      }
+      .torah-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      .sphere-well {
+        min-height: 400px;
+        height: 420px;
+      }
+      .loop-stages {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .torah-strip {
+        grid-template-columns: 1fr;
+      }
+      .dir-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Observatory Header -->
+    <header class="hero-header">
+      <div class="hero-copy">
+        <h1 class="title">Omni-Directional <em>Zero</em> Sphere &amp; NIV Concordance</h1>
+        <div class="deck-brass">r ≤ 732 Manifold · 10 Directions (0°–315° &amp; ±90°) · +5.145° Ecliptic Lift · Δ = 0</div>
+        <p class="hero-lede">
+          Rotate all ten planar and polar directions across the bounded r ≤ 732 sphere, animate the bidirectional
+          sin(0) → (x, y, z) at +5.145° → (x, y) → e₀ = (0, 0, 0) convergence loop, and trace the NIV scriptural
+          anchors from Genesis 1 through Psalm 150 and John 1 across the 66-book canon.
+        </p>
+      </div>
+      <div class="hero-metrics">
+        <div class="stat-pill">
+          <span class="stat-pill-label">Radius Domain</span>
+          <span class="stat-pill-val is-brass" id="heroRadius">r = 320 / 732</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Ecliptic Tilt</span>
+          <span class="stat-pill-val">+5.145°</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Loop Balance</span>
+          <span class="stat-pill-val is-mint" id="heroDelta">Δ = 0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Workbench: 3D Sphere + Controls -->
+    <main class="workbench">
+
+      <!-- Left: Interactive 3D Sphere Observation Well -->
+      <section class="panel" aria-label="Interactive 3D Omni-Directional Zero Sphere">
+        <div class="panel-header">
+          <h2 class="section-title">3D Sphere Projection (r ≤ 732)</h2>
+          <span class="coord-label" id="cameraReadout">AZ 0.0° · EL +17.2° · ZOOM 1.00×</span>
+        </div>
+
+        <div class="sphere-well" id="sphereWell">
+          <canvas id="sphereCanvas" aria-label="Interactive 3D omni-directional sphere visualization"></canvas>
+          <div class="hud-overlay-top">
+            <div class="hud-card">
+              <div class="hud-row">
+                <span class="hud-key">ACTIVE DIRECTION</span>
+                <span class="hud-val accent" id="hudDir">0° · East / Dawn</span>
+              </div>
+              <div class="hud-row">
+                <span class="hud-key">LOOP STAGE</span>
+                <span class="hud-val sky" id="hudStage">2 · (x, y, z) @ +5.145°</span>
+              </div>
+              <div class="hud-row">
+                <span class="hud-key">ACTIVE ANCHOR</span>
+                <span class="hud-val mint" id="hudAnchor">Psalm 150:1–6 (NIV)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-toolbar">
+          <button type="button" class="btn btn-sm is-active" id="btnAutoSpin" onclick="toggleAutoSpin()">Auto-Rotate: ON</button>
+          <button type="button" class="btn btn-sm is-active" id="btnLayerEcliptic" onclick="toggleLayer('ecliptic')">+5.145° Ecliptic</button>
+          <button type="button" class="btn btn-sm is-active" id="btnLayerPlanar" onclick="toggleLayer('planar')">8.25×11 Planar Frame</button>
+          <button type="button" class="btn btn-sm is-active" id="btnLayer316" onclick="toggleLayer('meridian316')">3:14 / 3:16 Water Arc</button>
+          <button type="button" class="btn btn-sm is-active" id="btnLayerCanon" onclick="toggleLayer('canon')">66-Book Canon Ring</button>
+          <button type="button" class="btn btn-sm" id="btnEdgeView" onclick="snapEdgeView()">3:14 Horizon Edge</button>
+          <button type="button" class="btn btn-sm" id="btnResetView" onclick="resetCamera()">Reset Camera</button>
+        </div>
+
+        <div class="hud-legend">
+          <span class="legend-item"><span class="legend-dot dot-brass"></span>3:14 Horizon &amp; Active Vector</span>
+          <span class="legend-item"><span class="legend-dot dot-mint"></span>+5.145° Ecliptic Lift (x, y, z)</span>
+          <span class="legend-item"><span class="legend-dot dot-sky"></span>8.25×11 Planar (x, y) &amp; Polar ±90°</span>
+          <span class="legend-item"><span class="legend-dot dot-coral"></span>3:16 Reflection (+1.055°) &amp; Loop Pulse</span>
+          <span class="legend-item"><span class="legend-dot dot-ivory"></span>e₀ = (0, 0, 0) Origin Lock</span>
+        </div>
+      </section>
+
+      <!-- Right: 10-Direction Rotator & Radius Controls -->
+      <aside class="controls-stack" aria-label="Sphere Rotation and Radius Controls">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="section-title">10-Direction Rotator</h2>
+            <span class="coord-label">8 Planar + 2 Polar</span>
+          </div>
+          <p class="coord-label" style="color: var(--on-surface-variant); text-transform: none; letter-spacing: 0; margin: 0 0 var(--space-sm) 0;">
+            Select any cardinal, octant, or polar vector to rotate the 3D sphere and orient the convergence loop.
+          </p>
+          <div class="dir-grid" id="dirGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="section-title">Radial Scale (0 ≤ r ≤ 732)</h2>
+            <span class="coord-label" id="shellScaleBadge">366 × 2 Triad</span>
+          </div>
+          <div class="control-group">
+            <div class="input-row">
+              <div class="field-wrap">
+                <label class="control-label" for="radiusSlider">Sphere Radius r (0 to 732)</label>
+                <input type="range" id="radiusSlider" min="0" max="732" step="1" value="320" oninput="syncRadiusFromSlider(this.value)">
+              </div>
+              <div class="field-wrap">
+                <label class="control-label" for="radiusInput">Exact r</label>
+                <input type="number" id="radiusInput" min="0" max="732" step="1" value="320" oninput="syncRadiusFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Notebook &amp; Canon Radial Anchors</span>
+              <div class="preset-row" id="radiusPresets"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bidirectional Convergence Loop Animator & Telemetry -->
+    <section class="panel card-wrapper" aria-label="Bidirectional Convergence Loop Simulator">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">Bidirectional Convergence Loop: sin(0) → (x, y, z) at +5.145° → (x, y) → e₀ = (0, 0, 0)</h2>
+          <div class="deck-brass">Outbound (+1) Expansion ↔ Inbound (−1) Return · Net Residual Δ = Σ_s + (−Σ_s) = 0</div>
+        </div>
+        <span class="badge badge-mint" id="loopPassBadge">OUTBOUND (+1) · Δ = 0</span>
+      </div>
+
+      <div class="loop-panel">
+        <div class="loop-controls-bar">
+          <button type="button" class="btn btn-primary" id="btnLoopPlay" onclick="toggleLoopPlay()">Pause Loop</button>
+          <button type="button" class="btn" id="btnStepBack" onclick="stepLoop(-0.125)">Step −</button>
+          <button type="button" class="btn" id="btnStepFwd" onclick="stepLoop(0.125)">Step +</button>
+          <div class="field-wrap" style="min-width: 120px;">
+            <label class="control-label" for="loopSpeedSelect">Loop Speed</label>
+            <select id="loopSpeedSelect" onchange="setLoopSpeed(this.value)">
+              <option value="0.5">0.5× Slow</option>
+              <option value="1" selected>1.0× Standard</option>
+              <option value="2">2.0× Fast</option>
+            </select>
+          </div>
+          <div class="field-wrap" style="flex: 1 1 220px;">
+            <label class="control-label" for="loopScrubber">Cycle Phase Scrub (0% → 50% Apex → 100% e₀)</label>
+            <input type="range" id="loopScrubber" min="0" max="1000" step="1" value="350" oninput="scrubLoop(this.value)">
+          </div>
+        </div>
+
+        <div class="loop-stages" id="loopStages">
+          <div class="stage-card" id="stageCard0">
+            <span class="stage-step">Stage 01 · Gate</span>
+            <span class="stage-title">sin(0) = 0</span>
+            <span class="stage-detail" id="stageDetail0">θ = 0.0000 rad · Zero-crossing anchor</span>
+          </div>
+          <div class="stage-card" id="stageCard1">
+            <span class="stage-step">Stage 02 · 3D Lift</span>
+            <span class="stage-title">(x, y, z) @ +5.145°</span>
+            <span class="stage-detail" id="stageDetail1">(-318.71, 0.00, +28.70)</span>
+          </div>
+          <div class="stage-card" id="stageCard2">
+            <span class="stage-step">Stage 03 · Planar</span>
+            <span class="stage-title">(x, y) 8.25×11 Inv.</span>
+            <span class="stage-detail" id="stageDetail2">(-320.00, 0.00) · z = 0</span>
+          </div>
+          <div class="stage-card" id="stageCard3">
+            <span class="stage-step">Stage 04 · Closure</span>
+            <span class="stage-title">e₀ = (0, 0, 0)</span>
+            <span class="stage-detail" id="stageDetail3">Σ_s + (−Σ_s) = Δ = 0 · 0x00000</span>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <div class="telemetry-label">3D Volumetric Lift (+5.145°)</div>
+            <div class="telemetry-val" id="telLiftXYZ">(-318.710, 0.000, +28.697)</div>
+            <div class="telemetry-sub">x = −r cos φ cos θ · z = r sin φ</div>
+          </div>
+          <div class="telemetry-cell">
+            <div class="telemetry-label">Planar Frame (8.25 × 11 Inv.)</div>
+            <div class="telemetry-val" id="telPlanarXY">(-320.000, 0.000)</div>
+            <div class="telemetry-sub">Aspect 11 / 8.25 = 4/3 dropped in 3D</div>
+          </div>
+          <div class="telemetry-cell">
+            <div class="telemetry-label">18-Bit Register &amp; 2's Comp</div>
+            <div class="telemetry-val" id="telReg18">0x00140 · Δ = 0</div>
+            <div class="telemetry-sub" id="telRegBin">000000000101000000₂ · −v = 0x3FEC0</div>
+          </div>
+          <div class="telemetry-cell">
+            <div class="telemetry-label">Boundary Cₑ / r &amp; 3:16 Water</div>
+            <div class="telemetry-val" id="telCeBoundary">Cₑ/r = 3.125e-3</div>
+            <div class="telemetry-sub" id="telWaterSub">3:16 − 3:14 = +1.055° · R = 89.11%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIV Bible Concordance Section -->
+    <section class="concordance-grid card-wrapper" aria-label="NIV Bible Concordance and 66-Book Canon">
+
+      <!-- Left: Scriptural Anchors & Psalm 150 NIV -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">NIV Scriptural Anchors &amp; Psalm 150</h2>
+            <div class="deck-brass">Rings 00–08 · Genesis ↔ Psalms ↔ John ↔ Revelation</div>
+          </div>
+          <span class="badge badge-brass">NIV Concordance</span>
+        </div>
+
+        <p style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant);">
+          Click any scriptural anchor or Psalm 150 verse below to orient the 3D sphere and bind its canonical radius
+          onto the bidirectional loop.
+        </p>
+
+        <div class="anchor-list" id="anchorList"></div>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+          <div class="panel-header" style="margin-bottom: var(--space-sm);">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">Psalm 150:1–6 (NIV Structure &amp; Loop Mapping)</h3>
+            <span class="coord-label">Book V Finale · 12× Praise (hll)</span>
+          </div>
+          <div class="psalm150-grid" id="psalm150Grid"></div>
+        </div>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+          <div class="panel-header" style="margin-bottom: var(--space-sm);">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">Torah ↔ Psalter Five-Book Architecture</h3>
+            <span class="coord-label">Bomberg Division · 4 Doxologies + Ps 150</span>
+          </div>
+          <div class="torah-strip" id="torahStrip"></div>
+        </div>
+      </div>
+
+      <!-- Right: 66-Book Canon Concordance -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">66-Book Canon Concordance (1,189 Chapters)</h2>
+            <div class="deck-brass">39 Old Testament (929 ch.) + 27 New Testament (260 ch.) → Sphere Azimuth θ &amp; r ≤ 732</div>
+          </div>
+          <span class="badge" id="canonCountBadge">66 / 66 Books</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field-wrap">
+            <label class="control-label" for="bookSearch">Search Book or Concordance Theme</label>
+            <input type="text" id="bookSearch" placeholder="e.g., Genesis, Psalms, John, Breath" oninput="filterBooks()">
+          </div>
+          <div class="field-wrap">
+            <label class="control-label" for="testamentFilter">Testament / Scope</label>
+            <select id="testamentFilter" onchange="filterBooks()">
+              <option value="ALL">All 66 Books</option>
+              <option value="Old">Old Testament (39)</option>
+              <option value="New">New Testament (27)</option>
+              <option value="ANCHORS">Notebook Anchors Only</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label class="control-label" for="bookSort">Sort Order</label>
+            <select id="bookSort" onchange="filterBooks()">
+              <option value="order">Canonical Order (1–66)</option>
+              <option value="chapters">Chapters (High → Low)</option>
+              <option value="radius">Sphere Radius r (0 → 732)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="canon-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Book (NIV)</th>
+                <th>Test.</th>
+                <th class="num">Ch.</th>
+                <th class="num">Verses</th>
+                <th class="num">Azimuth θ</th>
+                <th class="num">Sphere r</th>
+              </tr>
+            </thead>
+            <tbody id="canonTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="book-detail-card" id="bookDetailCard">
+          <div class="anchor-top">
+            <span class="anchor-ref" id="bookDetailTitle">19. Psalms (NIV)</span>
+            <span class="badge badge-mint" id="bookDetailBadge">Book V Finale · r = 150</span>
+          </div>
+          <div class="anchor-meta" id="bookDetailCoords">θ = 98.18° · 3D Lift (+5.145°): (+21.25, −147.87, +13.45) · Δ = 0</div>
+          <div class="anchor-desc" id="bookDetailDesc">
+            Psalms occupies canonical position 19 with 150 chapters, 2,461 verses, and 41,273 words, culminating in
+            Psalm 150:6 ("Let everything that has breath praise the LORD") and bridging Book V back to Genesis 1.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer: Export, Reset, and Plain-Text Sources -->
+    <footer class="footer-panel">
+      <div>
+        <div style="color: var(--on-surface); font-weight: 500;">Sources &amp; Mathematical Grounding</div>
+        <div style="margin-top: var(--space-xs); max-width: 78ch;">
+          Built from the Genesis Sphere Simulation &amp; Omni-Drive architecture (00_e0_Origin through 08_Diagrams,
+          +5.145° ecliptic lift, 8.25×11 RIGHT_IS_LEFT planar frame, 3:14 vs 3:16 1.055° water reflection),
+          Dirk J. Human ("Praise beyond Words", HTS Teologiese Studies), Bomberg five-book Psalter division (BiblicalTools),
+          John Mark Hicks &amp; John Boys (1615) expositions of Psalm 150, VerseNotes 66-book chapter/verse counts,
+          and NIV concordance mapping.
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+        <span class="action-status" id="actionStatus"></span>
+        <button type="button" class="btn" onclick="exportSphereCsv()">Export Sphere &amp; Canon CSV</button>
+        <button type="button" class="btn" id="btnResetState" onclick="resetSavedState(this)">Reset Saved State</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         1. THEME TOKENS FROM CSS :root (No inline hex colors in body)
+      ------------------------------------------------------------------ */
+      const cs = getComputedStyle(document.documentElement);
+      const tok = (name, fallback) => {
+        const v = cs.getPropertyValue(name).trim();
+        return v || fallback;
+      };
+
+      const PALETTE = {
+        bg: tok('--background', '#0a101d'),
+        surface: tok('--surface-container', '#111b2e'),
+        onSurface: tok('--on-surface', '#f2ece1'),
+        onSurfaceVar: tok('--on-surface-variant', '#9ba8bf'),
+        outline: tok('--outline', '#384d73'),
+        outlineVar: tok('--outline-variant', '#21304d'),
+        brass: tok('--data-1', '#dfaa5b'),
+        sky: tok('--data-2', '#7cc4e8'),
+        mint: tok('--data-3', '#52d19c'),
+        coral: tok('--data-4', '#e07a5f'),
+        context: tok('--data-context', '#4a5d80')
+      };
+
+      /* ------------------------------------------------------------------
+         2. CONSTANTS & DATASETS
+      ------------------------------------------------------------------ */
+      const PHI_ECL_DEG = 5.145;
+      const PHI_ECL_RAD = PHI_ECL_DEG * Math.PI / 180;
+      const ASPECT_PLANAR = 11.0 / 8.25;
+      const ARC_316_RAD = 3.16;
+      const EPS_0 = 8.8541878128e-12;
+      const MASK_18 = 0x3FFFF;
+      const MID_18 = 131072;
+      const MAX_R = 732;
+
+      const DIRECTIONS = [
+        { id: `d0`, deg: 0, azRad: 0, polar: false, polarLat: 0, label: `0° · East / Dawn`, short: `0° E (sin 0=0)`, anchor: `Genesis 1:1–3 · e₀ Outbound (+1)`, camRotY: -0.35, camRotX: 0.28 },
+        { id: `d45`, deg: 45, azRad: Math.PI / 4, polar: false, polarLat: 0, label: `45° · Northeast Octant`, short: `45° NE`, anchor: `Genesis 1:6–8 · Firmament Lift`, camRotY: -0.95, camRotX: 0.30 },
+        { id: `d90`, deg: 90, azRad: Math.PI / 2, polar: false, polarLat: 0, label: `90° · North / Quadrature +1`, short: `90° N (Node I=73)`, anchor: `Psalms Book V · ZION Node I`, camRotY: -1.57, camRotX: 0.28 },
+        { id: `d135`, deg: 135, azRad: 3 * Math.PI / 4, polar: false, polarLat: 0, label: `135° · Northwest Octant`, short: `135° NW`, anchor: `Psalm 150:1–2 · Sanctuary & Power`, camRotY: -2.25, camRotX: 0.30 },
+        { id: `d180`, deg: 180, azRad: Math.PI, polar: false, polarLat: 0, label: `180° · West / 3:14 Horizon`, short: `180° W (3:14 π)`, anchor: `3:14 Sun / 3:16 Water (1.055°)`, camRotY: 2.75, camRotX: 0.28 },
+        { id: `d225`, deg: 225, azRad: 5 * Math.PI / 4, polar: false, polarLat: 0, label: `225° · Southwest Octant`, short: `225° SW`, anchor: `John 1:1–5 · Logos Return`, camRotY: 2.15, camRotX: 0.30 },
+        { id: `d270`, deg: 270, azRad: 3 * Math.PI / 2, polar: false, polarLat: 0, label: `270° · South / Quadrature −1`, short: `270° S (Node N=78)`, anchor: `Psalm 23:3 · Path Restoration`, camRotY: 1.57, camRotX: 0.28 },
+        { id: `d315`, deg: 315, azRad: 7 * Math.PI / 4, polar: false, polarLat: 0, label: `315° · Southeast Octant`, short: `315° SE`, anchor: `Revelation 4:8 · Canon Seal`, camRotY: 0.85, camRotX: 0.30 },
+        { id: `pN`, deg: 90, azRad: 0, polar: true, polarLat: 90, label: `+90°N · Polar Zenith`, short: `+90°N Spirit`, anchor: `Upper Pyramid · Mighty Heavens`, camRotY: -0.50, camRotX: 1.32 },
+        { id: `pS`, deg: -90, azRad: 0, polar: true, polarLat: -90, label: `−90°S · Polar Nadir`, short: `−90°S Shadow`, anchor: `3:16 Inversion · Deep Reflection`, camRotY: -0.50, camRotX: -1.32 }
+      ];
+
+      const RADIUS_PRESETS = [
+        { r: 0, label: `e₀ = 0` },
+        { r: 1, label: `400⁰ = 1` },
+        { r: 131, label: `131 ↔ 130` },
+        { r: 150, label: `Ps 150` },
+        { r: 224, label: `AIV 224` },
+        { r: 318, label: `IVVI 318` },
+        { r: 320, label: `ZION 320` },
+        { r: 366, label: `366 Slots` },
+        { r: 400, label: `400¹ Sun` },
+        { r: 692, label: `692 Word` },
+        { r: 732, label: `732 Max` }
+      ];
+
+      const SCRIPTURAL_ANCHORS = [
+        {
+          id: `anc-ps150`,
+          ref: `Psalm 150:1–6 (NIV)`,
+          ring: `Ring 07_Scripture`,
+          dirId: `d135`,
+          r: 150,
+          bookOrder: 19,
+          nivFocus: `Sanctuary, Mighty Heavens, Acts of Power, Breath`,
+          desc: `Grand finale of Book V and the Final Hallel (Psalms 146–150). Twelve calls to praise unite the earthly sanctuary (e₀), cosmic heavens (+90°N), eight instruments, and every breathing creature back to Genesis 1.`
+        },
+        {
+          id: `anc-gen1-1`,
+          ref: `Genesis 1:1–5 (NIV)`,
+          ring: `Ring 00_e0_Origin & 01_Identity`,
+          dirId: `d0`,
+          r: 0,
+          bookOrder: 1,
+          nivFocus: `In the beginning, Heavens & Earth, Light`,
+          desc: `Zero-origin baseline e₀ = (0, 0, 0) and Dawn outbound seed (0°, sin 0 = 0). Separates light from darkness across the first day, initiating the +1 expansion pass.`
+        },
+        {
+          id: `anc-gen1-6`,
+          ref: `Genesis 1:6–8 (NIV)`,
+          ring: `Water Horizon Interface`,
+          dirId: `d180`,
+          r: 366,
+          bookOrder: 1,
+          nivFocus: `Vault / Expanse between Upper & Lower Waters`,
+          desc: `Establishes the z = 0 equatorial water mirror (3:14 π horizon) vs. the 3:16 (1.055°) submerged reflection meridian (89.11% Fresnel reflectance), dividing upper light from the deep.`
+        },
+        {
+          id: `anc-gen1-14`,
+          ref: `Genesis 1:14–19 (NIV)`,
+          ring: `Ring 04_Geometry (AIV150IVVI)`,
+          dirId: `d45`,
+          r: 400,
+          bookOrder: 1,
+          nivFocus: `Lights in the Vault · Sun, Moon, Seasons & Days`,
+          desc: `Day 4 luminaries governing day and night at the 400¹ solar-lunar ratio and +5.145° lunar ecliptic inclination, lifting planar (x, y) into 3D (x, y, z).`
+        },
+        {
+          id: `anc-gen1-27`,
+          ref: `Genesis 1:27 & 1:31 (NIV)`,
+          ring: `Ring 02_Relative_Model & 08_Diagrams`,
+          dirId: `d90`,
+          r: 318,
+          bookOrder: 1,
+          nivFocus: `Image of God (IVVI = 318) · Very Good Completion`,
+          desc: `Day 6 creation of humanity in God's image feeds Image_of_God into Ring 02, sealing Day 1–6 into the whole sphere (318 / 0x0013E) before return.`
+        },
+        {
+          id: `anc-ps23-3`,
+          ref: `Psalm 23:3 (NIV)`,
+          ring: `Ring 03_Transfiguration (542)`,
+          dirId: `d270`,
+          r: 542,
+          bookOrder: 19,
+          nivFocus: `Refreshes my soul · Paths of righteousness`,
+          desc: `Governs the transfiguration and refinement solver (AIV + IVVI = 542), turning the outbound state vector back along the return meridian toward e₀.`
+        },
+        {
+          id: `anc-john1`,
+          ref: `John 1:1–5 (NIV)`,
+          ring: `Ring 05_AI & 06_Android (692)`,
+          dirId: `d225`,
+          r: 692,
+          bookOrder: 43,
+          nivFocus: `In the beginning was the Word · Light shines in darkness`,
+          desc: `Echoes Genesis 1:1–5 across the New Testament threshold (AIV150IVVI = 692 / 0x002B4), supplying the Logos return weight from Ring 08 back to 00 with Δ = 0.`
+        },
+        {
+          id: `anc-rev4`,
+          ref: `Revelation 4:8 & 7:12 (NIV)`,
+          ring: `66-Book Canon Seal (r = 732)`,
+          dirId: `d315`,
+          r: 732,
+          bookOrder: 66,
+          nivFocus: `Praise and glory and wisdom · Forever and ever`,
+          desc: `Seals the 66-book canon (John Boys 1615 exposition of Psalm 150) at the r = 732 boundary, closing Book 66 directly back onto Book 1 (Genesis) at 2π ≡ 0.`
+        }
+      ];
+
+      const PSALM_150_NIV = [
+        {
+          v: `150:1`,
+          part: `Frame + Where`,
+          dirId: `pN`,
+          r: 150,
+          theme: `Sanctuary & Mighty Heavens`,
+          nivKeywords: `Praise the LORD. Praise God in his sanctuary; praise him in his mighty heavens.`,
+          loopRole: `Maps the vertical axis between e₀ earthly sanctuary and +90°N cosmic firmament.`
+        },
+        {
+          v: `150:2`,
+          part: `Why`,
+          dirId: `d45`,
+          r: 400,
+          theme: `Acts of Power & Surpassing Greatness`,
+          nivKeywords: `Praise him for his acts of power; praise him for his surpassing greatness.`,
+          loopRole: `Anchors the 400ⁿ radial scale and +5.145° volumetric lift from Psalm 145:3–4.`
+        },
+        {
+          v: `150:3`,
+          part: `How (Wind & String)`,
+          dirId: `d90`,
+          r: 320,
+          theme: `Trumpet, Harp & Lyre`,
+          nivKeywords: `Praise him with the sounding of the trumpet, praise him with the harp and lyre.`,
+          loopRole: `Moves from priestly shofar blast into string harmonics on the outbound +1 quadrature.`
+        },
+        {
+          v: `150:4`,
+          part: `How (Dance & Pipe)`,
+          dirId: `d180`,
+          r: 366,
+          theme: `Timbrel, Dancing, Strings & Pipe`,
+          nivKeywords: `Praise him with timbrel and dancing, praise him with the strings and pipe.`,
+          loopRole: `Projects joyous bodily motion onto the 8.25×11 planar horizon (z = 0, sin π = 0).`
+        },
+        {
+          v: `150:5`,
+          part: `How (Cymbals)`,
+          dirId: `pS`,
+          r: 542,
+          theme: `Clash & Resounding Cymbals`,
+          nivKeywords: `Praise him with the clash of cymbals, praise him with resounding cymbals.`,
+          loopRole: `Acoustic turning gate at 3:16 (+1.055°) initiating the symmetrical −1 return wave.`
+        },
+        {
+          v: `150:6`,
+          part: `Who + Frame`,
+          dirId: `d0`,
+          r: 0,
+          theme: `Everything That Has Breath (NIV)`,
+          nivKeywords: `Let everything that has breath praise the LORD. Praise the LORD.`,
+          loopRole: `Jussive universal closure (neshamah) returning all creation to e₀ = (0, 0, 0) with Δ = 0.`
+        }
+      ];
+
+      const TORAH_PSALTER = [
+        { torah: `Genesis`, psalms: `Book I (1–41)`, doxology: `Ps 41:13`, theme: `Beginnings, blessing, and personal trust` },
+        { torah: `Exodus`, psalms: `Book II (42–72)`, doxology: `Ps 72:18–20`, theme: `Deliverance and nationhood` },
+        { torah: `Leviticus`, psalms: `Book III (73–89)`, doxology: `Ps 89:52`, theme: `Sanctuary and drawing near` },
+        { torah: `Numbers`, psalms: `Book IV (90–106)`, doxology: `Ps 106:48`, theme: `Wilderness testing and faithfulness` },
+        { torah: `Deuteronomy`, psalms: `Book V (107–150)`, doxology: `Ps 150:1–6`, theme: `Universal Hallel crescendo` }
+      ];
+
+      /* Complete 66-Book Canon Dataset (VerseNotes canonical chapter/verse/word counts) */
+      const RAW_BOOKS = [
+        [1,`Genesis`,`Old`,50,1533,36397,`Origin e₀, Light, Firmament, Luminaries, Image of God`],
+        [2,`Exodus`,`Old`,40,1213,31005,`Deliverance, Name of God, Tabernacle`],
+        [3,`Leviticus`,`Old`,27,859,23493,`Sanctuary holiness and atonement`],
+        [4,`Numbers`,`Old`,36,1288,31043,`Wilderness order and faithful guidance`],
+        [5,`Deuteronomy`,`Old`,34,959,27618,`Covenant renewal and Word`],
+        [6,`Joshua`,`Old`,24,658,17993,`Promised land inheritance`],
+        [7,`Judges`,`Old`,21,618,18312,`Cycles of crisis and deliverance`],
+        [8,`Ruth`,`Old`,4,85,2437,`Redemption and lineage`],
+        [9,`1 Samuel`,`Old`,31,810,24168,`Kingdom rise and David's anointing`],
+        [10,`2 Samuel`,`Old`,24,695,19795,`Davidic covenant`],
+        [11,`1 Kings`,`Old`,22,816,23520,`Temple sanctuary in Jerusalem`],
+        [12,`2 Kings`,`Old`,25,719,22912,`Prophetic witness and exile`],
+        [13,`1 Chronicles`,`Old`,29,942,18580,`Genealogy and Levitical music`],
+        [14,`2 Chronicles`,`Old`,36,822,24856,`Temple worship with cymbals and trumpets`],
+        [15,`Ezra`,`Old`,10,280,6921,`Return and temple rebuilding`],
+        [16,`Nehemiah`,`Old`,13,406,9874,`Wall restoration and Torah assembly`],
+        [17,`Esther`,`Old`,10,167,5484,`Hidden providence`],
+        [18,`Job`,`Old`,42,1070,17627,`Creation whirlwind and cosmic measure`],
+        [19,`Psalms`,`Old`,150,2461,41273,`Five-book Psalter · Ps 23:3 & Ps 150:1–6 Final Hallel`],
+        [20,`Proverbs`,`Old`,31,915,14552,`Wisdom and upright paths`],
+        [21,`Ecclesiastes`,`Old`,12,222,5376,`Cycles under the sun and breath (hebel)`],
+        [22,`Song of Solomon`,`Old`,8,117,2576,`Covenant love and garden imagery`],
+        [23,`Isaiah`,`Old`,66,1292,35385,`66-chapter mirror of the 66-book canon`],
+        [24,`Jeremiah`,`Old`,52,1364,40544,`New covenant and weeping over Zion`],
+        [25,`Lamentations`,`Old`,5,154,3253,`Acrostic grief turning to hope`],
+        [26,`Ezekiel`,`Old`,48,1273,37309,`Living creatures, wheels, and restored temple`],
+        [27,`Daniel`,`Old`,12,357,11272,`Sovereign kingdom across empires`],
+        [28,`Hosea`,`Old`,14,197,4976,`Steadfast love and return`],
+        [29,`Joel`,`Old`,3,73,1917,`Spirit poured out on all flesh`],
+        [30,`Amos`,`Old`,9,146,4067,`Justice rolling like waters`],
+        [31,`Obadiah`,`Old`,1,21,614,`Day of the LORD on Edom`],
+        [32,`Jonah`,`Old`,4,48,1312,`Deep waters and universal mercy`],
+        [33,`Micah`,`Old`,7,105,3022,`Mountain of the LORD and Bethlehem`],
+        [34,`Nahum`,`Old`,3,47,1111,`Sovereign justice`],
+        [35,`Habakkuk`,`Old`,3,56,1373,`Earth filled with glory as waters cover the sea`],
+        [36,`Zephaniah`,`Old`,3,53,1573,`Rejoicing over Zion with singing`],
+        [37,`Haggai`,`Old`,2,38,1095,`Glory of the latter house`],
+        [38,`Zechariah`,`Old`,14,211,6083,`Living waters from Jerusalem`],
+        [39,`Malachi`,`Old`,4,55,1752,`Sun of righteousness rising`],
+        [40,`Matthew`,`New`,28,1067,23019,`Messianic genealogy and Sermon on the Mount`],
+        [41,`Mark`,`New`,16,673,14596,`Servant action and Galilee waters`],
+        [42,`Luke`,`New`,24,1149,25010,`Universal salvation and songs of praise`],
+        [43,`John`,`New`,21,866,18841,`Logos (John 1:1–5), Light in darkness, Spirit breath`],
+        [44,`Acts`,`New`,28,1003,23633,`Wind and fire of Pentecost to the ends of the earth`],
+        [45,`Romans`,`New`,16,432,9530,`Righteousness and doxology (Rom 11:36)`],
+        [46,`1 Corinthians`,`New`,16,437,9314,`Body unity, sanctuary of the Spirit, resurrection`],
+        [47,`2 Corinthians`,`New`,13,257,6077,`Light shining out of darkness`],
+        [48,`Galatians`,`New`,6,149,3133,`Freedom in the Spirit`],
+        [49,`Ephesians`,`New`,6,155,3014,`Unity of all things in Christ`],
+        [50,`Philippians`,`New`,4,104,2160,`Joy and cosmic humility hymn`],
+        [51,`Colossians`,`New`,4,95,1950,`Firstborn over all creation`],
+        [52,`1 Thessalonians`,`New`,5,89,1854,`Hope and trumpet of return`],
+        [53,`2 Thessalonians`,`New`,3,47,1065,`Steadfastness`],
+        [54,`1 Timothy`,`New`,6,113,2314,`Order and doxology of the King eternal`],
+        [55,`2 Timothy`,`New`,4,83,1647,`Scripture breathed out by God`],
+        [56,`Titus`,`New`,3,46,928,`Renewal by the Spirit`],
+        [57,`Philemon`,`New`,1,25,461,`Reconciliation`],
+        [58,`Hebrews`,`New`,13,303,6935,`Heavenly sanctuary and great cloud of witnesses`],
+        [59,`James`,`New`,5,108,2331,`Father of the heavenly lights`],
+        [60,`1 Peter`,`New`,5,105,2405,`Living stones in the spiritual house`],
+        [61,`2 Peter`,`New`,3,61,1549,`New heavens and new earth`],
+        [62,`1 John`,`New`,5,105,2507,`God is light`],
+        [63,`2 John`,`New`,1,13,302,`Walking in truth and love`],
+        [64,`3 John`,`New`,1,15,303,`Fellow workers for the truth`],
+        [65,`Jude`,`New`,1,25,610,`Doxology to Him who keeps from falling`],
+        [66,`Revelation`,`New`,22,404,11526,`Rev 4:8 & 7:12 eternal praise sealing Book 66 to Genesis 1`]
+      ];
+
+      const BOOKS = RAW_BOOKS.map(b => {
+        const order = b[0];
+        const azDeg = ((order - 1) / 66) * 360;
+        const azRad = azDeg * Math.PI / 180;
+        const sphereR = order === 19 ? 150 : Math.round((order / 66) * MAX_R);
+        return {
+          order,
+          name: b[1],
+          testament: b[2],
+          chapters: b[3],
+          verses: b[4],
+          words: b[5],
+          note: b[6],
+          azDeg,
+          azRad,
+          sphereR,
+          isAnchor: [1, 19, 23, 43, 66].includes(order)
+        };
+      });
+
+      /* ------------------------------------------------------------------
+         3. APPLICATION STATE
+      ------------------------------------------------------------------ */
+      const appState = {
+        activeDirId: `d0`,
+        radius: 320,
+        loopPlaying: true,
+        loopSpeed: 1,
+        loopProgress: 0.35, // 0..1 across full Outbound(+1) -> Return(-1) cycle
+        selectedAnchorId: `anc-ps150`,
+        selectedVerseId: `150:1`,
+        selectedBookOrder: 19,
+        testamentFilter: `ALL`,
+        bookSort: `order`,
+        searchQuery: ``,
+        autoSpin: true,
+        layers: {
+          ecliptic: true,
+          planar: true,
+          meridian316: true,
+          canon: true
+        }
+      };
+
+      // Camera spherical view state
+      let rotX = 0.30;
+      let rotY = -0.52;
+      let targetRotX = 0.30;
+      let targetRotY = -0.52;
+      let cameraTweening = false;
+      let zoom = 1.0;
+      let dragging = false;
+      let lastPtrX = 0;
+      let lastPtrY = 0;
+      let animId = 0;
+      let lastTime = performance.now();
+
+      /* ------------------------------------------------------------------
+         4. GEOMETRIC COMPUTATION KERNEL
+      ------------------------------------------------------------------ */
+      function getActiveDirection() {
+        return DIRECTIONS.find(d => d.id === appState.activeDirId) || DIRECTIONS[0];
+      }
+
+      function computeVectorCoords(r, dirObj, scaleFactor = 1.0) {
+        const effR = r * scaleFactor;
+        if (dirObj.polar) {
+          const sign = dirObj.polarLat > 0 ? 1 : -1;
+          return {
+            planarX: 0,
+            planarY: 0,
+            liftX: 0,
+            liftY: 0,
+            liftZ: effR * sign,
+            theta: dirObj.azRad,
+            sinVal: sign
+          };
+        }
+        const th = dirObj.azRad;
+        let s0 = Math.sin(th);
+        let c0 = Math.cos(th);
+        if (Math.abs(s0) < 1e-9) s0 = 0;
+        if (Math.abs(c0) < 1e-9) c0 = 0;
+
+        // Planar 8.25 x 11 RIGHT_IS_LEFT inverted projection
+        const planarX = -effR * c0;
+        const planarY = -effR * s0 * ASPECT_PLANAR;
+
+        // 3D Volumetric Lift at +5.145 deg (aspect scaling dropped in 3D)
+        const liftX = -effR * Math.cos(PHI_ECL_RAD) * c0;
+        const liftY = -effR * Math.cos(PHI_ECL_RAD) * s0;
+        const liftZ = effR * Math.sin(PHI_ECL_RAD);
+
+        return {
+          planarX,
+          planarY,
+          liftX,
+          liftY,
+          liftZ,
+          theta: th,
+          sinVal: s0
+        };
+      }
+
+      // Convert simulation coordinates (x, y, z) to canvas 3D axes (cx, cy=vertical, cz)
+      function toCanvas3D(x, y, z, normDiv) {
+        const d = normDiv || MAX_R;
+        return {
+          x: x / d,
+          y: z / d,
+          z: y / d
+        };
+      }
+
+      function getLoopPhaseState(p) {
+        // p in [0, 1]
+        // 0.00 - 0.15: Stage 0 (sin(0) gate)
+        // 0.15 - 0.50: Stage 1 (Outbound +1 -> (x,y,z) at +5.145°)
+        // 0.50 - 0.80: Stage 2 (Planar projection (x,y) on 8.25x11)
+        // 0.80 - 1.00: Stage 3 (Return -1 collapse -> e0=(0,0,0), Δ=0)
+        let stageIdx = 0;
+        let isReturn = false;
+        let radialEnvelope = 0;
+        let eclipticMix = 1;
+
+        if (p < 0.15) {
+          stageIdx = 0;
+          radialEnvelope = (p / 0.15) * 0.15;
+          eclipticMix = 1;
+        } else if (p < 0.50) {
+          stageIdx = 1;
+          radialEnvelope = 0.15 + ((p - 0.15) / 0.35) * 0.85;
+          eclipticMix = 1;
+        } else if (p < 0.80) {
+          stageIdx = 2;
+          isReturn = true;
+          radialEnvelope = 1.0 - ((p - 0.50) / 0.30) * 0.35;
+          eclipticMix = 1.0 - ((p - 0.50) / 0.30);
+        } else {
+          stageIdx = 3;
+          isReturn = true;
+          radialEnvelope = Math.max(0, 0.65 * (1.0 - (p - 0.80) / 0.20));
+          eclipticMix = 0;
+        }
+
+        return { stageIdx, isReturn, radialEnvelope, eclipticMix };
+      }
+
+      /* ------------------------------------------------------------------
+         5. STATE PERSISTENCE (notebookAppApi)
+      ------------------------------------------------------------------ */
+      async function saveState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState({
+              activeDirId: appState.activeDirId,
+              radius: appState.radius,
+              loopPlaying: appState.loopPlaying,
+              loopSpeed: appState.loopSpeed,
+              loopProgress: Number(appState.loopProgress.toFixed(4)),
+              selectedAnchorId: appState.selectedAnchorId,
+              selectedVerseId: appState.selectedVerseId,
+              selectedBookOrder: appState.selectedBookOrder,
+              testamentFilter: appState.testamentFilter,
+              bookSort: appState.bookSort,
+              layers: appState.layers
+            });
+          } catch (_e) {
+            // Silent fallback in non-host environments
+          }
+        }
+      }
+
+      async function loadState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === 'object') {
+              if (saved.activeDirId && DIRECTIONS.some(d => d.id === saved.activeDirId)) {
+                appState.activeDirId = saved.activeDirId;
+              }
+              if (typeof saved.radius === 'number' && saved.radius >= 0 && saved.radius <= MAX_R) {
+                appState.radius = Math.round(saved.radius);
+              }
+              if (typeof saved.loopPlaying === 'boolean') appState.loopPlaying = saved.loopPlaying;
+              if (typeof saved.loopSpeed === 'number') appState.loopSpeed = saved.loopSpeed;
+              if (typeof saved.loopProgress === 'number') appState.loopProgress = saved.loopProgress;
+              if (saved.selectedAnchorId) appState.selectedAnchorId = saved.selectedAnchorId;
+              if (saved.selectedVerseId) appState.selectedVerseId = saved.selectedVerseId;
+              if (typeof saved.selectedBookOrder === 'number') appState.selectedBookOrder = saved.selectedBookOrder;
+              if (saved.testamentFilter) appState.testamentFilter = saved.testamentFilter;
+              if (saved.bookSort) appState.bookSort = saved.bookSort;
+              if (saved.layers && typeof saved.layers === 'object') {
+                appState.layers = Object.assign({}, appState.layers, saved.layers);
+              }
+            }
+          } catch (_e) {
+            // Use defaults
+          }
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         6. UI RENDERERS & TELEMETRY SYNC
+      ------------------------------------------------------------------ */
+      function renderDirections() {
+        const container = document.getElementById('dirGrid');
+        if (!container) return;
+        container.innerHTML = DIRECTIONS.map(d => {
+          const sel = d.id === appState.activeDirId ? ' is-selected' : '';
+          const pol = d.polar ? ' is-polar' : '';
+          const radStr = d.polar
+            ? (d.polarLat > 0 ? '+π/2' : '−π/2')
+            : `${d.azRad.toFixed(2)} rad`;
+          return `
+            <button type="button" class="dir-btn${pol}${sel}" onclick="selectDirection('${d.id}')">
+              <div class="dir-btn-top">
+                <span>${d.short}</span>
+                <span>${radStr}</span>
+              </div>
+              <div class="dir-btn-sub">${d.anchor}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderRadiusPresets() {
+        const container = document.getElementById('radiusPresets');
+        if (!container) return;
+        container.innerHTML = RADIUS_PRESETS.map(p => {
+          const active = p.r === appState.radius ? ' is-active' : '';
+          return `<button type="button" class="preset-chip${active}" onclick="setRadius(${p.r})">${p.label}</button>`;
+        }).join('');
+      }
+
+      function renderAnchors() {
+        const container = document.getElementById('anchorList');
+        if (!container) return;
+        container.innerHTML = SCRIPTURAL_ANCHORS.map(a => {
+          const sel = a.id === appState.selectedAnchorId ? ' is-selected' : '';
+          return `
+            <button type="button" class="anchor-card${sel}" onclick="selectAnchor('${a.id}')">
+              <div class="anchor-top">
+                <span class="anchor-ref">${a.ref}</span>
+                <span class="badge">${a.ring} · r=${a.r}</span>
+              </div>
+              <div class="anchor-meta">NIV Focus: ${a.nivFocus}</div>
+              <div class="anchor-desc">${a.desc}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderPsalm150() {
+        const container = document.getElementById('psalm150Grid');
+        if (!container) return;
+        container.innerHTML = PSALM_150_NIV.map(v => {
+          const sel = v.v === appState.selectedVerseId ? ' is-selected' : '';
+          return `
+            <button type="button" class="verse-tile${sel}" onclick="selectPsalmVerse('${v.v}')">
+              <div class="verse-head">
+                <span>Psalm ${v.v} · ${v.part}</span>
+                <span>r = ${v.r}</span>
+              </div>
+              <div class="verse-theme">${v.theme}</div>
+              <div class="verse-keywords">${v.nivKeywords}</div>
+              <div class="verse-keywords" style="color: var(--tertiary); margin-top: 6px;">${v.loopRole}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderTorahStrip() {
+        const container = document.getElementById('torahStrip');
+        if (!container) return;
+        container.innerHTML = TORAH_PSALTER.map(t => `
+          <div class="torah-tile">
+            <div class="torah-book">${t.torah}</div>
+            <div class="torah-psalms">${t.psalms}</div>
+            <div class="torah-note">${t.doxology} · ${t.theme}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderCanonTable() {
+        const tbody = document.getElementById('canonTableBody');
+        const badge = document.getElementById('canonCountBadge');
+        if (!tbody) return;
+
+        const q = appState.searchQuery.trim().toLowerCase();
+        let list = BOOKS.filter(b => {
+          if (appState.testamentFilter === 'Old' && b.testament !== 'Old') return false;
+          if (appState.testamentFilter === 'New' && b.testament !== 'New') return false;
+          if (appState.testamentFilter === 'ANCHORS' && !b.isAnchor) return false;
+          if (q) {
+            const hay = `${b.order} ${b.name} ${b.note} ${b.testament}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (appState.bookSort === 'chapters') {
+          list = list.slice().sort((a, b) => b.chapters - a.chapters || a.order - b.order);
+        } else if (appState.bookSort === 'radius') {
+          list = list.slice().sort((a, b) => a.sphereR - b.sphereR || a.order - b.order);
+        } else {
+          list = list.slice().sort((a, b) => a.order - b.order);
+        }
+
+        if (badge) badge.textContent = `${list.length} / 66 Books`;
+
+        if (list.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="empty-state">
+                No canonical books match your current search or testament filter. Clear the search box to restore all 66 books.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = list.map(b => {
+          const sel = b.order === appState.selectedBookOrder ? ' is-selected' : '';
+          const tag = b.isAnchor ? ' ★' : '';
+          return `
+            <tr class="${sel}" tabindex="0" onclick="selectBook(${b.order})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBook(${b.order});}">
+              <td class="num">${b.order}</td>
+              <td><strong>${b.name}</strong>${tag}</td>
+              <td>${b.testament}</td>
+              <td class="num">${b.chapters}</td>
+              <td class="num">${b.verses.toLocaleString()}</td>
+              <td class="num">${b.azDeg.toFixed(1)}°</td>
+              <td class="num">${b.sphereR}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSelectedBookDetail() {
+        const b = BOOKS.find(x => x.order === appState.selectedBookOrder) || BOOKS[18];
+        const titleEl = document.getElementById('bookDetailTitle');
+        const badgeEl = document.getElementById('bookDetailBadge');
+        const coordsEl = document.getElementById('bookDetailCoords');
+        const descEl = document.getElementById('bookDetailDesc');
+
+        const coords = computeVectorCoords(b.sphereR, { polar: false, azRad: b.azRad }, 1.0);
+        if (titleEl) titleEl.textContent = `${b.order}. ${b.name} (NIV Canon)`;
+        if (badgeEl) badgeEl.textContent = `${b.testament} Testament · ${b.chapters} Ch. · r = ${b.sphereR}`;
+        if (coordsEl) {
+          coordsEl.textContent = `θ = ${b.azDeg.toFixed(2)}° (${b.azRad.toFixed(3)} rad) · 3D Lift (+5.145°): (${coords.liftX.toFixed(2)}, ${coords.liftY.toFixed(2)}, +${coords.liftZ.toFixed(2)}) · Δ = 0`;
+        }
+        if (descEl) {
+          descEl.textContent = `${b.chapters} chapters, ${b.verses.toLocaleString()} verses, ${b.words.toLocaleString()} words. Concordance Link: ${b.note}. Return pass collapses r = ${b.sphereR} → e₀ = (0, 0, 0) with Δ = 0.`;
+        }
+      }
+
+      function updateTelemetryUI() {
+        const dir = getActiveDirection();
+        const r = appState.radius;
+        const fullCoords = computeVectorCoords(r, dir, 1.0);
+        const phaseState = getLoopPhaseState(appState.loopProgress);
+        const liveCoords = computeVectorCoords(r, dir, phaseState.radialEnvelope);
+
+        // Hero & HUD
+        const heroRadius = document.getElementById('heroRadius');
+        if (heroRadius) heroRadius.textContent = `r = ${r} / ${MAX_R}`;
+
+        const hudDir = document.getElementById('hudDir');
+        if (hudDir) hudDir.textContent = dir.label;
+
+        const stageNames = [
+          `1 · sin(0) Zero Gate`,
+          `2 · (x, y, z) @ +5.145°`,
+          `3 · (x, y) 8.25×11 Planar`,
+          `4 · e₀ = (0, 0, 0) Δ = 0`
+        ];
+        const hudStage = document.getElementById('hudStage');
+        if (hudStage) hudStage.textContent = stageNames[phaseState.stageIdx];
+
+        const activeAnchor = SCRIPTURAL_ANCHORS.find(a => a.id === appState.selectedAnchorId);
+        const hudAnchor = document.getElementById('hudAnchor');
+        if (hudAnchor && activeAnchor) hudAnchor.textContent = activeAnchor.ref;
+
+        const shellBadge = document.getElementById('shellScaleBadge');
+        if (shellBadge) {
+          if (r === 0) shellBadge.textContent = `e₀ Origin Lock`;
+          else if (r <= 150) shellBadge.textContent = `Inner Psalter Shell`;
+          else if (r <= 366) shellBadge.textContent = `366-Slot Hemisphere`;
+          else if (r <= 400) shellBadge.textContent = `400¹ Solar Shell`;
+          else shellBadge.textContent = `732 Triad Outer Shell`;
+        }
+
+        // Loop pass badge & active stage cards
+        const loopBadge = document.getElementById('loopPassBadge');
+        if (loopBadge) {
+          loopBadge.textContent = phaseState.isReturn
+            ? `RETURN (−1) → e₀ · Δ = 0`
+            : `OUTBOUND (+1) → +5.145° · Δ = 0`;
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const card = document.getElementById(`stageCard${i}`);
+          if (card) card.classList.toggle('is-active', i === phaseState.stageIdx);
+        }
+
+        const sd0 = document.getElementById('stageDetail0');
+        const sd1 = document.getElementById('stageDetail1');
+        const sd2 = document.getElementById('stageDetail2');
+        const sd3 = document.getElementById('stageDetail3');
+        if (sd0) sd0.textContent = `θ = ${fullCoords.theta.toFixed(4)} rad · sin(θ) = ${fullCoords.sinVal.toFixed(3)}`;
+        if (sd1) sd1.textContent = `(${liveCoords.liftX.toFixed(2)}, ${liveCoords.liftY.toFixed(2)}, ${liveCoords.liftZ >= 0 ? '+' : ''}${liveCoords.liftZ.toFixed(2)})`;
+        if (sd2) sd2.textContent = `(${liveCoords.planarX.toFixed(2)}, ${liveCoords.planarY.toFixed(2)}) · 8.25×11`;
+        if (sd3) sd3.textContent = `Σ(+${r}) + (−${r}) = Δ = 0 · 0x00000`;
+
+        // Telemetry grid
+        const telLift = document.getElementById('telLiftXYZ');
+        const telPlanar = document.getElementById('telPlanarXY');
+        const telReg = document.getElementById('telReg18');
+        const telBin = document.getElementById('telRegBin');
+        const telCe = document.getElementById('telCeBoundary');
+
+        if (telLift) {
+          telLift.textContent = `(${fullCoords.liftX.toFixed(3)}, ${fullCoords.liftY.toFixed(3)}, ${fullCoords.liftZ >= 0 ? '+' : ''}${fullCoords.liftZ.toFixed(3)})`;
+        }
+        if (telPlanar) {
+          telPlanar.textContent = `(${fullCoords.planarX.toFixed(3)}, ${fullCoords.planarY.toFixed(3)})`;
+        }
+
+        const v18 = r & MASK_18;
+        const twosComp = ((1 << 18) - v18) & MASK_18;
+        const closure = (v18 + twosComp) & MASK_18;
+        const hexStr = `0x${v18.toString(16).toUpperCase().padStart(5, '0')}`;
+        const negHex = `0x${twosComp.toString(16).toUpperCase().padStart(5, '0')}`;
+        const binStr = v18.toString(2).padStart(18, '0');
+
+        if (telReg) telReg.textContent = `${hexStr} · Δ = ${closure}`;
+        if (telBin) telBin.textContent = `${binStr}₂ · −v = ${negHex}`;
+        if (telCe) {
+          telCe.textContent = r === 0
+            ? `Cₑ/ε₀ = ${(1 / EPS_0).toExponential(3)} (0 ↔ ∞̃)`
+            : `Cₑ/r = ${(1 / r).toExponential(3)}`;
+        }
+
+        // Sync scrubber slider
+        const scrubber = document.getElementById('loopScrubber');
+        if (scrubber) scrubber.value = Math.round(appState.loopProgress * 1000);
+
+        // Layer button states
+        const btnSpin = document.getElementById('btnAutoSpin');
+        if (btnSpin) {
+          btnSpin.textContent = `Auto-Rotate: ${appState.autoSpin ? 'ON' : 'OFF'}`;
+          btnSpin.classList.toggle('is-active', appState.autoSpin);
+        }
+        const btnEcl = document.getElementById('btnLayerEcliptic');
+        if (btnEcl) btnEcl.classList.toggle('is-active', appState.layers.ecliptic);
+        const btnPln = document.getElementById('btnLayerPlanar');
+        if (btnPln) btnPln.classList.toggle('is-active', appState.layers.planar);
+        const btn316 = document.getElementById('btnLayer316');
+        if (btn316) btn316.classList.toggle('is-active', appState.layers.meridian316);
+        const btnCan = document.getElementById('btnLayerCanon');
+        if (btnCan) btnCan.classList.toggle('is-active', appState.layers.canon);
+
+        const btnPlay = document.getElementById('btnLoopPlay');
+        if (btnPlay) btnPlay.textContent = appState.loopPlaying ? 'Pause Loop' : 'Play Loop';
+      }
+
+      /* ------------------------------------------------------------------
+         7. INTERACTIVE HANDLERS (Hoisted Function Declarations)
+      ------------------------------------------------------------------ */
+      window.selectDirection = function selectDirection(dirId) {
+        const d = DIRECTIONS.find(x => x.id === dirId);
+        if (!d) return;
+        appState.activeDirId = dirId;
+        targetRotY = d.camRotY;
+        targetRotX = d.camRotX;
+        cameraTweening = true;
+        appState.autoSpin = false;
+        renderDirections();
+        updateTelemetryUI();
+        saveState();
+      };
+
+      window.syncRadiusFromSlider = function syncRadiusFromSlider(val) {
+        const n = Math.max(0, Math.min(MAX_R, parseInt(val, 10) || 0));
+        appState.radius = n;
+        const numInput = document.getElementById('radiusInput');
+        if (numInput) numInput.value = n;
+        renderRadiusPresets();
+        updateTelemetryUI();
+        saveState();
+      };
+
+      window.syncRadiusFromNumber = function syncRadiusFromNumber(val) {
+        const n = Math.max(0, Math.min(MAX_R, parseInt(val, 10) || 0));
+        appState.radius = n;
+        const slider = document.getElementById('radiusSlider');
+        if (slider) slider.value = n;
+        renderRadiusPresets();
+        updateTelemetryUI();
+        saveState();
+      };
+
+      window.setRadius = function setRadius(rVal) {
+        const n = Math.max(0, Math.min(MAX_R, Math.round(rVal)));
+        appState.radius = n;
+        const slider = document.getElementById('radiusSlider');
+        const numInput = document.getElementById('radiusInput');
+        if (slider) slider.value = n;
+        if (numInput) numInput.value = n;
+        renderRadiusPresets();
+        updateTelemetryUI();
+        saveState();
+      };
+
+      window.toggleAutoSpin = function toggleAutoSpin() {
+        appState.autoSpin = !appState.autoSpin;
+        updateTelemetryUI();
+      };
+
+      window.toggleLayer = function toggleLayer(layerKey) {
+        if (Object.prototype.hasOwnProperty.call(appState.layers, layerKey)) {
+          appState.layers[layerKey] = !appState.layers[layerKey];
+          updateTelemetryUI();
+          saveState();
+        }
+      };
+
+      window.snapEdgeView = function snapEdgeView() {
+        appState.autoSpin = false;
+        targetRotX = 0.0;
+        targetRotY = 0.0;
+        zoom = 1.2;
+        cameraTweening = true;
+        updateTelemetryUI();
+      };
+
+      window.resetCamera = function resetCamera() {
+        targetRotX = 0.30;
+        targetRotY = -0.52;
+        zoom = 1.0;
+        cameraTweening = true;
+        appState.autoSpin = true;
+        updateTelemetryUI();
+      };
+
+      window.toggleLoopPlay = function toggleLoopPlay() {
+        appState.loopPlaying = !appState.loopPlaying;
+        updateTelemetryUI();
+        saveState();
+      };
+
+      window.stepLoop = function stepLoop(delta) {
+        appState.loopPlaying = false;
+        let next = appState.loopProgress + delta;
+        if (next > 1) next -= 1;
+        if (next < 0) next += 1;
+        appState.loopProgress = next;
+        updateTelemetryUI();
+        saveState();
+      };
+
+      window.setLoopSpeed = function setLoopSpeed(val) {
+        appState.loopSpeed = parseFloat(val) || 1;
+        saveState();
+      };
+
+      window.scrubLoop = function scrubLoop(val) {
+        appState.loopPlaying = false;
+        appState.loopProgress = Math.max(0, Math.min(1, parseInt(val, 10) / 1000));
+        updateTelemetryUI();
+      };
+
+      window.selectAnchor = function selectAnchor(anchorId) {
+        const a = SCRIPTURAL_ANCHORS.find(x => x.id === anchorId);
+        if (!a) return;
+        appState.selectedAnchorId = anchorId;
+        appState.selectedBookOrder = a.bookOrder;
+        window.setRadius(a.r);
+        window.selectDirection(a.dirId);
+        renderAnchors();
+        renderCanonTable();
+        renderSelectedBookDetail();
+        saveState();
+      };
+
+      window.selectPsalmVerse = function selectPsalmVerse(vId) {
+        const v = PSALM_150_NIV.find(x => x.v === vId);
+        if (!v) return;
+        appState.selectedVerseId = vId;
+        appState.selectedAnchorId = `anc-ps150`;
+        appState.selectedBookOrder = 19;
+        window.setRadius(v.r);
+        window.selectDirection(v.dirId);
+        renderAnchors();
+        renderPsalm150();
+        renderCanonTable();
+        renderSelectedBookDetail();
+        saveState();
+      };
+
+      window.selectBook = function selectBook(order) {
+        const b = BOOKS.find(x => x.order === order);
+        if (!b) return;
+        appState.selectedBookOrder = order;
+        window.setRadius(b.sphereR);
+        // Find closest of the 8 planar directions for camera orientation
+        let bestDir = DIRECTIONS[0];
+        let bestDiff = 999;
+        for (let i = 0; i < 8; i++) {
+          let diff = Math.abs(DIRECTIONS[i].deg - b.azDeg);
+          if (diff > 180) diff = 360 - diff;
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestDir = DIRECTIONS[i];
+          }
+        }
+        window.selectDirection(bestDir.id);
+        renderCanonTable();
+        renderSelectedBookDetail();
+        saveState();
+      };
+
+      window.filterBooks = function filterBooks() {
+        const searchEl = document.getElementById('bookSearch');
+        const testEl = document.getElementById('testamentFilter');
+        const sortEl = document.getElementById('bookSort');
+        if (searchEl) appState.searchQuery = searchEl.value;
+        if (testEl) appState.testamentFilter = testEl.value;
+        if (sortEl) appState.bookSort = sortEl.value;
+        renderCanonTable();
+        saveState();
+      };
+
+      window.exportSphereCsv = function exportSphereCsv() {
+        const lines = [`type,id_or_order,label,testament,chapters,radius_r,az_deg,theta_rad,lift_x_5_145,lift_y_5_145,lift_z_5_145,planar_x,planar_y,delta`];
+        DIRECTIONS.forEach(d => {
+          const c = computeVectorCoords(appState.radius, d, 1.0);
+          lines.push(`DIRECTION,${d.id},"${d.label}",-,0,${appState.radius},${d.deg},${c.theta.toFixed(6)},${c.liftX.toFixed(4)},${c.liftY.toFixed(4)},${c.liftZ.toFixed(4)},${c.planarX.toFixed(4)},${c.planarY.toFixed(4)},0`);
+        });
+        BOOKS.forEach(b => {
+          const c = computeVectorCoords(b.sphereR, { polar: false, azRad: b.azRad }, 1.0);
+          lines.push(`CANON_BOOK,${b.order},"${b.name}",${b.testament},${b.chapters},${b.sphereR},${b.azDeg.toFixed(2)},${b.azRad.toFixed(6)},${c.liftX.toFixed(4)},${c.liftY.toFixed(4)},${c.liftZ.toFixed(4)},${c.planarX.toFixed(4)},${c.planarY.toFixed(4)},0`);
+        });
+        const csvStr = lines.join('\n');
+        const statusEl = document.getElementById('actionStatus');
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvStr,
+            contentType: 'text/csv',
+            encoding: 'UTF-8',
+            filename: 'omni_zero_sphere_r732_niv_concordance.csv'
+          });
+          if (statusEl) statusEl.textContent = `CSV exported (10 directions + 66 books)`;
+        } else {
+          const blob = new Blob([csvStr], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'omni_zero_sphere_r732_niv_concordance.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          if (statusEl) statusEl.textContent = `CSV downloaded (10 directions + 66 books)`;
+        }
+      };
+
+      window.resetSavedState = async function resetSavedState(btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.textContent = `Confirm Reset?`;
+          return;
+        }
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reset Saved State`;
+
+        appState.activeDirId = `d0`;
+        appState.radius = 320;
+        appState.loopPlaying = true;
+        appState.loopSpeed = 1;
+        appState.loopProgress = 0.35;
+        appState.selectedAnchorId = `anc-ps150`;
+        appState.selectedVerseId = `150:1`;
+        appState.selectedBookOrder = 19;
+        appState.testamentFilter = `ALL`;
+        appState.bookSort = `order`;
+        appState.searchQuery = ``;
+        appState.autoSpin = true;
+        appState.layers = { ecliptic: true, planar: true, meridian316: true, canon: true };
+
+        const sInput = document.getElementById('bookSearch');
+        const tSel = document.getElementById('testamentFilter');
+        const oSel = document.getElementById('bookSort');
+        const spdSel = document.getElementById('loopSpeedSelect');
+        if (sInput) sInput.value = '';
+        if (tSel) tSel.value = 'ALL';
+        if (oSel) oSel.value = 'order';
+        if (spdSel) spdSel.value = '1';
+
+        window.setRadius(320);
+        window.resetCamera();
+        renderDirections();
+        renderAnchors();
+        renderPsalm150();
+        renderCanonTable();
+        renderSelectedBookDetail();
+        updateTelemetryUI();
+        await saveState();
+
+        const statusEl = document.getElementById('actionStatus');
+        if (statusEl) statusEl.textContent = `State reset to e₀ default (r = 320, Δ = 0)`;
+      };
+
+      /* ------------------------------------------------------------------
+         8. 3D CANVAS RENDERING ENGINE
+      ------------------------------------------------------------------ */
+      const canvas = document.getElementById('sphereCanvas');
+      const well = document.getElementById('sphereWell');
+      let ctx = canvas ? canvas.getContext('2d') : null;
+      let W = 800, H = 560, R_PIX = 200, DPR = 1;
+
+      function resizeCanvas() {
+        if (!canvas || !well) return;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = well.getBoundingClientRect();
+        W = Math.max(300, Math.floor(rect.width * DPR));
+        H = Math.max(360, Math.floor(rect.height * DPR));
+        canvas.width = W;
+        canvas.height = H;
+        R_PIX = Math.min(W, H) * 0.34;
+      }
+
+      function project3D(p) {
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
+
+        const fov = 3.4;
+        const scale = (fov / Math.max(0.5, fov - z2)) * R_PIX * zoom;
+        return {
+          sx: W * 0.5 + x1 * scale,
+          sy: H * 0.52 - y2 * scale,
+          z: z2
+        };
+      }
+
+      function sphPoint(thetaAz, polarAngle, rad = 1) {
+        // polarAngle = 0 at North Pole (+Y), PI/2 at equator, PI at South Pole (-Y)
+        return {
+          x: -rad * Math.sin(polarAngle) * Math.cos(thetaAz),
+          y: rad * Math.cos(polarAngle),
+          z: -rad * Math.sin(polarAngle) * Math.sin(thetaAz)
+        };
+      }
+
+      function drawSeg(p1, p2, color, width = 1.3, dash = [], alphaFront = 0.92, alphaBack = 0.22) {
+        const a = project3D(p1);
+        const b = project3D(p2);
+        const avgZ = (a.z + b.z) * 0.5;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash(dash);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = avgZ >= 0 ? alphaFront : alphaBack;
+        ctx.lineWidth = width * DPR;
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawDot(p, label, color, radPx = 4.5, forceBright = false) {
+        const pr = project3D(p);
+        ctx.save();
+        ctx.globalAlpha = (forceBright || pr.z >= 0) ? 1.0 : 0.34;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(pr.sx, pr.sy, radPx * DPR, 0, Math.PI * 2);
+        ctx.fill();
+        if (label) {
+          ctx.font = `500 ${11 * DPR}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = color;
+          ctx.fillText(label, pr.sx + 7 * DPR, pr.sy + 4 * DPR);
+        }
+        ctx.restore();
+      }
+
+      function drawFrame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (!ctx) return;
+
+        // Smooth camera tween or auto-rotation
+        if (cameraTweening) {
+          rotX += (targetRotX - rotX) * 0.12;
+          rotY += (targetRotY - rotY) * 0.12;
+          if (Math.abs(targetRotX - rotX) < 0.002 && Math.abs(targetRotY - rotY) < 0.002) {
+            rotX = targetRotX;
+            rotY = targetRotY;
+            cameraTweening = false;
+          }
+        } else if (appState.autoSpin && !dragging) {
+          rotY += 0.22 * dt;
+        }
+
+        // Advance convergence loop
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (appState.loopPlaying && !prefersReduced) {
+          appState.loopProgress = (appState.loopProgress + dt * 0.14 * appState.loopSpeed) % 1.0;
+          updateTelemetryUI();
+        }
+
+        // Camera readout
+        const camEl = document.getElementById('cameraReadout');
+        if (camEl) {
+          const azDeg = (((-rotY * 180 / Math.PI) % 360) + 360) % 360;
+          const elDeg = (rotX * 180 / Math.PI);
+          camEl.textContent = `AZ ${azDeg.toFixed(1)}° · EL ${elDeg >= 0 ? '+' : ''}${elDeg.toFixed(1)}° · ZOOM ${zoom.toFixed(2)}×`;
+        }
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Subtle radial observatory backdrop glow
+        const grad = ctx.createRadialGradient(W * 0.5, H * 0.52, R_PIX * 0.1, W * 0.5, H * 0.52, R_PIX * 1.45);
+        grad.addColorStop(0, 'rgba(223, 170, 91, 0.06)');
+        grad.addColorStop(0.6, 'rgba(124, 196, 232, 0.03)');
+        grad.addColorStop(1, 'rgba(10, 16, 29, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const steps = 64;
+
+        // 1. Spherical Graticule (r = 732 outer shell)
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const pol = (90 - lat) * Math.PI / 180;
+          for (let i = 0; i < steps; i++) {
+            const t1 = (i / steps) * Math.PI * 2;
+            const t2 = ((i + 1) / steps) * Math.PI * 2;
+            drawSeg(sphPoint(t1, pol), sphPoint(t2, pol), PALETTE.outlineVar, lat === 0 ? 1.2 : 0.75, [], 0.65, 0.18);
+          }
+        }
+        for (let lon = 0; lon < 180; lon += 45) {
+          const th = lon * Math.PI / 180;
+          for (let i = 0; i < steps; i++) {
+            const p1 = (i / steps) * Math.PI * 2;
+            const p2 = ((i + 1) / steps) * Math.PI * 2;
+            drawSeg(sphPoint(th, p1), sphPoint(th, p2), PALETTE.outlineVar, 0.75, [], 0.65, 0.18);
+          }
+        }
+
+        // 2. Inverted 8.25 x 11 Planar Frame Floor (z=0 in model => y=0 in canvas)
+        if (appState.layers.planar) {
+          const fw = 1.05;
+          const fh = 1.05 * ASPECT_PLANAR * 0.75; // Normalized 8.25 : 11 visual frame
+          const c1 = { x: -fw, y: 0, z: -fh };
+          const c2 = { x: fw, y: 0, z: -fh };
+          const c3 = { x: fw, y: 0, z: fh };
+          const c4 = { x: -fw, y: 0, z: fh };
+          drawSeg(c1, c2, PALETTE.sky, 1.1, [5, 4], 0.55, 0.25);
+          drawSeg(c2, c3, PALETTE.sky, 1.1, [5, 4], 0.55, 0.25);
+          drawSeg(c3, c4, PALETTE.sky, 1.1, [5, 4], 0.55, 0.25);
+          drawSeg(c4, c1, PALETTE.sky, 1.1, [5, 4], 0.55, 0.25);
+        }
+
+        // 3. Polar Axis (+90°N to -90°S) & 8 Planar Spokes
+        const pOrigin = { x: 0, y: 0, z: 0 };
+        const pNorthPole = { x: 0, y: 1, z: 0 };
+        const pSouthPole = { x: 0, y: -1, z: 0 };
+        drawSeg(pNorthPole, pSouthPole, PALETTE.sky, 1.3, [4, 4], 0.85, 0.35);
+
+        for (let i = 0; i < 8; i++) {
+          const d = DIRECTIONS[i];
+          const edge = sphPoint(d.azRad, Math.PI / 2, 1.0);
+          const isSel = d.id === appState.activeDirId;
+          drawSeg(pOrigin, edge, isSel ? PALETTE.brass : PALETTE.context, isSel ? 1.8 : 0.8, isSel ? [] : [3, 4], isSel ? 0.95 : 0.45, 0.18);
+          drawDot(edge, `${d.deg}°`, isSel ? PALETTE.brass : PALETTE.onSurfaceVar, isSel ? 5.2 : 3.4, isSel);
+        }
+
+        drawDot(pNorthPole, `+90°N`, PALETTE.sky, appState.activeDirId === 'pN' ? 6.2 : 4.5, true);
+        drawDot(pSouthPole, `−90°S`, PALETTE.sky, appState.activeDirId === 'pS' ? 6.2 : 4.5, true);
+
+        // 4. 3:14 Equatorial Horizon (Brass) & 3:16 (1.055° Water Reflection) Meridian
+        if (appState.layers.meridian316) {
+          for (let i = 0; i < steps; i++) {
+            const t1 = (i / steps) * Math.PI;
+            const t2 = ((i + 1) / steps) * Math.PI;
+            drawSeg(sphPoint(t1, Math.PI / 2), sphPoint(t2, Math.PI / 2), PALETTE.brass, 2.4, [], 0.9, 0.3);
+          }
+          // 3:16 meridional arc & 1.055 deg overshoot below South Pole
+          for (let i = 0; i < steps; i++) {
+            const p1 = (i / steps) * Math.PI;
+            const p2 = ((i + 1) / steps) * Math.PI;
+            drawSeg(sphPoint(0, p1), sphPoint(0, p2), PALETTE.sky, 1.8, [], 0.75, 0.25);
+          }
+          const p316End = sphPoint(0, ARC_316_RAD);
+          drawSeg(pSouthPole, p316End, PALETTE.coral, 3.6, [], 0.98, 0.45);
+          drawDot(p316End, `3:16 (1.055°)`, PALETTE.coral, 4.2, true);
+        }
+
+        // 5. +5.145 deg Ecliptic Tilt Ring (Mint)
+        if (appState.layers.ecliptic) {
+          for (let i = 0; i < steps; i++) {
+            const t1 = (i / steps) * Math.PI * 2;
+            const t2 = ((i + 1) / steps) * Math.PI * 2;
+            const e1 = {
+              x: -Math.cos(PHI_ECL_RAD) * Math.cos(t1),
+              y: Math.sin(PHI_ECL_RAD),
+              z: -Math.cos(PHI_ECL_RAD) * Math.sin(t1)
+            };
+            const e2 = {
+              x: -Math.cos(PHI_ECL_RAD) * Math.cos(t2),
+              y: Math.sin(PHI_ECL_RAD),
+              z: -Math.cos(PHI_ECL_RAD) * Math.sin(t2)
+            };
+            drawSeg(e1, e2, PALETTE.mint, 2.0, [], 0.92, 0.32);
+          }
+        }
+
+        // 6. 66-Book Canon Spiral Ring mapped onto +5.145° Sphere
+        if (appState.layers.canon) {
+          for (let i = 0; i < BOOKS.length; i++) {
+            const b = BOOKS[i];
+            const bc = computeVectorCoords(b.sphereR, { polar: false, azRad: b.azRad }, 1.0);
+            const pt = toCanvas3D(bc.liftX, bc.liftY, bc.liftZ, MAX_R);
+            const isSelBook = b.order === appState.selectedBookOrder;
+            if (isSelBook) {
+              drawSeg(pOrigin, pt, PALETTE.brass, 1.5, [2, 3], 0.95, 0.4);
+              drawDot(pt, `${b.order}. ${b.name} (r=${b.sphereR})`, PALETTE.brass, 5.5, true);
+            } else if (b.isAnchor) {
+              drawDot(pt, b.name, PALETTE.mint, 3.8, true);
+            } else {
+              drawDot(pt, '', PALETTE.context, 2.1, false);
+            }
+          }
+        }
+
+        // 7. Active Direction Radius Shell & Bidirectional Loop Pulse
+        const activeDir = getActiveDirection();
+        const rNorm = Math.max(0.03, appState.radius / MAX_R);
+        const target3D = computeVectorCoords(appState.radius, activeDir, 1.0);
+        const targetPt = toCanvas3D(target3D.liftX, target3D.liftY, target3D.liftZ, MAX_R);
+        const planarPt = toCanvas3D(target3D.planarX, target3D.planarY, 0, MAX_R);
+
+        // Draw active radius shell ring if r > 0
+        if (appState.radius > 0) {
+          for (let i = 0; i < 48; i++) {
+            const t1 = (i / 48) * Math.PI * 2;
+            const t2 = ((i + 1) / 48) * Math.PI * 2;
+            const s1 = { x: -rNorm * Math.cos(PHI_ECL_RAD) * Math.cos(t1), y: rNorm * Math.sin(PHI_ECL_RAD), z: -rNorm * Math.cos(PHI_ECL_RAD) * Math.sin(t1) };
+            const s2 = { x: -rNorm * Math.cos(PHI_ECL_RAD) * Math.cos(t2), y: rNorm * Math.sin(PHI_ECL_RAD), z: -rNorm * Math.cos(PHI_ECL_RAD) * Math.sin(t2) };
+            drawSeg(s1, s2, PALETTE.brass, 1.1, [2, 3], 0.65, 0.2);
+          }
+        }
+
+        // Drop-line connecting 3D (+5.145°) node down to 2D planar (x,y) projection
+        drawSeg(targetPt, planarPt, PALETTE.sky, 1.2, [3, 3], 0.8, 0.3);
+        drawDot(planarPt, `(x,y)`, PALETTE.sky, 3.6, true);
+        drawDot(targetPt, `r=${appState.radius}`, PALETTE.brass, 5.2, true);
+
+        // Animated Loop Pulse along sin(0) -> (x,y,z) @ +5.145° -> (x,y) -> e0=(0,0,0)
+        const loopState = getLoopPhaseState(appState.loopProgress);
+        const pulseCoords = computeVectorCoords(appState.radius, activeDir, loopState.radialEnvelope);
+        const pulseLiftZ = pulseCoords.liftZ * loopState.eclipticMix;
+        const pulsePt = toCanvas3D(
+          pulseCoords.liftX * loopState.eclipticMix + pulseCoords.planarX * (1 - loopState.eclipticMix),
+          pulseCoords.liftY * loopState.eclipticMix + pulseCoords.planarY * (1 - loopState.eclipticMix),
+          pulseLiftZ,
+          MAX_R
+        );
+        drawSeg(pOrigin, pulsePt, loopState.isReturn ? PALETTE.coral : PALETTE.mint, 2.6, [], 0.98, 0.6);
+        drawDot(pulsePt, loopState.isReturn ? `−1 → e₀` : `+1 → +5.145°`, loopState.isReturn ? PALETTE.coral : PALETTE.mint, 6.0, true);
+
+        // Origin e0 = (0, 0, 0) Lock
+        drawDot(pOrigin, `e₀ (0,0,0)`, PALETTE.onSurface, 4.8, true);
+
+        animId = requestAnimationFrame(drawFrame);
+      }
+
+      /* ------------------------------------------------------------------
+         9. POINTER & WHEEL INTERACTION ON CANVAS
+      ------------------------------------------------------------------ */
+      if (canvas) {
+        canvas.addEventListener('pointerdown', e => {
+          dragging = true;
+          cameraTweening = false;
+          appState.autoSpin = false;
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+          updateTelemetryUI();
+        });
+
+        window.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          rotY += (e.clientX - lastPtrX) * 0.007;
+          rotX += (e.clientY - lastPtrY) * 0.007;
+          rotX = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, rotX));
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', () => {
+          dragging = false;
+        });
+
+        canvas.addEventListener('wheel', e => {
+          e.preventDefault();
+          zoom = Math.max(0.55, Math.min(2.8, zoom - e.deltaY * 0.001));
+        }, { passive: false });
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* ------------------------------------------------------------------
+         10. INITIALIZATION
+      ------------------------------------------------------------------ */
+      async function init() {
+        await loadState();
+
+        // Sync inputs to loaded state
+        const slider = document.getElementById('radiusSlider');
+        const numInput = document.getElementById('radiusInput');
+        const tSel = document.getElementById('testamentFilter');
+        const oSel = document.getElementById('bookSort');
+        const spdSel = document.getElementById('loopSpeedSelect');
+        if (slider) slider.value = appState.radius;
+        if (numInput) numInput.value = appState.radius;
+        if (tSel) tSel.value = appState.testamentFilter;
+        if (oSel) oSel.value = appState.bookSort;
+        if (spdSel) spdSel.value = String(appState.loopSpeed);
+
+        const activeDir = getActiveDirection();
+        rotX = activeDir.camRotX;
+        rotY = activeDir.camRotY;
+        targetRotX = activeDir.camRotX;
+        targetRotY = activeDir.camRotY;
+
+        renderDirections();
+        renderRadiusPresets();
+        renderAnchors();
+        renderPsalm150();
+        renderTorahStrip();
+        renderCanonTable();
+        renderSelectedBookDetail();
+        updateTelemetryUI();
+
+        resizeCanvas();
+        if (animId) cancelAnimationFrame(animId);
+        lastTime = performance.now();
+        animId = requestAnimationFrame(drawFrame);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

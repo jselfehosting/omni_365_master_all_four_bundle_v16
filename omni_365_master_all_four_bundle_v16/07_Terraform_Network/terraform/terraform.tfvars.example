@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars to override defaults for your LAN
+network_name    = "omni-365-genesis-net"
+network_cidr    = "192.168.1.0/24"
+windows_host_ip = "192.168.1.10"
+android_host_ip = "192.168.1.143"
+proxy_host_ip   = "192.168.1.10"
+wp_port         = 8080
+termux_port     = 8089
+proxy_port      = 8787

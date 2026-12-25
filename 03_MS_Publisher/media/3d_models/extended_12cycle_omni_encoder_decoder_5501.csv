@@ -1,0 +1,23 @@
+﻿section,item_id,label_or_regime,primary_metric,secondary_metric,tertiary_metric,register_v_dec,twos_comp_dec,closure_delta,aux_1,aux_2,notes
+Extended_12_Cycle_Convergence,1,ACTIVE_DECAY,1.00e-02,5.613930e+02,2.698400e-02,13032,249112,0,1.000000,0.00e+00,tok_cum=5501
+Extended_12_Cycle_Convergence,2,ACTIVE_DECAY,1.00e-04,5.613930e+04,2.698400e-04,26064,236080,0,1.000000,0.00e+00,tok_cum=11002
+Extended_12_Cycle_Convergence,3,ACTIVE_DECAY,1.00e-06,5.613930e+06,2.698400e-06,39096,223048,0,1.000000,0.00e+00,tok_cum=16503
+Extended_12_Cycle_Convergence,4,ACTIVE_DECAY,1.00e-08,5.613930e+08,2.698400e-08,52128,210016,0,1.000000,0.00e+00,tok_cum=22004
+Extended_12_Cycle_Convergence,5,ACTIVE_DECAY,1.00e-10,5.613930e+10,2.698400e-10,65160,196984,0,1.000000,0.00e+00,tok_cum=27505
+Extended_12_Cycle_Convergence,6,POLE_CAP(eps_0),1.00e-12,6.340423e+11,2.698400e-12,78192,183952,0,1.000000,0.00e+00,tok_cum=33006
+Extended_12_Cycle_Convergence,7,POLE_CAP(eps_0),1.00e-14,6.340423e+11,2.698400e-14,91224,170920,0,1.000000,0.00e+00,tok_cum=38507
+Extended_12_Cycle_Convergence,8,POLE_CAP(eps_0),1.00e-16,6.340423e+11,2.698400e-16,104256,157888,0,1.000000,0.00e+00,tok_cum=44008
+Extended_12_Cycle_Convergence,9,POLE_CAP(eps_0),1.00e-18,6.340423e+11,2.698400e-18,117288,144856,0,1.000000,0.00e+00,tok_cum=49509
+Extended_12_Cycle_Convergence,10,POLE_CAP(eps_0),1.00e-20,6.340423e+11,2.698400e-20,130320,131824,0,1.000000,0.00e+00,tok_cum=55010
+Extended_12_Cycle_Convergence,11,POLE_CAP(eps_0),1.00e-24,6.340423e+11,2.698400e-24,143352,118792,0,1.000000,0.00e+00,tok_cum=60511
+Extended_12_Cycle_Convergence,12,EXACT_e0_RESET(r=0),0.00e+00,0.000000e+00,0.000000e+00,156384,105760,0,1.000000,0.00e+00,tok_cum=66012
+Extended_12_Cycle_Convergence,12/12,ALL 12 PASS,0.00e+00,6.340423e+11,0.00e+00,156384,105760,0,1.000000,0.00e+00,r=0.0 exact e0 reset verified
+Omni_8Dir_Encoder_Decoder_5501,Dir_0,00 North (N),0.0,0.0000,5501.0000,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_1,Northeast (NE),45.0,3889.7944,3889.7944,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_2,01 East (E / 3:14),90.0,5501.0000,0.0000,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_3,Southeast (SE / 134.3 deg),135.0,3889.7944,-3889.7944,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_4,10 South (S / 3:16),180.0,0.0000,-5501.0000,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_5,Southwest (SW),225.0,-3889.7944,-3889.7944,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_6,11 West (W / 3:16),270.0,-5501.0000,-0.0000,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,Dir_7,Northwest (NW),315.0,-3889.7944,3889.7944,5501,256643,0,0x0157D,0x3EA83,PASS
+Omni_8Dir_Encoder_Decoder_5501,8/8,Net Omni Ring Vector Sum,360.0,0.0000,0.0000,5501,256643,0,0x0157D,0x3EA83,8/8 PASS

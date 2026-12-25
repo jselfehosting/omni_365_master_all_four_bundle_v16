@@ -1,0 +1,8 @@
+﻿node_id,symbol_or_value,role_and_canonical_mapping,v_dec,v_hex,bin18,d_mid_from_2p17,twos_comp_dec,twos_comp_hex,closure_delta,lift_x_5_145deg,lift_y,lift_z_5_145deg,ratio_metric,notes
+Center_1_Outbound,365,"Old Testament / 365-Day Year Basis (+1 Focus, 33 deg Tebah)",365,0x0016D,000000000101101101,-130707,261779,0x3FE93,0,-363.5294,0.0,32.7319,2.109827,"365 / 173 = 2.109827; 42,486 exact 80-hr cycles in 388-yr macro-horizon"
+Center_2_Return,173,"New Testament / Return Focus (-1 Focus, 213 deg Aron)",173,0x000AD,000000000010101101,-130899,261971,0x3FF53,0,-172.303,0.0,15.514,0.473973,173 / 365 = 0.473973; inverse denominator of Genesis117BookCycle
+Center_3_Void,117,"First 3 Chapters / Torah Triad (Gen 50 + Exod 40 + Lev 27 = 117) at e0=(0,0)",117,0x00075,000000000001110101,-130955,262027,0x3FF8B,0,-116.5286,0.0,10.4922,0.178626,book_117_chapters = 117; 3rd Center Void e0 fold-back anchor
+Center_Delta_Diff,192,Center 1 - Center 2 Differential (365 - 173 = 192),192,0x000C0,000000000011000000,-130880,261952,0x3FF40,0,-191.2264,0.0,17.2179,0.526027,365 - 173 = 192; net outbound-to-return gap closing to 0 at e0
+Three_Center_Sum,655,Combined 3-Center Total (365 + 173 + 117 = 655),655,0x0028F,000000001010001111,-130417,261489,0x3FD71,0,-652.361,0.0,58.7381,1.0,"Full 3-center sum folding into Void e0=(0,0,0) with Delta=0"
+Fold_Closure_e0,0,Zero-Point Singularity / 3rd Center Void Fold (365 + 173 + 117 -> e0),0,0x00000,000000000000000000,-131072,0,0x00000,0,0.0,0.0,0.0,0.0,"8 deg empty box & 33 deg circle collapse; 80,000:1 <-> 1:80,000 return"
+Prompt_Token,{Yes},User Confirmation Token {Yes},553,0x00229,000000001000101001,-130519,261591,0x3FDD7,0,-550.7719,0.0,49.5911,1.0,"len=5, ASCII sum=553"

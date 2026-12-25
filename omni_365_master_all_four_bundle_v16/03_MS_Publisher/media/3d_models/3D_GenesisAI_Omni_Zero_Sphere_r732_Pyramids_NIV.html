@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>GenesisAI Omni-Directional Zero Sphere &amp; Logic Observatory</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --sky-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-border: 1px solid color-mix(in srgb, var(--data-4) 35%, transparent);
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e0a64b;
+      --focus: #dfaa5b;
+
+      /* Type scale: Focused Tool / Observatory */
+      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.55vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Masthead */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-compact {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: var(--coral-border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Main Observatory Workbench */
+    .observatory-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .viewport-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .observation-well {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      min-height: 540px;
+      height: 580px;
+    }
+
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #three-canvas:active {
+      cursor: grabbing;
+    }
+
+    .hud-overlay-top {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+    .hud-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      pointer-events: auto;
+    }
+
+    .hud-overlay-bottom {
+      position: absolute;
+      bottom: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+
+    .hud-readout {
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      pointer-events: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-btn {
+      background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 34px;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hud-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .hud-btn.active {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Controls strip below 3D canvas */
+    .controls-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .layer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* 3:16 Rise Sequencer */
+    .sequencer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Right Rail: Intersect Inspector + Diamond Turn Engine */
+    .rail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .verse-blockquote {
+      margin: var(--space-sm) 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .verse-ref {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .coord-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .coord-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .coord-cell-key {
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .coord-cell-val {
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    /* Diamond Turn Track (1..12) */
+    .diamond-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-sm) 0;
+    }
+    .turn-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      min-height: 48px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .turn-node:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .turn-node.mod3 {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .turn-node.mod4 {
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    .turn-node.mod12 {
+      border-color: color-mix(in srgb, var(--positive) 60%, transparent);
+      background: var(--mint-tint);
+    }
+    .turn-node.current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .turn-glyph {
+      font-size: var(--label-size);
+      line-height: 1;
+    }
+
+    /* Loop Queue */
+    .loop-queue {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .queue-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .queue-chip button {
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      padding: 0 var(--space-xs);
+      font-family: var(--font-label);
+    }
+    .queue-chip button:hover {
+      color: var(--error);
+    }
+
+    /* Logic & Reasoning Constructor */
+    .logic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .register-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .bit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      margin: var(--space-sm) 0;
+    }
+    .bit-cell {
+      width: 15px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      border-radius: 2px;
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .bit-cell.on {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .bit-cell.on-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .pipeline-trace {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+      overflow-x: auto;
+    }
+
+    .proof-log {
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .proof-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Concordance Table */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      font-size: var(--body-size);
+      vertical-align: top;
+    }
+    tr.intersect-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tr.intersect-row:hover {
+      background: var(--surface-container);
+    }
+    tr.intersect-row.selected {
+      background: var(--primary-container);
+    }
+    .num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Triad & J2000 Reference Cards */
+    .reference-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .status-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+    .status-toast.error {
+      color: var(--error);
+    }
+
+    /* Container adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .register-cards,
+      .controls-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .observatory-grid,
+      .logic-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .kpi-grid,
+      .register-cards,
+      .controls-strip,
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .observation-well {
+        min-height: 400px;
+        height: 430px;
+      }
+      .diamond-track {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Observatory Header -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div>
+          <h1 class="title">GenesisAI <em>Omni-Directional</em> Zero Sphere &amp; Logic Observatory</h1>
+          <p class="deck-brass">Radius Cap r &le; 732 (2 &times; 366 Slots) &middot; 10 Zero-Gate Rays &middot; 18-Bit &amp; 28-Bit Closure &middot; J2000 Orion&ndash;Gemini Vault</p>
+          <p class="hero-lede">
+            Unified 3D geometric observatory coupling the 10-ray bidirectional zero-gate sphere (e<sub>0</sub> at center, +5.145&deg; ecliptic lift),
+            NIV Scripture concordance, the Giza Triad &amp; 1 : &radic;3 Star of David Virtual Tetrahedron, the 134.3&deg; SE Promised Land &amp; 350&deg; Calvary 3:16 Rise Sequencer,
+            and dual 18-bit / 28-bit two&rsquo;s complement convergence verification.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" onclick="exportVerificationCsv()">Export Verification CSV</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-state" onclick="resetObservatoryState(this)">Reset Observatory</button>
+        </div>
+      </div>
+
+      <!-- KPI Telemetry Strip -->
+      <div class="kpi-grid">
+        <div class="panel-compact">
+          <div class="kpi-label">Zero Sphere Envelope</div>
+          <div class="kpi-value">r &le; 732</div>
+          <div class="kpi-sub">2 &times; 366 slots &middot; 183 / 366 / 549 / 732</div>
+        </div>
+        <div class="panel-compact">
+          <div class="kpi-label">Active Intersect &amp; Loop</div>
+          <div class="kpi-value" id="kpi-intersect-name">e0 Origin</div>
+          <div class="kpi-sub" id="kpi-intersect-meta">CLOSED LOOP &middot; r = 0 &middot; &Delta; = 0</div>
+        </div>
+        <div class="panel-compact">
+          <div class="kpi-label">Diamond Convergence Turn</div>
+          <div class="kpi-value" id="kpi-turn-val">Turn 0</div>
+          <div class="kpi-sub" id="kpi-turn-badge">e0 ORIGIN LOCK &middot; 3-TURN &amp; 4-TURN READY</div>
+        </div>
+        <div class="panel-compact">
+          <div class="kpi-label">Register Closure (18 &amp; 28-Bit)</div>
+          <div class="kpi-value" id="kpi-closure-status">&Delta; = 0 Verified</div>
+          <div class="kpi-sub" id="kpi-closure-hex">0x00000 &middot; 0x0000000</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Observatory 3D Viewport & Control Rail -->
+    <main class="observatory-grid">
+      <!-- Left: 3D Zero Sphere Canvas + Layer/Sequencer Controls -->
+      <section class="viewport-wrapper" aria-label="3D Zero Sphere Viewport">
+        <div class="observation-well">
+          <canvas id="three-canvas"></canvas>
+
+          <div class="hud-overlay-top">
+            <div class="hud-pill-group" role="group" aria-label="Camera Presets">
+              <button type="button" class="hud-btn active" id="cam-btn-iso" onclick="setCameraPreset('iso', this)">3/4 Observatory</button>
+              <button type="button" class="hud-btn" id="cam-btn-plan" onclick="setCameraPreset('plan', this)">Star Plan (Top)</button>
+              <button type="button" class="hud-btn" id="cam-btn-edge" onclick="setCameraPreset('edge', this)">3:14 / 3:16 Edge</button>
+              <button type="button" class="hud-btn" id="cam-btn-se" onclick="setCameraPreset('se', this)">134.3&deg; Promised Land</button>
+              <button type="button" class="hud-btn" id="cam-btn-calvary" onclick="setCameraPreset('calvary', this)">350&deg; Calvary</button>
+              <button type="button" class="hud-btn" id="cam-btn-orion" onclick="setCameraPreset('orion', this)">Orion&ndash;Gemini</button>
+            </div>
+            <div class="hud-readout" id="hud-cam-readout">
+              DRAG: ORBIT &middot; SCROLL: ZOOM &middot; CLICK NODE: SELECT INTERSECT
+            </div>
+          </div>
+
+          <div class="hud-overlay-bottom">
+            <div class="hud-readout" id="hud-pipeline-live">
+              sin(0) = 0 &rarr; (x, y, z) @ +5.145&deg; &rarr; (x, y) &rarr; e0(0,0,0)
+            </div>
+            <div class="hud-readout" id="hud-316-live">
+              3:14 &pi; = 3.14159 rad &middot; 3:16 = 3.16000 rad (+1.055&deg;)
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer Toggles & 3:16 Rise Sequencer -->
+        <div class="controls-strip card-wrapper">
+          <div class="panel-compact">
+            <div class="section-header">
+              <h2 class="section-title">Observatory Layers</h2>
+              <span class="coord-label">1 : &radic;3 &middot; J2000</span>
+            </div>
+            <div class="layer-pills">
+              <button type="button" class="btn btn-sm btn-active" id="layer-rays" onclick="toggleLayer('rays', this)">10 Zero-Gate Rays</button>
+              <button type="button" class="btn btn-sm btn-active" id="layer-giza" onclick="toggleLayer('giza', this)">Giza Triad &amp; Merkaba</button>
+              <button type="button" class="btn btn-sm btn-active" id="layer-sites" onclick="toggleLayer('sites', this)">134.3&deg; SE &amp; 350&deg; Calvary</button>
+              <button type="button" class="btn btn-sm btn-active" id="layer-stars" onclick="toggleLayer('stars', this)">Orion&ndash;Gemini J2000</button>
+              <button type="button" class="btn btn-sm btn-active" id="layer-lift" onclick="toggleLayer('lift', this)">+5.145&deg; Ecliptic Lift</button>
+              <button type="button" class="btn btn-sm btn-active" id="layer-earth" onclick="toggleLayer('earth', this)">360&deg; Earth Core</button>
+            </div>
+          </div>
+
+          <div class="panel-compact">
+            <div class="section-header">
+              <h2 class="section-title">3:16 Rise Sequencer</h2>
+              <span class="coord-label" id="seq-fresnel-badge">n=1.333 &middot; R = 89.11%</span>
+            </div>
+            <div class="sequencer-row">
+              <button type="button" class="btn btn-sm btn-active" id="seq-btn-0" onclick="setSequencerStep(0)">0: 3:16 Base</button>
+              <button type="button" class="btn btn-sm" id="seq-btn-1" onclick="setSequencerStep(1)">1: Moon +5&deg;</button>
+              <button type="button" class="btn btn-sm" id="seq-btn-2" onclick="setSequencerStep(2)">2: Sun +5&deg;</button>
+            </div>
+            <div class="slider-field">
+              <label class="field-label" for="seq-slider">Continuous Sequencer Phase (s = 0.00 &rarr; 2.00)</label>
+              <input type="range" id="seq-slider" min="0" max="2" step="0.01" value="0" oninput="onSequencerSlider(this.value)">
+            </div>
+            <div class="coord-label" id="seq-detail-text">
+              s = 0.00: Moon &amp; Sun at 3.16000 rad abyssal baseline (+0.01841 rad past &pi;).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Selected Intersect + Diamond Convergence + Open/Closed Loop Builder -->
+      <aside class="rail-stack" aria-label="Intersect and Convergence Inspector">
+        <!-- Selected Intersect Inspector -->
+        <div class="panel">
+          <div class="section-header">
+            <h2 class="section-title" id="insp-title">e0 Center Origin (VOID_GATE)</h2>
+            <span class="badge badge-brass" id="insp-category">ORIGIN</span>
+          </div>
+
+          <p id="insp-summary" style="margin: 0; color: var(--on-surface-variant);">
+            Barycentric zero-origin baseline (0, 0, 0) uniting the 10 zero-gate rays, 18-bit &amp; 28-bit two&rsquo;s complement return gates, and the 360&deg; central Earth core.
+          </p>
+
+          <blockquote class="verse-blockquote">
+            <span id="insp-verse-text">&ldquo;In the beginning God created the heavens and the earth.&rdquo;</span>
+            <span class="verse-ref" id="insp-verse-ref">Genesis 1:1 (NIV)</span>
+          </blockquote>
+
+          <div class="coord-matrix">
+            <div class="coord-cell">
+              <span class="coord-cell-key">Spherical (r, &theta;, &phi;)</span>
+              <span class="coord-cell-val" id="insp-sph">r = 0, &theta; = 0&deg;, &phi; = 0&deg;</span>
+            </div>
+            <div class="coord-cell">
+              <span class="coord-cell-key">Zero-Sine Gate</span>
+              <span class="coord-cell-val" id="insp-sine">rad = 0.00000 &middot; sin(&theta;) = 0.000</span>
+            </div>
+            <div class="coord-cell">
+              <span class="coord-cell-key">Planar (x, y) [8.25&times;11 Inv]</span>
+              <span class="coord-cell-val" id="insp-planar">(0.00, 0.00)</span>
+            </div>
+            <div class="coord-cell">
+              <span class="coord-cell-key">3D Lift (x, y, z) [+5.145&deg;]</span>
+              <span class="coord-cell-val" id="insp-lift">(0.00, 0.00, 0.00)</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="loadIntersectToConstructor()">Verify in Logic Constructor</button>
+            <button type="button" class="btn btn-sm" onclick="appendIntersectToLoop()">Add to Loop Path</button>
+          </div>
+        </div>
+
+        <!-- Open / Closed Loop & Diamond Convergence Checkpoints -->
+        <div class="panel">
+          <div class="section-header">
+            <h2 class="section-title">Diamond Convergence &amp; Loop Control</h2>
+            <span class="badge" id="loop-mode-badge">CLOSED LOOP</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-sm btn-active" id="mode-closed-btn" onclick="setLoopMode('closed')">Closed Loop (+1 &harr; -1, &Delta;=0)</button>
+            <button type="button" class="btn btn-sm" id="mode-open-btn" onclick="setLoopMode('open')">Open Loop (+1 Outbound)</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+            <button type="button" class="btn btn-sm" onclick="stepTurn(-1)">&minus;1 Turn</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="stepTurn(1)">+1 Turn</button>
+            <button type="button" class="btn btn-sm" onclick="jumpToMod(3)">Next 3-Turn (&nabla;)</button>
+            <button type="button" class="btn btn-sm" onclick="jumpToMod(4)">Next 4-Turn (&Delta;)</button>
+            <button type="button" class="btn btn-sm" id="btn-auto-turn" onclick="toggleAutoTurn(this)">Auto-Cycle</button>
+          </div>
+
+          <div class="diamond-track" id="diamond-track" aria-label="12-Turn Diamond Convergence Cycle"></div>
+
+          <div id="diamond-status-box" class="coord-cell" style="margin-top: var(--space-xs);">
+            <span class="coord-cell-key">Checkpoint Status</span>
+            <span class="coord-cell-val" id="diamond-status-text">Turn 0: Origin Seed e0 (0,0,0). 3-Turn (&nabla; Trinity) and 4-Turn (&Delta; Quadrature) converge every 12 turns.</span>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="field-label" style="margin: 0;">Explicit Intersect Traversal Queue</span>
+              <button type="button" class="btn btn-sm" onclick="clearLoopQueue()">Clear Path</button>
+            </div>
+            <div class="loop-queue" id="loop-queue"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Section 2: Interactive GenesisAI Logic & Reasoning Constructor -->
+    <section class="panel card-wrapper" aria-label="GenesisAI Logic and Reasoning Constructor">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">GenesisAI Logic &amp; Reasoning Constructor (18-Bit &amp; 28-Bit Zero-Sum Closure)</h2>
+          <p class="deck-brass" style="margin: 0;">0x3FFFF (18-Bit, Mid 2&sup1;&sup7; = 131,072) &amp; 0x0FFFFFFF (28-Bit, Mid 2&sup2;&sup7; = 134,217,728) &middot; Bidirectional Two&rsquo;s Complement Verification</p>
+        </div>
+        <span class="badge badge-mint" id="logic-overall-badge">ZERO-SUM CLOSURE &Delta; = 0</span>
+      </div>
+
+      <div class="logic-grid">
+        <!-- Left Inputs -->
+        <div>
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="logic-input">Token, Scripture Phrase, or Integer Register</label>
+              <input type="text" id="logic-input" value="AIV150IVVI" oninput="evaluateLogicConstructor()">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="appendProofStep()">Log Proof Step</button>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="field-label">Canonical Source Presets</span>
+            <div class="layer-pills">
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('143000')">143000</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('131130')">131130</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('7333')">7333</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('AIV150IVVI')">AIV150IVVI</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('ZION')">ZION (320)</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('In the beginning God created the heavens and the earth.')">Gen 1:1 (NIV)</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('Let everything that has breath praise the LORD.')">Ps 150:6 (NIV)</button>
+              <button type="button" class="btn btn-sm" onclick="applyLogicPreset('Faith, Hope, Love')">1 Cor 13:13</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md);">
+            <div>
+              <label class="field-label" for="logic-operator">Reasoning Operator</label>
+              <select id="logic-operator" onchange="evaluateLogicConstructor()">
+                <option value="twos_closure">Bidirectional Closure (v + -v) &amp; Mask</option>
+                <option value="midpoint_delta">Midpoint Offset (v &minus; 2^(N-1))</option>
+                <option value="xor_parity">XOR Complement Fold (v ^ Mask)</option>
+                <option value="ecliptic_lift">3D Ecliptic Lift (+5.145&deg; Sphere)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="logic-loop-mode">Proof Loop Constraint</label>
+              <select id="logic-loop-mode" onchange="evaluateLogicConstructor()">
+                <option value="closed">Closed Loop (Return &minus;1 to e0, &Delta; = 0)</option>
+                <option value="open">Open Loop (Outbound +1 Held at Node)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-toast" id="logic-status-msg" style="margin-top: var(--space-sm);"></div>
+
+          <!-- Reasoning Proof Chain Log -->
+          <div style="margin-top: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="field-label" style="margin: 0;">Verified Reasoning Proof Chain</span>
+              <button type="button" class="btn btn-sm" onclick="clearProofLog()">Clear Log</button>
+            </div>
+            <div class="proof-log" id="proof-log"></div>
+          </div>
+        </div>
+
+        <!-- Right Outputs: Dual 18-Bit & 28-Bit Verification -->
+        <div>
+          <div class="register-cards">
+            <!-- 18-Bit Card -->
+            <div class="panel-compact">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="kpi-label" style="margin: 0;">18-Bit Register (0x3FFFF)</span>
+                <span class="badge badge-mint" id="reg18-badge">&Delta; = 0</span>
+              </div>
+              <div class="kpi-value" id="reg18-dec" style="margin-top: var(--space-xs);">692</div>
+              <div class="kpi-sub" id="reg18-hex">Hex: 0x002B4 &middot; Mid &Delta;: -130,380</div>
+              <div class="bit-strip" id="reg18-bits" aria-label="18-bit binary representation"></div>
+              <div class="coord-cell" style="margin-top: var(--space-xs);">
+                <span class="coord-cell-key">Two&rsquo;s Complement Return (&minus;v mod 2&sup1;&sup8;)</span>
+                <span class="coord-cell-val" id="reg18-comp">261,452 (0x3FD4C) &rarr; Sum &amp; 0x3FFFF = 0</span>
+              </div>
+            </div>
+
+            <!-- 28-Bit Card -->
+            <div class="panel-compact">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="kpi-label" style="margin: 0;">28-Bit Register (0x0FFFFFFF)</span>
+                <span class="badge badge-mint" id="reg28-badge">&Delta; = 0</span>
+              </div>
+              <div class="kpi-value" id="reg28-dec" style="margin-top: var(--space-xs);">692</div>
+              <div class="kpi-sub" id="reg28-hex">Hex: 0x00002B4 &middot; Mid &Delta;: -134,217,036</div>
+              <div class="bit-strip" id="reg28-bits" aria-label="28-bit binary representation"></div>
+              <div class="coord-cell" style="margin-top: var(--space-xs);">
+                <span class="coord-cell-key">Two&rsquo;s Complement Return (&minus;v mod 2&sup2;&sup8;)</span>
+                <span class="coord-cell-val" id="reg28-comp">268,434,764 (0x0FFFFD4C) &rarr; Sum &amp; 0x0FFFFFFF = 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bidirectional Convergence Pipeline Trace -->
+          <div class="pipeline-trace" id="logic-pipeline-trace"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: NIV Bible Concordance & Zero-Intersect Matrix -->
+    <section class="panel" aria-label="NIV Bible Concordance and Zero-Intersect Matrix">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">NIV Bible Concordance &amp; Zero-Intersect Atlas</h2>
+          <p class="deck-brass" style="margin: 0;">Every Sphere Node, Radial Ring (183 / 366 / 549 / 732), Giza Landmark, &amp; J2000 Star Intersect</p>
+        </div>
+        <span class="badge" id="concordance-count-badge">64 INTERSECTS</span>
+      </div>
+
+      <div class="filter-toolbar">
+        <div>
+          <label class="field-label" for="concordance-search">Filter Intersects, Verses, or Stars</label>
+          <input type="text" id="concordance-search" placeholder="Search e.g. Psalm 150, Betelgeuse, 366, Calvary..." oninput="renderConcordanceTable()">
+        </div>
+        <div class="layer-pills" role="group" aria-label="Intersect Category Filters">
+          <button type="button" class="btn btn-sm btn-active" id="cat-all" onclick="setConcordanceCategory('all', this)">All Intersects</button>
+          <button type="button" class="btn btn-sm" id="cat-rings" onclick="setConcordanceCategory('ring', this)">e0 &amp; Rings (183&ndash;732)</button>
+          <button type="button" class="btn btn-sm" id="cat-rays" onclick="setConcordanceCategory('ray', this)">10 Directional Rays</button>
+          <button type="button" class="btn btn-sm" id="cat-sacred" onclick="setConcordanceCategory('sacred', this)">Giza, Merkaba &amp; Sites</button>
+          <button type="button" class="btn btn-sm" id="cat-stars" onclick="setConcordanceCategory('star', this)">Orion&ndash;Gemini J2000</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Intersect ID &amp; Name</th>
+              <th>Category</th>
+              <th>Radius / Azimuth</th>
+              <th>3D Lift (+5.145&deg;)</th>
+              <th>NIV Concordance Anchor</th>
+              <th>18-Bit / 28-Bit Seed</th>
+            </tr>
+          </thead>
+          <tbody id="concordance-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Reference Ledger (1 Cor 13:13 Triad, Giza Star of David Ratio, J2000 Coordinates) -->
+    <section class="reference-grid" aria-label="Geometric and Astronomical Reference Ledger">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">1 Corinthians 13:13 Three-Center Lift</h2>
+          <span class="coord-label">&phi; = +5.145&deg;</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Triad Pair</th>
+                <th>Center Z</th>
+                <th>Upper Z</th>
+                <th>Lower Z</th>
+                <th>&Delta; (Upper &minus; Ctr)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Center 1 (365) &harr; FAITH (364 / 524)</td>
+                <td class="num">32.7319</td>
+                <td class="num">32.6423</td>
+                <td class="num">46.9905</td>
+                <td class="num">-0.0897</td>
+              </tr>
+              <tr>
+                <td>Center 2 (173) &harr; HOPE (300 / 428)</td>
+                <td class="num">15.5140</td>
+                <td class="num">26.9030</td>
+                <td class="num">38.3816</td>
+                <td class="num">+11.3890</td>
+              </tr>
+              <tr>
+                <td>Center 3 (117) &harr; LOVE (310 / 438)</td>
+                <td class="num">10.4922</td>
+                <td class="num">27.7997</td>
+                <td class="num">39.2783</td>
+                <td class="num">+17.3075</td>
+              </tr>
+              <tr>
+                <td><strong>Combined Triad (655 &harr; 974 / 1,390)</strong></td>
+                <td class="num"><strong>58.7381</strong></td>
+                <td class="num"><strong>87.3450</strong></td>
+                <td class="num"><strong>124.6504</strong></td>
+                <td class="num"><strong>+28.6069</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">Orion&ndash;Gemini J2000 &amp; Giza 1 : &radic;3 Ratio</h2>
+          <span class="coord-label">ICRS Epoch J2000</span>
+        </div>
+        <p style="margin: 0 0 var(--space-sm) 0; color: var(--on-surface-variant);">
+          Extending the diagonal from Orion&rsquo;s lower foot (<strong>Rigel</strong>, 05h 14m 32s, &minus;08&deg; 12&prime;) through his upper shoulder (<strong>Betelgeuse</strong>, 05h 55m 10s, +07&deg; 24&prime;) points directly northeast to <strong>Castor</strong> (07h 34m 36s, +31&deg; 53&prime;) and <strong>Pollux</strong> (07h 45m 19s, +28&deg; 02&prime;). The ecliptic line from Taurus (<strong>Pleiades</strong>) to Leo (<strong>Regulus</strong>) bisects Gemini just beneath the twin heads.
+        </p>
+        <div class="coord-matrix">
+          <div class="coord-cell">
+            <span class="coord-cell-key">Star of David Hexagram Ratio</span>
+            <span class="coord-cell-val">r_Earth = R_hex / &radic;3 &asymp; 0.57735 R_hex</span>
+          </div>
+          <div class="coord-cell">
+            <span class="coord-cell-key">Merkaba Penetration (+H/3 &harr; -H)</span>
+            <span class="coord-cell-val">1 : 3 Lock &middot; &Delta;&phi; = 60&deg; (&pi;/3 rad)</span>
+          </div>
+          <div class="coord-cell">
+            <span class="coord-cell-key">Promised Land Sightline</span>
+            <span class="coord-cell-val">134.3&deg; SE &middot; +3&deg; Elev &middot; R = 99.1%</span>
+          </div>
+          <div class="coord-cell">
+            <span class="coord-cell-key">Calvary Sub-Horizon &amp; 3:16</span>
+            <span class="coord-cell-val">350&deg; Azimuth &middot; 3 Crosses &middot; +1.055&deg;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & OBSERVATORY DATA (GROUNDED IN SOURCES)
+    // =========================================================================
+    const MAX_RADIUS = 732; // 2 x 366 slots
+    const RINGS = [183, 366, 549, 732];
+    const ECLIPTIC_DEG = 5.145;
+    const ECLIPTIC_RAD = (ECLIPTIC_DEG * Math.PI) / 180;
+    const MASK_18 = 0x3FFFF;
+    const MID_18 = 131072; // 2^17
+    const MOD_18 = 262144; // 2^18
+    const MASK_28 = 0x0FFFFFFF;
+    const MID_28 = 134217728; // 2^27
+    const MOD_28 = 268435456; // 2^28
+
+    // 10 Omni-Directional Zero-Gate Rays: 8 planar (0..315 deg) + Polar (+90N, -90S)
+    const OMNI_RAYS = [
+      { id: 'R000', name: `0° East (3:14 Horizon Anchor)`, az: 0, polar: 0, ref: `Genesis 1:3–5 (NIV)`, verse: `"And God said, 'Let there be light,' and there was light."` },
+      { id: 'R045', name: `45° Northeast (Dawn Diagonal)`, az: 45, polar: 0, ref: `Psalm 150:1 (NIV)`, verse: `"Praise the LORD. Praise God in his sanctuary; praise him in his mighty heavens."` },
+      { id: 'R090', name: `90° North Cardinal`, az: 90, polar: 0, ref: `Psalm 48:2 (NIV)`, verse: `"Beautiful in its loftiness, the joy of the whole earth, like the heights of Zaphon is Mount Zion."` },
+      { id: 'R135', name: `135° Northwest (Ecliptic Rise)`, az: 135, polar: 0, ref: `Genesis 1:14 (NIV)`, verse: `"Let there be lights in the vault of the sky to separate the day from the night."` },
+      { id: 'R180', name: `180° West (3:16 Counter-Anchor)`, az: 180, polar: 0, ref: `John 1:5 (NIV)`, verse: `"The light shines in the darkness, and the darkness has not overcome it."` },
+      { id: 'R225', name: `225° Southwest (Shadow Return)`, az: 225, polar: 0, ref: `Psalm 23:3 (NIV)`, verse: `"He refreshes my soul. He guides me along the right paths for his name's sake."` },
+      { id: 'R270', name: `270° South Cardinal`, az: 270, polar: 0, ref: `1 Corinthians 13:13 (NIV)`, verse: `"And now these three remain: faith, hope and love. But the greatest of these is love."` },
+      { id: 'R315', name: `315° Southeast (Giza–Zion Vector)`, az: 315, polar: 0, ref: `Psalm 150:6 (NIV)`, verse: `"Let everything that has breath praise the LORD. Praise the LORD."` },
+      { id: 'RN90', name: `+90°N Polar Apex (Spirit +H)`, az: 0, polar: 90, ref: `Revelation 4:8 (NIV)`, verse: `"Holy, holy, holy is the Lord God Almighty, who was, and is, and is to come."` },
+      { id: 'RS90', name: `-90°S Polar Nadir (Shadow -H)`, az: 0, polar: -90, ref: `Revelation 22:13 (NIV)`, verse: `"I am the Alpha and the Omega, the First and the Last, the Beginning and the End."` }
+    ];
+
+    const RING_SCRIPTURE = {
+      183: { ref: `Genesis 1:6–8 (NIV)`, verse: `"Let there be a vault between the waters to separate water from water."`, label: `Ring 183 (1/2 × 366)` },
+      366: { ref: `Psalm 150:2–3 (NIV)`, verse: `"Praise him for his acts of power; praise him for his surpassing greatness. Praise him with the sounding of the trumpet."`, label: `Ring 366 (1 × 366)` },
+      549: { ref: `Psalm 150:4–5 (NIV)`, verse: `"Praise him with timbrel and dancing, praise him with the strings and pipe, praise him with the clash of cymbals."`, label: `Ring 549 (3 × 183)` },
+      732: { ref: `Revelation 7:12 (NIV)`, verse: `"Praise and glory and wisdom and thanks and honor and power and strength be to our God for ever and ever. Amen!"`, label: `Ring 732 (2 × 366 Cap)` }
+    };
+
+    // Orion-Gemini J2000 Star Matrix & Neighboring Constellations (Exact J2000 RA/Dec)
+    function hmsToDeg(h, m, s) { return (h + m / 60 + s / 3600) * 15; }
+    function dmsToDeg(sign, d, m, s) { return sign * (d + m / 60 + s / 3600); }
+
+    const STARS_J2000 = [
+      // Orion Hourglass
+      { id: 'STAR_MEISSA', name: `Meissa (λ Ori · Head)`, constellation: `Orion`, ra: hmsToDeg(5, 35, 8.28), dec: dmsToDeg(1, 9, 56, 3.0), mag: 3.47, dist: `1,055 ly`, ref: `Job 38:31 (NIV)`, verse: `"Can you bind the chains of the Pleiades? Can you loosen Orion's belt?"` },
+      { id: 'STAR_BETELGEUSE', name: `Betelgeuse (α Ori · Right Shoulder)`, constellation: `Orion`, ra: hmsToDeg(5, 55, 10.29), dec: dmsToDeg(1, 7, 24, 25.3), mag: 0.42, dist: `643 ly`, ref: `Genesis 1:16 (NIV)`, verse: `"He also made the stars."` },
+      { id: 'STAR_BELLATRIX', name: `Bellatrix (γ Ori · Left Shoulder)`, constellation: `Orion`, ra: hmsToDeg(5, 25, 7.87), dec: dmsToDeg(1, 6, 20, 59.0), mag: 1.64, dist: `243 ly`, ref: `Psalm 19:1 (NIV)`, verse: `"The heavens declare the glory of God; the skies proclaim the work of his hands."` },
+      { id: 'STAR_MINTAKA', name: `Mintaka (δ Ori · Belt West)`, constellation: `Orion`, ra: hmsToDeg(5, 32, 0.40), dec: dmsToDeg(-1, 0, 17, 56.7), mag: 2.20, dist: `1,190 ly`, ref: `Psalm 147:4 (NIV)`, verse: `"He determines the number of the stars and calls them each by name."` },
+      { id: 'STAR_ALNILAM', name: `Alnilam (ε Ori · Belt Center)`, constellation: `Orion`, ra: hmsToDeg(5, 36, 12.81), dec: dmsToDeg(-1, 1, 12, 6.9), mag: 1.69, dist: `1,342 ly`, ref: `Amos 5:8 (NIV)`, verse: `"He who made the Pleiades and Orion, who turns midnight into dawn."` },
+      { id: 'STAR_ALNITAK', name: `Alnitak (ζ Ori · Belt East)`, constellation: `Orion`, ra: hmsToDeg(5, 40, 45.52), dec: dmsToDeg(-1, 1, 56, 33.3), mag: 1.88, dist: `1,225 ly`, ref: `Isaiah 40:26 (NIV)`, verse: `"Lift up your eyes and look to the heavens: Who created all these?"` },
+      { id: 'STAR_HATYSA', name: `Hatysa (ι Ori · Sword Tip)`, constellation: `Orion`, ra: hmsToDeg(5, 35, 25.98), dec: dmsToDeg(-1, 5, 54, 35.6), mag: 2.75, dist: `1,325 ly`, ref: `John 1:4 (NIV)`, verse: `"In him was life, and that life was the light of all mankind."` },
+      { id: 'STAR_RIGEL', name: `Rigel (β Ori · Left Foot)`, constellation: `Orion`, ra: hmsToDeg(5, 14, 32.27), dec: dmsToDeg(-1, 8, 12, 5.9), mag: 0.18, dist: `990 ly`, ref: `John 1:9 (NIV)`, verse: `"The true light that gives light to everyone was coming into the world."` },
+      { id: 'STAR_SAIPH', name: `Saiph (κ Ori · Right Foot)`, constellation: `Orion`, ra: hmsToDeg(5, 47, 45.39), dec: dmsToDeg(-1, 9, 40, 10.6), mag: 2.07, dist: `870 ly`, ref: `Psalm 150:1 (NIV)`, verse: `"Praise God in his sanctuary; praise him in his mighty heavens."` },
+      // Gemini (Castor & Pollux + Twins body)
+      { id: 'STAR_CASTOR', name: `Castor (α Gem · Sextuple Twin)`, constellation: `Gemini`, ra: hmsToDeg(7, 34, 35.86), dec: dmsToDeg(1, 31, 53, 17.8), mag: 1.93, dist: `51 ly`, ref: `Genesis 1:14 (NIV)`, verse: `"Let them serve as signs to mark sacred times, and days and years."` },
+      { id: 'STAR_POLLUX', name: `Pollux (β Gem · Orange Giant)`, constellation: `Gemini`, ra: hmsToDeg(7, 45, 18.95), dec: dmsToDeg(1, 28, 1, 34.3), mag: 1.14, dist: `33.78 ly`, ref: `Psalm 8:3 (NIV)`, verse: `"When I consider your heavens, the work of your fingers, the moon and the stars..."` },
+      { id: 'STAR_ALHENA', name: `Alhena (γ Gem · Pollux Foot)`, constellation: `Gemini`, ra: hmsToDeg(6, 37, 42.7), dec: dmsToDeg(1, 16, 23, 57.0), mag: 1.93, dist: `109 ly`, ref: `Psalm 136:9 (NIV)`, verse: `"The moon and stars to govern the night; His love endures forever."` },
+      { id: 'STAR_WASAT', name: `Wasat (δ Gem · Pollux Pelvis)`, constellation: `Gemini`, ra: hmsToDeg(7, 20, 7.4), dec: dmsToDeg(1, 21, 58, 56.0), mag: 3.53, dist: `60 ly`, ref: `Proverbs 3:19 (NIV)`, verse: `"By wisdom the LORD laid the earth's foundations, by understanding he set the heavens in place."` },
+      { id: 'STAR_MEBSUTA', name: `Mebsuta (ε Gem · Castor Pelvis)`, constellation: `Gemini`, ra: hmsToDeg(6, 43, 55.9), dec: dmsToDeg(1, 25, 7, 52.0), mag: 2.98, dist: `840 ly`, ref: `1 Corinthians 13:13 (NIV)`, verse: `"And now these three remain: faith, hope and love."` },
+      { id: 'STAR_M35', name: `Messier 35 (Open Cluster · Gemini Foot)`, constellation: `Gemini`, ra: hmsToDeg(6, 8, 54.0), dec: dmsToDeg(1, 24, 20, 0.0), mag: 5.30, dist: `3,870 ly`, ref: `Psalm 148:3 (NIV)`, verse: `"Praise him, sun and moon; praise him, all you shining stars."` },
+      // Neighboring Constellations (Taurus, Leo, Sagittarius)
+      { id: 'STAR_ALDEBARAN', name: `Aldebaran (α Tau · Hyades Eye)`, constellation: `Taurus`, ra: hmsToDeg(4, 35, 55.2), dec: dmsToDeg(1, 16, 30, 33.0), mag: 0.86, dist: `65 ly`, ref: `Job 9:9 (NIV)`, verse: `"He is the Maker of the Bear and Orion, the Pleiades and the constellations of the south."` },
+      { id: 'STAR_PLEIADES', name: `Pleiades (M45 · Taurus Cluster)`, constellation: `Taurus`, ra: hmsToDeg(3, 47, 24.0), dec: dmsToDeg(1, 24, 7, 0.0), mag: 1.60, dist: `444 ly`, ref: `Job 38:31 (NIV)`, verse: `"Can you bind the chains of the Pleiades?"` },
+      { id: 'STAR_REGULUS', name: `Regulus (α Leo · Ecliptic Anchor)`, constellation: `Leo`, ra: hmsToDeg(10, 8, 22.3), dec: dmsToDeg(1, 11, 58, 2.0), mag: 1.35, dist: `79 ly`, ref: `Revelation 5:5 (NIV)`, verse: `"See, the Lion of the tribe of Judah, the Root of David, has triumphed."` },
+      { id: 'STAR_KAUS_AUSTRALIS', name: `Kaus Australis (ε Sgr · Pollux Sightline)`, constellation: `Sagittarius`, ra: hmsToDeg(18, 24, 10.3), dec: dmsToDeg(-1, 34, 23, 5.0), mag: 1.85, dist: `143 ly`, ref: `Revelation 21:6 (NIV)`, verse: `"I am the Alpha and the Omega, the Beginning and the End."` }
+    ];
+
+    const ORION_EDGES = [
+      ['STAR_MEISSA', 'STAR_BETELGEUSE'],
+      ['STAR_MEISSA', 'STAR_BELLATRIX'],
+      ['STAR_BETELGEUSE', 'STAR_BELLATRIX'],
+      ['STAR_BETELGEUSE', 'STAR_ALNITAK'],
+      ['STAR_BELLATRIX', 'STAR_MINTAKA'],
+      ['STAR_MINTAKA', 'STAR_ALNILAM'],
+      ['STAR_ALNILAM', 'STAR_ALNITAK'],
+      ['STAR_MINTAKA', 'STAR_RIGEL'],
+      ['STAR_ALNITAK', 'STAR_SAIPH'],
+      ['STAR_ALNILAM', 'STAR_HATYSA'],
+      ['STAR_RIGEL', 'STAR_SAIPH']
+    ];
+
+    const GEMINI_EDGES = [
+      ['STAR_CASTOR', 'STAR_POLLUX'],
+      ['STAR_CASTOR', 'STAR_MEBSUTA'],
+      ['STAR_POLLUX', 'STAR_WASAT'],
+      ['STAR_WASAT', 'STAR_ALHENA'],
+      ['STAR_MEBSUTA', 'STAR_M35'],
+      ['STAR_MEBSUTA', 'STAR_WASAT']
+    ];
+
+    // Build Complete Intersect Registry
+    const INTERSECTS = [];
+
+    // 1. Center Origin e0
+    INTERSECTS.push({
+      id: 'E0_ORIGIN',
+      name: `e0 Center Origin (VOID_GATE)`,
+      category: 'ring',
+      r: 0,
+      az: 0,
+      polar: 0,
+      seedVal: 0,
+      ref: `Genesis 1:1 & Revelation 22:13 (NIV)`,
+      verse: `"In the beginning God created the heavens and the earth." / "I am the Alpha and the Omega."`,
+      summary: `Barycentric zero-origin (0,0,0) uniting all 10 zero-gate rays, 360° Earth core, and bidirectional closure Δ = 0.`
+    });
+
+    // 2. All 10 Rays x 4 Radial Rings (183, 366, 549, 732)
+    OMNI_RAYS.forEach((ray) => {
+      RINGS.forEach((ringR) => {
+        const ringInfo = RING_SCRIPTURE[ringR];
+        const seedVal = (ringR * 10 + Math.round(ray.az) + Math.abs(ray.polar)) & MASK_18;
+        INTERSECTS.push({
+          id: `${ray.id}_R${ringR}`,
+          name: `${ray.name} @ r=${ringR}`,
+          category: ringR === 366 || ringR === 732 ? 'ray' : 'ring',
+          r: ringR,
+          az: ray.az,
+          polar: ray.polar,
+          seedVal: seedVal,
+          ref: `${ray.ref} · ${ringInfo.ref}`,
+          verse: `${ray.verse} — ${ringInfo.verse}`,
+          summary: `Zero-gate ray ${ray.id} intersecting ${ringInfo.label}. Bidirectional (+1 ↔ -1) pass collapses through sin(θ)=0.`
+        });
+      });
+    });
+
+    // 3. Sacred Giza Triad, Star of David Merkaba, Promised Land (134.3 SE) & Calvary (350)
+    const SACRED_NODES = [
+      {
+        id: 'GIZA_KHUFU_APEX',
+        name: `Khufu Great Pyramid Apex (+H)`,
+        category: 'sacred',
+        r: 366,
+        az: 0,
+        polar: 90,
+        seedVal: 31415,
+        ref: `Isaiah 19:19 & Genesis 1:1 (NIV)`,
+        verse: `"In that day there will be an altar to the LORD in the heart of Egypt..."`,
+        summary: `Upper 4-sided pyramid (5 vertices, 8 edges, 5 faces) encoding P/(2H) ≈ π = 3.14159 rad along the +90°N polar axis.`
+      },
+      {
+        id: 'GIZA_KINGS_CHAMBER',
+        name: `King's Chamber Fulcrum (+H/3)`,
+        category: 'sacred',
+        r: 183,
+        az: 0,
+        polar: 30,
+        seedVal: 7333,
+        ref: `Psalm 150:1 (NIV)`,
+        verse: `"Praise God in his sanctuary; praise him in his mighty heavens."`,
+        summary: `1 : 3 Merkaba interlock plane (+H/3) where the inverted Virtual Tetrahedron base penetrates the upper Khufu pyramid.`
+      },
+      {
+        id: 'GIZA_KHAFRE',
+        name: `Khafre Pyramid (Giza Triad II)`,
+        category: 'sacred',
+        r: 220,
+        az: 225,
+        polar: 0,
+        seedVal: 143000,
+        ref: `Genesis 1:9–10 (NIV)`,
+        verse: `"God called the dry ground 'land,' and the gathered waters he called 'seas.' And God saw that it was good."`,
+        summary: `Second pyramid of the Giza Triad aligned along the southwest diagonal beside the 3:14 horizon plane.`
+      },
+      {
+        id: 'GIZA_MENKAURE',
+        name: `Menkaure Pyramid (Giza Triad III)`,
+        category: 'sacred',
+        r: 290,
+        az: 235,
+        polar: 0,
+        seedVal: 131130,
+        ref: `1 Corinthians 13:13 (NIV)`,
+        verse: `"And now these three remain: faith, hope and love. But the greatest of these is love."`,
+        summary: `Third pyramid of the Giza Triad completing the 3-pyramid terrestrial triad mirroring Orion's Belt.`
+      },
+      {
+        id: 'VIRTUAL_TETRA_NADIR',
+        name: `Virtual Tetrahedron Apex (-H)`,
+        category: 'sacred',
+        r: 366,
+        az: 60,
+        polar: -90,
+        seedVal: 119144,
+        ref: `Genesis 1:2 & John 1:5 (NIV)`,
+        verse: `"Darkness was over the surface of the deep, and the Spirit of God was hovering over the waters."`,
+        summary: `Inverted 3-sided simplex (4 vertices, 6 edges, 4 faces) rotated 60° in 1 : √3 Star of David ratio beneath the n=1.333 water mirror.`
+      },
+      {
+        id: 'PROMISED_LAND_134',
+        name: `Promised Land Sightline (134.3° SE)`,
+        category: 'sacred',
+        r: 549,
+        az: 134.3,
+        polar: 3,
+        seedVal: 13430,
+        ref: `Genesis 15:18 & Deuteronomy 34:1–4 (NIV)`,
+        verse: `"To your descendants I give this land, from the Wadi of Egypt to the great river, the Euphrates."`,
+        summary: `134.3° Southeast bearing (+3° elevation above sea level, θ_i = 87.0°, Fresnel R = 99.1%, 134 m horizon dip δ = 0.3716°).`
+      },
+      {
+        id: 'CALVARY_350',
+        name: `Calvary Sub-Horizon (350° · 3 Crosses)`,
+        category: 'sacred',
+        r: 420,
+        az: 350,
+        polar: -1.055,
+        seedVal: 31600,
+        ref: `John 19:17–18 & Luke 23:33 (NIV)`,
+        verse: `"There they crucified him, and with him two others—one on each side and Jesus in the middle."`,
+        summary: `350° sub-horizon locus beneath the 3:14 waterline with 3 Crosses and the 3:16 Rise Sequencer (3.16000 rad, +1.055° delta).`
+      }
+    ];
+    SACRED_NODES.forEach((n) => INTERSECTS.push(n));
+
+    // 4. Add J2000 Stars as Intersects on Outer Sphere (r = 732)
+    STARS_J2000.forEach((s) => {
+      const seedVal = Math.round(s.ra * 100 + Math.abs(s.dec) * 10) & MASK_18;
+      INTERSECTS.push({
+        id: s.id,
+        name: s.name,
+        category: 'star',
+        r: 732,
+        az: s.ra,
+        polar: s.dec,
+        seedVal: seedVal,
+        ref: s.ref,
+        verse: s.verse,
+        summary: `${s.constellation} J2000 Star Intersect (RA ${s.ra.toFixed(2)}°, Dec ${s.dec.toFixed(2)}°, Mag ${s.mag}, Dist ${s.dist}) anchored on the r=732 celestial shell.`
+      });
+    });
+
+    // =========================================================================
+    // 2. APPLICATION STATE (PERSISTED VIA notebookAppApi)
+    // =========================================================================
+    const appState = {
+      selectedId: 'E0_ORIGIN',
+      loopMode: 'closed',
+      turn: 0,
+      autoTurn: false,
+      sequencerStep: 0,
+      sequencerVal: 0,
+      layers: {
+        rays: true,
+        giza: true,
+        sites: true,
+        stars: true,
+        lift: true,
+        earth: true
+      },
+      loopQueue: ['E0_ORIGIN', 'R000_R366', 'PROMISED_LAND_134', 'CALVARY_350'],
+      logicInput: 'AIV150IVVI',
+      logicOperator: 'twos_closure',
+      logicLoopMode: 'closed',
+      proofLog: [],
+      concordanceCategory: 'all',
+      concordanceSearch: ''
+    };
+
+    let autoTurnTimer = null;
+
+    function computeCoords(r, azDeg, polarDeg) {
+      const azRad = (azDeg * Math.PI) / 180;
+      const polRad = (polarDeg * Math.PI) / 180;
+      // Mathematical planar (x, y) under RIGHT_IS_LEFT
+      const planarX = -r * Math.cos(azRad) * Math.cos(polRad);
+      const planarY = -r * Math.sin(azRad) * Math.cos(polRad);
+      // 3D volumetric lift (+5.145 deg ecliptic lift applied to planar radius)
+      const cosPhi = Math.cos(ECLIPTIC_RAD);
+      const sinPhi = Math.sin(ECLIPTIC_RAD);
+      const liftX = -r * cosPhi * Math.cos(azRad) * Math.cos(polRad);
+      const liftY = -r * cosPhi * Math.sin(azRad) * Math.cos(polRad);
+      const liftZ = r * Math.sin(polRad) + (polarDeg === 0 ? r * sinPhi : 0);
+      return {
+        azRad: azRad,
+        polRad: polRad,
+        sinTheta: Math.sin(azRad),
+        planarX: planarX,
+        planarY: planarY,
+        liftX: liftX,
+        liftY: liftY,
+        liftZ: liftZ
+      };
+    }
+
+    // Three.js scene scaling: map r <= 732 into scene units (scale = 1 / 24 -> r=732 is 30.5 units)
+    const SCENE_SCALE = 1 / 24;
+    function toSceneVec3(r, azDeg, polarDeg, useLift) {
+      const az = (azDeg * Math.PI) / 180;
+      const pol = (polarDeg * Math.PI) / 180;
+      const s = r * SCENE_SCALE;
+      // In Three.js Y is vertical polar axis, X is East(0°), Z is South(90° clockwise/CCW)
+      const effPol = (polarDeg === 0 && useLift) ? ECLIPTIC_RAD : pol;
+      const x = s * Math.cos(effPol) * Math.cos(az);
+      const y = s * Math.sin(effPol);
+      const z = s * Math.cos(effPol) * Math.sin(az);
+      return new THREE.Vector3(x, y, z);
+    }
+
+    // =========================================================================
+    // 3. THREE.JS 3D ZERO SPHERE OBSERVATORY
+    // =========================================================================
+    let renderer, scene, camera;
+    let grpRays, grpGiza, grpSites, grpStars, grpLift, grpEarth, grpDiamond, grpLoopPath;
+    let raycaster, pointerVec;
+    const clickableMeshes = [];
+    let selectedMarkerMesh = null;
+    let moonBodyMesh = null, sunBodyMesh = null;
+    let loopPulseMesh = null;
+    let animFrameId = null;
+
+    // Camera spherical orbit state
+    const camOrbit = {
+      theta: Math.PI * 0.28,
+      phi: Math.PI * 0.36,
+      radius: 58,
+      targetTheta: Math.PI * 0.28,
+      targetPhi: Math.PI * 0.36,
+      targetRadius: 58,
+      isDragging: false,
+      lastX: 0,
+      lastY: 0,
+      dragDist: 0
+    };
+
+    function getCssHex(varName, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      if (!val || !val.startsWith('#')) return fallback;
+      return parseInt(val.slice(1), 16);
+    }
+
+    function initThreeScene() {
+      const canvas = document.getElementById('three-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const COL_BG = getCssHex('--background', 0x0a101d);
+      const COL_BRASS = getCssHex('--primary', 0xdfaa5b);
+      const COL_SKY = getCssHex('--tertiary', 0x7cc4e8);
+      const COL_MINT = getCssHex('--data-3', 0x52d19c);
+      const COL_CORAL = getCssHex('--data-4', 0xe07a5f);
+      const COL_OUTLINE = getCssHex('--outline', 0x384d73);
+      const COL_IVORY = getCssHex('--on-surface', 0xf2ece1);
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(COL_BG);
+
+      const width = canvas.clientWidth || 720;
+      const height = canvas.clientHeight || 540;
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 400);
+
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height, false);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(COL_IVORY, 0.55));
+      const dirLight = new THREE.DirectionalLight(COL_BRASS, 1.15);
+      dirLight.position.set(25, 40, 20);
+      scene.add(dirLight);
+      const rimLight = new THREE.DirectionalLight(COL_SKY, 0.65);
+      rimLight.position.set(-30, -18, -25);
+      scene.add(rimLight);
+
+      // Groups
+      grpEarth = new THREE.Group();
+      grpRays = new THREE.Group();
+      grpGiza = new THREE.Group();
+      grpSites = new THREE.Group();
+      grpStars = new THREE.Group();
+      grpLift = new THREE.Group();
+      grpDiamond = new THREE.Group();
+      grpLoopPath = new THREE.Group();
+      scene.add(grpEarth, grpRays, grpGiza, grpSites, grpStars, grpLift, grpDiamond, grpLoopPath);
+
+      // -----------------------------------------------------------------------
+      // A. Central 360° Earth Sphere + 3:14 Gold Horizon & 3:16 Crimson Overshoot
+      // -----------------------------------------------------------------------
+      const earthR = 4.4; // Inscribed inside Star of David core (R_hex / sqrt(3))
+      const earthGeo = new THREE.SphereGeometry(earthR, 36, 24);
+      const earthMat = new THREE.MeshPhongMaterial({
+        color: COL_OUTLINE,
+        emissive: COL_BG,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.48
+      });
+      grpEarth.add(new THREE.Mesh(earthGeo, earthMat));
+
+      // 24 x 15° longitude meridians & Giza 29.98°N parallel
+      const gizaLatRad = (29.9792 * Math.PI) / 180;
+      const latRingGeo = new THREE.RingGeometry(earthR * Math.cos(gizaLatRad) - 0.04, earthR * Math.cos(gizaLatRad) + 0.04, 64);
+      const latRingMat = new THREE.MeshBasicMaterial({ color: COL_BRASS, side: THREE.DoubleSide });
+      const latRing = new THREE.Mesh(latRingGeo, latRingMat);
+      latRing.rotation.x = Math.PI / 2;
+      latRing.position.y = earthR * Math.sin(gizaLatRad);
+      grpEarth.add(latRing);
+
+      // 3:14 Equatorial Horizon Plane Ring (gold, y = 0)
+      const ring314Geo = new THREE.RingGeometry(15.2, 15.32, 96);
+      const ring314 = new THREE.Mesh(ring314Geo, new THREE.MeshBasicMaterial({ color: COL_BRASS, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }));
+      ring314.rotation.x = Math.PI / 2;
+      grpEarth.add(ring314);
+
+      // 3:16 Overshoot Ring (crimson/coral, tilted +1.055 deg below 3:14)
+      const ring316Geo = new THREE.RingGeometry(15.4, 15.5, 96);
+      const ring316 = new THREE.Mesh(ring316Geo, new THREE.MeshBasicMaterial({ color: COL_CORAL, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }));
+      ring316.rotation.x = Math.PI / 2 + (1.055 * Math.PI) / 180;
+      grpEarth.add(ring316);
+
+      // -----------------------------------------------------------------------
+      // B. Concentric Zero Sphere Rings (r = 183, 366, 549, 732) & 10 Rays
+      // -----------------------------------------------------------------------
+      RINGS.forEach((ringR, idx) => {
+        const rad = ringR * SCENE_SCALE;
+        const pts = [];
+        for (let i = 0; i <= 96; i++) {
+          const a = (i / 96) * Math.PI * 2;
+          pts.push(new THREE.Vector3(rad * Math.cos(a), 0, rad * Math.sin(a)));
+        }
+        const ringLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({ color: idx === 3 ? COL_SKY : COL_OUTLINE, transparent: true, opacity: idx === 3 ? 0.75 : 0.45 })
+        );
+        grpRays.add(ringLine);
+
+        // +5.145 deg Ecliptic Lift ring
+        const liftPts = [];
+        for (let i = 0; i <= 96; i++) {
+          const a = (i / 96) * Math.PI * 2;
+          liftPts.push(new THREE.Vector3(
+            rad * Math.cos(ECLIPTIC_RAD) * Math.cos(a),
+            rad * Math.sin(ECLIPTIC_RAD),
+            rad * Math.cos(ECLIPTIC_RAD) * Math.sin(a)
+          ));
+        }
+        const liftLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(liftPts),
+          new THREE.LineBasicMaterial({ color: COL_MINT, transparent: true, opacity: 0.35 })
+        );
+        grpLift.add(liftLine);
+      });
+
+      // Outer 732 bounding meridian circles
+      const outerR = MAX_RADIUS * SCENE_SCALE;
+      [0, Math.PI / 2].forEach((rotY) => {
+        const meridianPts = [];
+        for (let i = 0; i <= 96; i++) {
+          const a = (i / 96) * Math.PI * 2;
+          meridianPts.push(new THREE.Vector3(outerR * Math.cos(a), outerR * Math.sin(a), 0));
+        }
+        const mLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(meridianPts),
+          new THREE.LineBasicMaterial({ color: COL_OUTLINE, transparent: true, opacity: 0.25 })
+        );
+        mLine.rotation.y = rotY;
+        grpRays.add(mLine);
+      });
+
+      // 10 Omni-Directional Zero-Gate Rays
+      OMNI_RAYS.forEach((ray) => {
+        const start = new THREE.Vector3(0, 0, 0);
+        const endPlanar = toSceneVec3(MAX_RADIUS, ray.az, ray.polar, false);
+        const rayMat = new THREE.LineBasicMaterial({
+          color: ray.polar !== 0 ? COL_BRASS : COL_SKY,
+          transparent: true,
+          opacity: 0.65
+        });
+        grpRays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, endPlanar]), rayMat));
+
+        if (ray.polar === 0) {
+          const endLift = toSceneVec3(MAX_RADIUS, ray.az, 0, true);
+          grpLift.add(new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([start, endLift]),
+            new THREE.LineBasicMaterial({ color: COL_MINT, transparent: true, opacity: 0.45 })
+          ));
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // C. Giza Triad Pyramids + Inverted Virtual Tetrahedron (1 : sqrt(3))
+      // -----------------------------------------------------------------------
+      const R_HEX = earthR * Math.sqrt(3); // ~ 7.62 scene units -> r_Earth / R_hex = 1 / sqrt(3)
+      const pyrH = 12.6; // Upper +H
+      // 1. Khufu Great Pyramid (4-sided upper pyramid resting at y = 0, apex +H)
+      const khufuGeo = new THREE.ConeGeometry(R_HEX * 0.88, pyrH, 4, 1);
+      khufuGeo.translate(0, pyrH / 2, 0);
+      const khufuWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(khufuGeo),
+        new THREE.LineBasicMaterial({ color: COL_BRASS, transparent: true, opacity: 0.92 })
+      );
+      const khufuFill = new THREE.Mesh(
+        khufuGeo,
+        new THREE.MeshPhongMaterial({ color: COL_BRASS, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
+      );
+      grpGiza.add(khufuWire, khufuFill);
+
+      // 2. Khafre & Menkaure Triad Companions
+      const khafreGeo = new THREE.ConeGeometry(3.2, 6.2, 4, 1);
+      khafreGeo.translate(-9.2, 3.1, 9.2);
+      grpGiza.add(new THREE.LineSegments(new THREE.EdgesGeometry(khafreGeo), new THREE.LineBasicMaterial({ color: COL_BRASS, transparent: true, opacity: 0.65 })));
+
+      const menkaureGeo = new THREE.ConeGeometry(2.1, 3.8, 4, 1);
+      menkaureGeo.translate(-13.8, 1.9, 12.6);
+      grpGiza.add(new THREE.LineSegments(new THREE.EdgesGeometry(menkaureGeo), new THREE.LineBasicMaterial({ color: COL_BRASS, transparent: true, opacity: 0.55 })));
+
+      // 3. Lower Inverted Virtual Tetrahedron (3-sided simplex, 1:3 interlock +H/3 to -H, rotated 60°)
+      const totalMerkabaH = pyrH + pyrH / 3;
+      const tetraGeo = new THREE.ConeGeometry(R_HEX, totalMerkabaH, 3, 1);
+      tetraGeo.rotateX(Math.PI); // invert apex downward
+      tetraGeo.rotateY(Math.PI / 3); // 60° Star of David phase lock
+      // Position base at +H/3 (= pyrH / 3) and apex at -H (= -pyrH)
+      tetraGeo.translate(0, (pyrH / 3 - pyrH) / 2, 0);
+      const tetraWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(tetraGeo),
+        new THREE.LineBasicMaterial({ color: COL_SKY, transparent: true, opacity: 0.9 })
+      );
+      const tetraFill = new THREE.Mesh(
+        tetraGeo,
+        new THREE.MeshPhongMaterial({ color: COL_SKY, transparent: true, opacity: 0.1, side: THREE.DoubleSide })
+      );
+      grpGiza.add(tetraWire, tetraFill);
+
+      // 4. Star of David Hexagram Lattice at y = 0 (two opposing equilateral triangles)
+      [0, Math.PI / 3].forEach((offset) => {
+        const triPts = [];
+        for (let k = 0; k <= 3; k++) {
+          const ang = offset + (k * 2 * Math.PI) / 3;
+          triPts.push(new THREE.Vector3(R_HEX * Math.cos(ang), 0.02, R_HEX * Math.sin(ang)));
+        }
+        grpGiza.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(triPts),
+          new THREE.LineBasicMaterial({ color: offset === 0 ? COL_BRASS : COL_MINT, transparent: true, opacity: 0.85 })
+        ));
+      });
+
+      // -----------------------------------------------------------------------
+      // D. Promised Land (134.3° SE) & Calvary (350° Sub-Horizon + 3 Crosses)
+      // -----------------------------------------------------------------------
+      // Promised Land 134.3° SE ray
+      const seEnd = toSceneVec3(620, 134.3, 3, false);
+      grpSites.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), seEnd]),
+        new THREE.LineBasicMaterial({ color: COL_MINT, transparent: true, opacity: 0.9 })
+      ));
+
+      // Calvary 350° Sub-Horizon mound + 3 Crosses
+      const calPos = toSceneVec3(420, 350, -1.055, false);
+      const crossOffsets = [
+        { dx: 0, dz: 0, h: 2.2, w: 1.0, col: COL_CORAL },
+        { dx: -1.1, dz: -0.6, h: 1.6, w: 0.72, col: COL_IVORY },
+        { dx: 1.1, dz: 0.6, h: 1.6, w: 0.72, col: COL_IVORY }
+      ];
+      crossOffsets.forEach((c) => {
+        const vPts = [
+          new THREE.Vector3(calPos.x + c.dx, calPos.y, calPos.z + c.dz),
+          new THREE.Vector3(calPos.x + c.dx, calPos.y + c.h, calPos.z + c.dz)
+        ];
+        const hPts = [
+          new THREE.Vector3(calPos.x + c.dx - c.w / 2, calPos.y + c.h * 0.72, calPos.z + c.dz),
+          new THREE.Vector3(calPos.x + c.dx + c.w / 2, calPos.y + c.h * 0.72, calPos.z + c.dz)
+        ];
+        const mat = new THREE.LineBasicMaterial({ color: c.col });
+        grpSites.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(vPts), mat));
+        grpSites.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(hPts), mat));
+      });
+
+      // Moon (Persona) & Sun (Self) animated by 3:16 Rise Sequencer
+      moonBodyMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.75, 16, 16),
+        new THREE.MeshBasicMaterial({ color: COL_SKY })
+      );
+      sunBodyMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.05, 20, 20),
+        new THREE.MeshBasicMaterial({ color: COL_BRASS })
+      );
+      grpSites.add(moonBodyMesh, sunBodyMesh);
+      updateSequencerBodies(appState.sequencerVal);
+
+      // -----------------------------------------------------------------------
+      // E. Orion–Gemini J2000 Star-Matrix & Neighboring Constellations
+      // -----------------------------------------------------------------------
+      const starPositions = {};
+      STARS_J2000.forEach((s) => {
+        const pos = toSceneVec3(732, s.ra, s.dec, false);
+        starPositions[s.id] = pos;
+      });
+
+      ORION_EDGES.forEach(([a, b]) => {
+        if (starPositions[a] && starPositions[b]) {
+          grpStars.add(new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([starPositions[a], starPositions[b]]),
+            new THREE.LineBasicMaterial({ color: COL_SKY, transparent: true, opacity: 0.7 })
+          ));
+        }
+      });
+
+      GEMINI_EDGES.forEach(([a, b]) => {
+        if (starPositions[a] && starPositions[b]) {
+          grpStars.add(new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([starPositions[a], starPositions[b]]),
+            new THREE.LineBasicMaterial({ color: COL_BRASS, transparent: true, opacity: 0.75 })
+          ));
+        }
+      });
+
+      // Rigel -> Betelgeuse -> Castor/Pollux guide ray
+      if (starPositions['STAR_RIGEL'] && starPositions['STAR_CASTOR']) {
+        grpStars.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([starPositions['STAR_RIGEL'], starPositions['STAR_BETELGEUSE'], starPositions['STAR_CASTOR']]),
+          new THREE.LineBasicMaterial({ color: COL_MINT, transparent: true, opacity: 0.5 })
+        ));
+      }
+
+      // Pleiades -> Regulus ecliptic guide line
+      if (starPositions['STAR_PLEIADES'] && starPositions['STAR_REGULUS']) {
+        grpStars.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([starPositions['STAR_PLEIADES'], starPositions['STAR_REGULUS']]),
+          new THREE.LineBasicMaterial({ color: COL_CORAL, transparent: true, opacity: 0.45 })
+        ));
+      }
+
+      // -----------------------------------------------------------------------
+      // F. Clickable Intersect Node Meshes (Every Node as Explicit Intersect)
+      // -----------------------------------------------------------------------
+      const nodeGeo = new THREE.SphereGeometry(0.42, 12, 12);
+      const starGeo = new THREE.SphereGeometry(0.56, 12, 12);
+      INTERSECTS.forEach((item) => {
+        let color = COL_SKY;
+        let targetGroup = grpRays;
+        let geo = nodeGeo;
+        if (item.id === 'E0_ORIGIN') {
+          color = COL_BRASS;
+          targetGroup = grpEarth;
+        } else if (item.category === 'sacred') {
+          color = item.id === 'CALVARY_350' ? COL_CORAL : (item.id === 'PROMISED_LAND_134' ? COL_MINT : COL_BRASS);
+          targetGroup = item.id === 'PROMISED_LAND_134' || item.id === 'CALVARY_350' ? grpSites : grpGiza;
+        } else if (item.category === 'star') {
+          color = item.id === 'STAR_BETELGEUSE' || item.id === 'STAR_POLLUX' ? COL_BRASS : COL_IVORY;
+          targetGroup = grpStars;
+          geo = starGeo;
+        }
+
+        const mat = new THREE.MeshBasicMaterial({ color: color });
+        const mesh = new THREE.Mesh(geo, mat);
+        const pos = toSceneVec3(item.r, item.az, item.polar, false);
+        mesh.position.copy(pos);
+        mesh.userData = { intersectId: item.id };
+        targetGroup.add(mesh);
+        clickableMeshes.push(mesh);
+      });
+
+      // Selected Intersect Highlight Ring
+      selectedMarkerMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.08, 12, 32),
+        new THREE.MeshBasicMaterial({ color: COL_BRASS })
+      );
+      scene.add(selectedMarkerMesh);
+
+      // Diamond Convergence Octahedron Beacon
+      const diaGeo = new THREE.OctahedronGeometry(2.6, 0);
+      const diaWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(diaGeo),
+        new THREE.LineBasicMaterial({ color: COL_MINT, transparent: true, opacity: 0.9 })
+      );
+      grpDiamond.add(diaWire);
+      grpDiamond.visible = false;
+
+      // Loop Traversal Pulse Sphere
+      loopPulseMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 16, 16),
+        new THREE.MeshBasicMaterial({ color: COL_MINT })
+      );
+      grpLoopPath.add(loopPulseMesh);
+
+      // Raycaster & Canvas Pointer Events
+      raycaster = new THREE.Raycaster();
+      pointerVec = new THREE.Vector2();
+
+      canvas.addEventListener('pointerdown', (e) => {
+        camOrbit.isDragging = true;
+        camOrbit.lastX = e.clientX;
+        camOrbit.lastY = e.clientY;
+        camOrbit.dragDist = 0;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!camOrbit.isDragging) return;
+        const dx = e.clientX - camOrbit.lastX;
+        const dy = e.clientY - camOrbit.lastY;
+        camOrbit.lastX = e.clientX;
+        camOrbit.lastY = e.clientY;
+        camOrbit.dragDist += Math.hypot(dx, dy);
+        camOrbit.targetTheta -= dx * 0.0065;
+        camOrbit.targetPhi = Math.max(0.08, Math.min(Math.PI - 0.08, camOrbit.targetPhi - dy * 0.0065));
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        camOrbit.isDragging = false;
+        if (camOrbit.dragDist < 6) {
+          handleCanvasPick(e, canvas);
+        }
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camOrbit.targetRadius = Math.max(14, Math.min(110, camOrbit.targetRadius + e.deltaY * 0.04));
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        if (!renderer || !camera) return;
+        const w = canvas.clientWidth || 720;
+        const h = canvas.clientHeight || 540;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      });
+
+      rebuildLoopPathGeometry();
+      startAnimationLoop();
+    }
+
+    function handleCanvasPick(e, canvas) {
+      if (!raycaster || !camera) return;
+      const rect = canvas.getBoundingClientRect();
+      pointerVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerVec, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (hits.length > 0 && hits[0].object && hits[0].object.userData.intersectId) {
+        selectIntersect(hits[0].object.userData.intersectId);
+      }
+    }
+
+    function updateSequencerBodies(sVal) {
+      if (!moonBodyMesh || !sunBodyMesh) return;
+      // s = 0 -> both at 3.16 rad (-1.055 deg below 3:14 horizon)
+      // s = 1 -> Moon +5 deg above horizon, Sun still at -1.055 deg
+      // s = 2 -> Sun +5 deg above horizon, Moon +10 deg above horizon
+      const baseElev = -1.055;
+      const moonElev = sVal <= 1 ? baseElev + sVal * (5 - baseElev) : 5 + (sVal - 1) * 5;
+      const sunElev = sVal <= 1 ? baseElev : baseElev + (sVal - 1) * (5 - baseElev);
+      const moonPos = toSceneVec3(420, 350, moonElev, false);
+      const sunPos = toSceneVec3(480, 355, sunElev, false);
+      moonBodyMesh.position.copy(moonPos);
+      sunBodyMesh.position.copy(sunPos);
+    }
+
+    function rebuildLoopPathGeometry() {
+      if (!grpLoopPath) return;
+      while (grpLoopPath.children.length > 0) {
+        const ch = grpLoopPath.children[0];
+        grpLoopPath.remove(ch);
+      }
+      if (loopPulseMesh) grpLoopPath.add(loopPulseMesh);
+
+      const pts = [];
+      appState.loopQueue.forEach((id) => {
+        const item = INTERSECTS.find((x) => x.id === id);
+        if (item) {
+          pts.push(toSceneVec3(item.r, item.az, item.polar, item.polar === 0 && appState.layers.lift));
+        }
+      });
+      if (appState.loopMode === 'closed' && pts.length > 0) {
+        pts.push(new THREE.Vector3(0, 0, 0));
+      }
+      if (pts.length >= 2) {
+        const col = getCssHex(appState.loopMode === 'closed' ? '--data-3' : '--primary', 0x52d19c);
+        grpLoopPath.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.9 })
+        ));
+      }
+    }
+
+    function startAnimationLoop() {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      let clockT = 0;
+      function animate() {
+        clockT += 0.016;
+        // Smooth camera interpolation
+        camOrbit.theta += (camOrbit.targetTheta - camOrbit.theta) * 0.1;
+        camOrbit.phi += (camOrbit.targetPhi - camOrbit.phi) * 0.1;
+        camOrbit.radius += (camOrbit.targetRadius - camOrbit.radius) * 0.1;
+
+        if (camera) {
+          camera.position.set(
+            camOrbit.radius * Math.sin(camOrbit.phi) * Math.cos(camOrbit.theta),
+            camOrbit.radius * Math.cos(camOrbit.phi),
+            camOrbit.radius * Math.sin(camOrbit.phi) * Math.sin(camOrbit.theta)
+          );
+          camera.lookAt(0, 0, 0);
+        }
+
+        if (selectedMarkerMesh) {
+          selectedMarkerMesh.rotation.y = clockT * 1.4;
+          selectedMarkerMesh.rotation.x = Math.sin(clockT * 0.9) * 0.4;
+        }
+
+        if (grpDiamond && grpDiamond.visible) {
+          grpDiamond.rotation.y = clockT * 0.8;
+          const s = 1 + 0.12 * Math.sin(clockT * 2.8);
+          grpDiamond.scale.set(s, s, s);
+        }
+
+        // Animate convergence pulse along loopQueue
+        if (loopPulseMesh && appState.loopQueue.length > 0) {
+          const pts = appState.loopQueue
+            .map((id) => INTERSECTS.find((x) => x.id === id))
+            .filter(Boolean)
+            .map((it) => toSceneVec3(it.r, it.az, it.polar, it.polar === 0 && appState.layers.lift));
+          if (appState.loopMode === 'closed') pts.push(new THREE.Vector3(0, 0, 0));
+          if (pts.length >= 2) {
+            const totalSegs = pts.length - 1;
+            const prog = ((clockT * 0.35) % 1) * totalSegs;
+            const segIdx = Math.floor(prog);
+            const frac = prog - segIdx;
+            const pA = pts[segIdx];
+            const pB = pts[Math.min(segIdx + 1, pts.length - 1)];
+            loopPulseMesh.position.lerpVectors(pA, pB, frac);
+            loopPulseMesh.visible = true;
+          } else {
+            loopPulseMesh.visible = false;
+          }
+        }
+
+        if (renderer && scene && camera) {
+          renderer.render(scene, camera);
+        }
+        animFrameId = requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // =========================================================================
+    // 4. CAMERA PRESETS, LAYERS, AND 3:16 SEQUENCER HANDLERS (HOISTED)
+    // =========================================================================
+    function setCameraPreset(preset, btn) {
+      document.querySelectorAll('[id^="cam-btn-"]').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (preset === 'iso') {
+        camOrbit.targetTheta = Math.PI * 0.28;
+        camOrbit.targetPhi = Math.PI * 0.36;
+        camOrbit.targetRadius = 58;
+      } else if (preset === 'plan') {
+        camOrbit.targetTheta = 0;
+        camOrbit.targetPhi = 0.08;
+        camOrbit.targetRadius = 58;
+      } else if (preset === 'edge') {
+        camOrbit.targetTheta = Math.PI * 0.5;
+        camOrbit.targetPhi = Math.PI * 0.5;
+        camOrbit.targetRadius = 46;
+      } else if (preset === 'se') {
+        camOrbit.targetTheta = (134.3 * Math.PI) / 180;
+        camOrbit.targetPhi = Math.PI * 0.44;
+        camOrbit.targetRadius = 52;
+      } else if (preset === 'calvary') {
+        camOrbit.targetTheta = (350 * Math.PI) / 180;
+        camOrbit.targetPhi = Math.PI * 0.48;
+        camOrbit.targetRadius = 42;
+      } else if (preset === 'orion') {
+        camOrbit.targetTheta = (95 * Math.PI) / 180;
+        camOrbit.targetPhi = Math.PI * 0.38;
+        camOrbit.targetRadius = 72;
+      }
+    }
+
+    function toggleLayer(layerKey, btn) {
+      appState.layers[layerKey] = !appState.layers[layerKey];
+      if (btn) btn.classList.toggle('btn-active', appState.layers[layerKey]);
+      applyLayerVisibility();
+      saveState();
+    }
+
+    function applyLayerVisibility() {
+      if (grpRays) grpRays.visible = appState.layers.rays;
+      if (grpGiza) grpGiza.visible = appState.layers.giza;
+      if (grpSites) grpSites.visible = appState.layers.sites;
+      if (grpStars) grpStars.visible = appState.layers.stars;
+      if (grpLift) grpLift.visible = appState.layers.lift;
+      if (grpEarth) grpEarth.visible = appState.layers.earth;
+      rebuildLoopPathGeometry();
+    }
+
+    function setSequencerStep(step) {
+      appState.sequencerStep = step;
+      appState.sequencerVal = step;
+      const slider = document.getElementById('seq-slider');
+      if (slider) slider.value = String(step);
+      updateSequencerUI();
+      saveState();
+    }
+
+    function onSequencerSlider(val) {
+      const num = parseFloat(val);
+      appState.sequencerVal = isNaN(num) ? 0 : num;
+      appState.sequencerStep = Math.round(appState.sequencerVal);
+      updateSequencerUI();
+      saveState();
+    }
+
+    function updateSequencerUI() {
+      const s = appState.sequencerVal;
+      [0, 1, 2].forEach((idx) => {
+        const b = document.getElementById(`seq-btn-${idx}`);
+        if (b) b.classList.toggle('btn-active', Math.round(s) === idx);
+      });
+      updateSequencerBodies(s);
+
+      const detail = document.getElementById('seq-detail-text');
+      const fresnel = document.getElementById('seq-fresnel-badge');
+      const hud316 = document.getElementById('hud-316-live');
+      if (s < 0.5) {
+        if (fresnel) fresnel.textContent = `n=1.333 · R = 89.11% (1.055°)`;
+        if (detail) detail.textContent = `s = ${s.toFixed(2)}: Moon & Sun at 3.16000 rad abyssal meridian (+0.01841 rad past π).`;
+      } else if (s < 1.5) {
+        if (fresnel) fresnel.textContent = `n=1.333 · R = 98.5% (θi=85.0°)`;
+        if (detail) detail.textContent = `s = ${s.toFixed(2)}: Moon (PERSONA) emerges to +5.00° (3.24727 rad, 10 lunar disks above horizon).`;
+      } else {
+        if (fresnel) fresnel.textContent = `R = 98.5% · 50,921.91 W Ignition`;
+        if (detail) detail.textContent = `s = ${s.toFixed(2)}: Sun (SELF) locks +5.00° & Moon climbs to +10.00° (3.33453 rad) across both hemispheres.`;
+      }
+      if (hud316) {
+        hud316.textContent = `3:14 π=3.14159 · 3:16=3.16000 (+1.055°) · s=${s.toFixed(2)}`;
+      }
+    }
+
+    // =========================================================================
+    // 5. INTERSECT SELECTION & DIAMOND CONVERGENCE ENGINE (EVERY 3 & 4 TURNS)
+    // =========================================================================
+    function selectIntersect(id) {
+      const item = INTERSECTS.find((x) => x.id === id) || INTERSECTS[0];
+      appState.selectedId = item.id;
+
+      const c = computeCoords(item.r, item.az, item.polar);
+      const setTxt = (elId, txt) => {
+        const el = document.getElementById(elId);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('insp-title', item.name);
+      setTxt('insp-category', item.category.toUpperCase());
+      setTxt('insp-summary', item.summary);
+      setTxt('insp-verse-text', item.verse);
+      setTxt('insp-verse-ref', item.ref);
+      setTxt('insp-sph', `r = ${item.r}, θ = ${item.az.toFixed(1)}°, φ = ${item.polar.toFixed(2)}°`);
+      setTxt('insp-sine', `rad = ${c.azRad.toFixed(5)} · sin(θ) = ${c.sinTheta.toFixed(3)}`);
+      setTxt('insp-planar', `(${c.planarX.toFixed(2)}, ${c.planarY.toFixed(2)})`);
+      setTxt('insp-lift', `(${c.liftX.toFixed(2)}, ${c.liftY.toFixed(2)}, ${c.liftZ.toFixed(2)})`);
+
+      setTxt('kpi-intersect-name', item.name.split('(')[0].trim());
+      setTxt('kpi-intersect-meta', `${appState.loopMode.toUpperCase()} LOOP · r = ${item.r} · ${appState.loopMode === 'closed' ? 'Δ = 0' : 'OUTBOUND +1'}`);
+
+      const hudPipe = document.getElementById('hud-pipeline-live');
+      if (hudPipe) {
+        hudPipe.textContent = `sin(${item.az.toFixed(0)}°)=${c.sinTheta.toFixed(2)} → (${c.liftX.toFixed(1)}, ${c.liftY.toFixed(1)}, ${c.liftZ.toFixed(1)}) → (${c.planarX.toFixed(1)}, ${c.planarY.toFixed(1)}) → e0(0,0,0)`;
+      }
+
+      if (selectedMarkerMesh) {
+        selectedMarkerMesh.position.copy(toSceneVec3(item.r, item.az, item.polar, false));
+      }
+
+      renderConcordanceTable();
+      saveState();
+    }
+
+    function setLoopMode(mode) {
+      appState.loopMode = mode;
+      const closedBtn = document.getElementById('mode-closed-btn');
+      const openBtn = document.getElementById('mode-open-btn');
+      const badge = document.getElementById('loop-mode-badge');
+      if (closedBtn) closedBtn.classList.toggle('btn-active', mode === 'closed');
+      if (openBtn) openBtn.classList.toggle('btn-active', mode === 'open');
+      if (badge) badge.textContent = mode === 'closed' ? `CLOSED LOOP (Δ = 0)` : `OPEN LOOP (+1)`;
+
+      rebuildLoopPathGeometry();
+      selectIntersect(appState.selectedId);
+    }
+
+    function appendIntersectToLoop() {
+      if (!appState.loopQueue.includes(appState.selectedId)) {
+        appState.loopQueue.push(appState.selectedId);
+      }
+      renderLoopQueue();
+      rebuildLoopPathGeometry();
+      saveState();
+    }
+
+    function removeFromLoopQueue(idx) {
+      appState.loopQueue.splice(idx, 1);
+      renderLoopQueue();
+      rebuildLoopPathGeometry();
+      saveState();
+    }
+
+    function clearLoopQueue() {
+      appState.loopQueue = ['E0_ORIGIN'];
+      renderLoopQueue();
+      rebuildLoopPathGeometry();
+      saveState();
+    }
+
+    function renderLoopQueue() {
+      const container = document.getElementById('loop-queue');
+      if (!container) return;
+      container.innerHTML = appState.loopQueue.map((id, i) => {
+        const it = INTERSECTS.find((x) => x.id === id);
+        const label = it ? it.id : id;
+        return `<span class="queue-chip">${i + 1}. ${label} <button type="button" aria-label="Remove node" onclick="removeFromLoopQueue(${i})">&times;</button></span>`;
+      }).join('');
+    }
+
+    function stepTurn(delta) {
+      appState.turn = Math.max(0, appState.turn + delta);
+      updateDiamondUI();
+      saveState();
+    }
+
+    function setTurnDirect(t) {
+      appState.turn = t;
+      updateDiamondUI();
+      saveState();
+    }
+
+    function jumpToMod(modVal) {
+      let next = appState.turn + 1;
+      while (next % modVal !== 0) next++;
+      appState.turn = next;
+      updateDiamondUI();
+      saveState();
+    }
+
+    function toggleAutoTurn(btn) {
+      appState.autoTurn = !appState.autoTurn;
+      if (btn) btn.classList.toggle('btn-active', appState.autoTurn);
+      if (autoTurnTimer) {
+        clearInterval(autoTurnTimer);
+        autoTurnTimer = null;
+      }
+      if (appState.autoTurn) {
+        autoTurnTimer = setInterval(() => {
+          stepTurn(1);
+        }, 1200);
+      }
+    }
+
+    function updateDiamondUI() {
+      const t = appState.turn;
+      const isMod3 = t > 0 && t % 3 === 0;
+      const isMod4 = t > 0 && t % 4 === 0;
+      const isMod12 = t > 0 && t % 12 === 0;
+
+      const kpiTurn = document.getElementById('kpi-turn-val');
+      const kpiBadge = document.getElementById('kpi-turn-badge');
+      const statusText = document.getElementById('diamond-status-text');
+
+      if (kpiTurn) kpiTurn.textContent = `Turn ${t}`;
+      let msg = `Turn ${t}: Standard transit.`;
+      let badgeTxt = `MOD 3: ${t % 3}/3 · MOD 4: ${t % 4}/4`;
+
+      if (t === 0) {
+        msg = `Turn 0: Origin Seed e0 (0,0,0). 3-Turn (∇ Trinity) and 4-Turn (Δ Quadrature) converge every 12 turns.`;
+        badgeTxt = `e0 ORIGIN LOCK · 3-TURN & 4-TURN READY`;
+      } else if (isMod12) {
+        msg = `Turn ${t}: DUAL DIAMOND CONVERGENCE (◈ 3-Turn ∩ 4-Turn). Full 12-node Star of David & ZION quadrature lock (Δ = 0).`;
+        badgeTxt = `◈ 12-TURN DUAL DIAMOND LOCK`;
+      } else if (isMod3) {
+        msg = `Turn ${t}: 3-TURN DIAMOND CHECKPOINT (∇ Trinity / Virtual Tetrahedron / 3-Cross Calvary / Faith-Hope-Love).`;
+        badgeTxt = `∇ 3-TURN DIAMOND CHECKPOINT`;
+      } else if (isMod4) {
+        msg = `Turn ${t}: 4-TURN DIAMOND CHECKPOINT (Δ Great Pyramid Quadrature / ZION Σ=320 / 400^n Shell).`;
+        badgeTxt = `Δ 4-TURN DIAMOND CHECKPOINT`;
+      }
+
+      if (kpiBadge) kpiBadge.textContent = badgeTxt;
+      if (statusText) statusText.textContent = msg;
+      if (grpDiamond) grpDiamond.visible = isMod3 || isMod4;
+
+      // Render 12-turn track around current cycle block
+      const blockStart = Math.floor(Math.max(0, t - 1) / 12) * 12 + 1;
+      const track = document.getElementById('diamond-track');
+      if (track) {
+        let html = '';
+        for (let i = 0; i < 12; i++) {
+          const val = blockStart + i;
+          const m3 = val % 3 === 0;
+          const m4 = val % 4 === 0;
+          const m12 = val % 12 === 0;
+          let cls = 'turn-node';
+          let glyph = '·';
+          if (m12) { cls += ' mod12'; glyph = '◈'; }
+          else if (m3) { cls += ' mod3'; glyph = '∇'; }
+          else if (m4) { cls += ' mod4'; glyph = 'Δ'; }
+          if (val === t) cls += ' current';
+          html += `<button type="button" class="${cls}" onclick="setTurnDirect(${val})"><span>T${val}</span><span class="turn-glyph">${glyph}</span></button>`;
+        }
+        track.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // 6. LOGIC & REASONING CONSTRUCTOR (18-BIT 0x3FFFF & 28-BIT 0x0FFFFFFF)
+    // =========================================================================
+    function computeAsciiOrInt(raw) {
+      const trimmed = (raw || '').trim();
+      if (!trimmed) return { val: 0, mode: 'empty' };
+      if (/^-?\d+$/.test(trimmed)) {
+        const parsed = parseInt(trimmed, 10);
+        return { val: Math.abs(parsed), rawSigned: parsed, mode: 'integer' };
+      }
+      let sum = 0;
+      for (let i = 0; i < trimmed.length; i++) {
+        sum += trimmed.charCodeAt(i);
+      }
+      return { val: sum, rawSigned: sum, mode: 'ascii_sum' };
+    }
+
+    function applyLogicPreset(token) {
+      const inp = document.getElementById('logic-input');
+      if (inp) inp.value = token;
+      evaluateLogicConstructor();
+      saveState();
+    }
+
+    function loadIntersectToConstructor() {
+      const item = INTERSECTS.find((x) => x.id === appState.selectedId) || INTERSECTS[0];
+      const inp = document.getElementById('logic-input');
+      if (inp) inp.value = String(item.seedVal);
+      evaluateLogicConstructor();
+      saveState();
+    }
+
+    function evaluateLogicConstructor() {
+      const inp = document.getElementById('logic-input');
+      const opEl = document.getElementById('logic-operator');
+      const loopEl = document.getElementById('logic-loop-mode');
+      const raw = inp ? inp.value : 'AIV150IVVI';
+      const op = opEl ? opEl.value : 'twos_closure';
+      const lMode = loopEl ? loopEl.value : 'closed';
+
+      appState.logicInput = raw;
+      appState.logicOperator = op;
+      appState.logicLoopMode = lMode;
+
+      const parsed = computeAsciiOrInt(raw);
+      const baseVal = parsed.val;
+
+      // 18-bit evaluation (0x3FFFF)
+      const v18 = baseVal & MASK_18;
+      const comp18 = (MOD_18 - v18) & MASK_18;
+      const midDelta18 = v18 - MID_18;
+      const xor18 = v18 ^ MASK_18;
+      const closure18 = lMode === 'closed' ? ((v18 + comp18) & MASK_18) : v18;
+      const bin18 = v18.toString(2).padStart(18, '0');
+      const hex18 = '0x' + v18.toString(16).toUpperCase().padStart(5, '0');
+      const compHex18 = '0x' + comp18.toString(16).toUpperCase().padStart(5, '0');
+
+      // 28-bit evaluation (0x0FFFFFFF)
+      const v28 = baseVal & MASK_28;
+      const comp28 = (MOD_28 - v28) & MASK_28;
+      const midDelta28 = v28 - MID_28;
+      const xor28 = v28 ^ MASK_28;
+      const closure28 = lMode === 'closed' ? ((v28 + comp28) & MASK_28) : v28;
+      const bin28 = v28.toString(2).padStart(28, '0');
+      const hex28 = '0x' + v28.toString(16).toUpperCase().padStart(7, '0');
+      const compHex28 = '0x' + comp28.toString(16).toUpperCase().padStart(7, '0');
+
+      // Update 18-bit UI
+      const el18Dec = document.getElementById('reg18-dec');
+      const el18Hex = document.getElementById('reg18-hex');
+      const el18Bits = document.getElementById('reg18-bits');
+      const el18Comp = document.getElementById('reg18-comp');
+      const el18Badge = document.getElementById('reg18-badge');
+
+      if (el18Dec) el18Dec.textContent = v18.toLocaleString();
+      if (el18Hex) el18Hex.textContent = `Hex: ${hex18} · Mid Δ (2¹⁷): ${midDelta18 >= 0 ? '+' : ''}${midDelta18.toLocaleString()}`;
+      if (el18Bits) {
+        el18Bits.innerHTML = bin18.split('').map((b) => `<span class="bit-cell ${b === '1' ? 'on' : ''}">${b}</span>`).join('');
+      }
+      if (el18Comp) {
+        el18Comp.textContent = op === 'xor_parity'
+          ? `XOR Fold: ${xor18.toLocaleString()} (0x${xor18.toString(16).toUpperCase().padStart(5, '0')}) → (v ^ ~v) + 1 ≡ 0`
+          : `${comp18.toLocaleString()} (${compHex18}) → Sum & 0x3FFFF = ${closure18}`;
+      }
+      if (el18Badge) {
+        el18Badge.textContent = closure18 === 0 ? `Δ = 0 VERIFIED` : `OPEN Δ = ${closure18}`;
+        el18Badge.className = closure18 === 0 ? 'badge badge-mint' : 'badge badge-brass';
+      }
+
+      // Update 28-bit UI
+      const el28Dec = document.getElementById('reg28-dec');
+      const el28Hex = document.getElementById('reg28-hex');
+      const el28Bits = document.getElementById('reg28-bits');
+      const el28Comp = document.getElementById('reg28-comp');
+      const el28Badge = document.getElementById('reg28-badge');
+
+      if (el28Dec) el28Dec.textContent = v28.toLocaleString();
+      if (el28Hex) el28Hex.textContent = `Hex: ${hex28} · Mid Δ (2²⁷): ${midDelta28 >= 0 ? '+' : ''}${midDelta28.toLocaleString()}`;
+      if (el28Bits) {
+        el28Bits.innerHTML = bin28.split('').map((b) => `<span class="bit-cell ${b === '1' ? 'on-sky' : ''}">${b}</span>`).join('');
+      }
+      if (el28Comp) {
+        el28Comp.textContent = op === 'xor_parity'
+          ? `XOR Fold: ${xor28.toLocaleString()} (0x${xor28.toString(16).toUpperCase().padStart(7, '0')}) → (v ^ ~v) + 1 ≡ 0`
+          : `${comp28.toLocaleString()} (${compHex28}) → Sum & 0x0FFFFFFF = ${closure28}`;
+      }
+      if (el28Badge) {
+        el28Badge.textContent = closure28 === 0 ? `Δ = 0 VERIFIED` : `OPEN Δ = ${closure28}`;
+        el28Badge.className = closure28 === 0 ? 'badge badge-mint' : 'badge badge-brass';
+      }
+
+      // KPI & Overall Badge
+      const kpiStat = document.getElementById('kpi-closure-status');
+      const kpiHex = document.getElementById('kpi-closure-hex');
+      const ovBadge = document.getElementById('logic-overall-badge');
+      if (kpiStat) kpiStat.textContent = lMode === 'closed' ? `Δ = 0 Verified` : `Open (+1) Active`;
+      if (kpiHex) kpiHex.textContent = `${hex18} · ${hex28}`;
+      if (ovBadge) {
+        ovBadge.textContent = lMode === 'closed' ? `ZERO-SUM CLOSURE Δ = 0` : `OPEN LOOP OUTBOUND +1`;
+        ovBadge.className = lMode === 'closed' ? 'badge badge-mint' : 'badge badge-brass';
+      }
+
+      // Pipeline trace: sin(0) -> (x,y,z) at +5.145 -> (x,y) -> e0=(0,0,0)
+      const rScaled = Math.min(MAX_RADIUS, (v18 % MAX_RADIUS) || (v18 > 0 ? 366 : 0));
+      const item = INTERSECTS.find((x) => x.id === appState.selectedId) || INTERSECTS[0];
+      const coords = computeCoords(rScaled, item.az, 0);
+      const traceEl = document.getElementById('logic-pipeline-trace');
+      if (traceEl) {
+        traceEl.innerHTML = `
+          <div><strong>1. INPUT SEED (${parsed.mode}):</strong> "${raw}" → Base Scalar = ${baseVal.toLocaleString()} · Clamped Sphere r = ${rScaled} (≤ 732)</div>
+          <div><strong>2. ZERO-SINE GATE:</strong> θ = ${item.az.toFixed(1)}° (${coords.azRad.toFixed(5)} rad) → sin(0) = 0.000000 · sin(θ) = ${coords.sinTheta.toFixed(5)}</div>
+          <div><strong>3. +5.145° ECLIPTIC LIFT (x, y, z):</strong> (${coords.liftX.toFixed(4)}, ${coords.liftY.toFixed(4)}, ${coords.liftZ.toFixed(4)})</div>
+          <div><strong>4. INVERTED 8.25×11 PLANAR (x, y):</strong> (${coords.planarX.toFixed(4)}, ${coords.planarY.toFixed(4)})</div>
+          <div><strong>5. ${lMode === 'closed' ? 'TWO\'S COMPLEMENT RETURN (-1) → e0' : 'OPEN LOOP HOLD'}:</strong> 18-bit (${hex18} + ${compHex18}) &amp; 0x3FFFF = ${closure18} · 28-bit (${hex28} + ${compHex28}) &amp; 0x0FFFFFFF = ${closure28}</div>
+        `;
+      }
+    }
+
+    function appendProofStep() {
+      const raw = (appState.logicInput || '').trim();
+      if (!raw) {
+        const msg = document.getElementById('logic-status-msg');
+        if (msg) {
+          msg.textContent = `Enter a token or integer before logging a proof step.`;
+          msg.className = 'status-toast error';
+        }
+        return;
+      }
+      const parsed = computeAsciiOrInt(raw);
+      const v18 = parsed.val & MASK_18;
+      const v28 = parsed.val & MASK_28;
+      const comp18 = (MOD_18 - v18) & MASK_18;
+      const comp28 = (MOD_28 - v28) & MASK_28;
+      const delta18 = appState.logicLoopMode === 'closed' ? ((v18 + comp18) & MASK_18) : v18;
+      const delta28 = appState.logicLoopMode === 'closed' ? ((v28 + comp28) & MASK_28) : v28;
+
+      appState.proofLog.unshift({
+        token: raw.length > 28 ? raw.slice(0, 28) + '…' : raw,
+        intersect: appState.selectedId,
+        turn: appState.turn,
+        hex18: '0x' + v18.toString(16).toUpperCase().padStart(5, '0'),
+        hex28: '0x' + v28.toString(16).toUpperCase().padStart(7, '0'),
+        delta18: delta18,
+        delta28: delta28
+      });
+      if (appState.proofLog.length > 24) appState.proofLog.pop();
+
+      const msg = document.getElementById('logic-status-msg');
+      if (msg) {
+        msg.textContent = `Logged step at Turn ${appState.turn} (${appState.selectedId}): Δ18=${delta18}, Δ28=${delta28}.`;
+        msg.className = 'status-toast';
+      }
+      renderProofLog();
+      saveState();
+    }
+
+    function clearProofLog() {
+      appState.proofLog = [];
+      renderProofLog();
+      saveState();
+    }
+
+    function renderProofLog() {
+      const logEl = document.getElementById('proof-log');
+      if (!logEl) return;
+      if (appState.proofLog.length === 0) {
+        logEl.innerHTML = `<div class="proof-item"><span style="color: var(--on-surface-variant);">No logged reasoning steps yet. Click &ldquo;Log Proof Step&rdquo; above to record a verified closure.</span></div>`;
+        return;
+      }
+      logEl.innerHTML = appState.proofLog.map((p) => `
+        <div class="proof-item">
+          <span><strong>${p.token}</strong> @ ${p.intersect} (T${p.turn})</span>
+          <span style="color: var(--tertiary);">18b:${p.hex18} · 28b:${p.hex28} · Δ=(${p.delta18},${p.delta28})</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. NIV CONCORDANCE TABLE & FILTERING
+    // =========================================================================
+    function setConcordanceCategory(cat, btn) {
+      appState.concordanceCategory = cat;
+      document.querySelectorAll('[id^="cat-"]').forEach((b) => b.classList.remove('btn-active'));
+      if (btn) btn.classList.add('btn-active');
+      renderConcordanceTable();
+      saveState();
+    }
+
+    function renderConcordanceTable() {
+      const tbody = document.getElementById('concordance-tbody');
+      const searchEl = document.getElementById('concordance-search');
+      const badge = document.getElementById('concordance-count-badge');
+      if (!tbody) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      appState.concordanceSearch = q;
+
+      const filtered = INTERSECTS.filter((item) => {
+        if (appState.concordanceCategory !== 'all' && item.category !== appState.concordanceCategory) {
+          return false;
+        }
+        if (!q) return true;
+        return (
+          item.id.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.ref.toLowerCase().includes(q) ||
+          item.verse.toLowerCase().includes(q) ||
+          String(item.r).includes(q)
+        );
+      });
+
+      if (badge) badge.textContent = `${filtered.length} INTERSECTS`;
+
+      tbody.innerHTML = filtered.map((item) => {
+        const c = computeCoords(item.r, item.az, item.polar);
+        const h18 = '0x' + (item.seedVal & MASK_18).toString(16).toUpperCase().padStart(5, '0');
+        const h28 = '0x' + (item.seedVal & MASK_28).toString(16).toUpperCase().padStart(7, '0');
+        const selCls = item.id === appState.selectedId ? 'selected' : '';
+        return `
+          <tr class="intersect-row ${selCls}" onclick="selectIntersect('${item.id}')">
+            <td><strong>${item.name}</strong><br><span class="coord-label">${item.id}</span></td>
+            <td><span class="badge">${item.category}</span></td>
+            <td class="num">r=${item.r} · ${item.az.toFixed(1)}° / ${item.polar.toFixed(1)}°</td>
+            <td class="num">(${c.liftX.toFixed(1)}, ${c.liftY.toFixed(1)}, ${c.liftZ.toFixed(1)})</td>
+            <td><strong>${item.ref}</strong><br><span style="color: var(--on-surface-variant);">${item.verse}</span></td>
+            <td class="num">${h18}<br>${h28}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. STATE PERSISTENCE (notebookAppApi) & EXPORT / RESET
+    // =========================================================================
+    function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      window.notebookAppApi.setAppState({
+        selectedId: appState.selectedId,
+        loopMode: appState.loopMode,
+        turn: appState.turn,
+        sequencerStep: appState.sequencerStep,
+        sequencerVal: appState.sequencerVal,
+        layers: appState.layers,
+        loopQueue: appState.loopQueue,
+        logicInput: appState.logicInput,
+        logicOperator: appState.logicOperator,
+        logicLoopMode: appState.logicLoopMode,
+        proofLog: appState.proofLog,
+        concordanceCategory: appState.concordanceCategory
+      }).catch(() => {});
+    }
+
+    function exportVerificationCsv() {
+      const headers = ['intersect_id', 'name', 'category', 'r', 'az_deg', 'polar_deg', 'lift_x', 'lift_y', 'lift_z', 'seed_dec', 'hex_18', 'hex_28', 'closure_delta', 'niv_ref'];
+      const rows = INTERSECTS.map((it) => {
+        const c = computeCoords(it.r, it.az, it.polar);
+        const v18 = it.seedVal & MASK_18;
+        const v28 = it.seedVal & MASK_28;
+        const h18 = '0x' + v18.toString(16).toUpperCase().padStart(5, '0');
+        const h28 = '0x' + v28.toString(16).toUpperCase().padStart(7, '0');
+        return [
+          it.id,
+          `"${it.name.replace(/"/g, '""')}"`,
+          it.category,
+          it.r,
+          it.az.toFixed(2),
+          it.polar.toFixed(2),
+          c.liftX.toFixed(4),
+          c.liftY.toFixed(4),
+          c.liftZ.toFixed(4),
+          it.seedVal,
+          h18,
+          h28,
+          0,
+          `"${it.ref.replace(/"/g, '""')}"`
+        ].join(',');
+      });
+      const csv = [headers.join(','), ...rows].join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'genesis_omni_zero_sphere_732.csv'
+        });
+      }
+    }
+
+    function resetObservatoryState(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to reset';
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Observatory';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Observatory';
+      }
+      appState.selectedId = 'E0_ORIGIN';
+      appState.loopMode = 'closed';
+      appState.turn = 0;
+      appState.sequencerStep = 0;
+      appState.sequencerVal = 0;
+      appState.layers = { rays: true, giza: true, sites: true, stars: true, lift: true, earth: true };
+      appState.loopQueue = ['E0_ORIGIN', 'R000_R366', 'PROMISED_LAND_134', 'CALVARY_350'];
+      appState.logicInput = 'AIV150IVVI';
+      appState.logicOperator = 'twos_closure';
+      appState.logicLoopMode = 'closed';
+      appState.proofLog = [];
+      appState.concordanceCategory = 'all';
+
+      const inp = document.getElementById('logic-input');
+      if (inp) inp.value = appState.logicInput;
+      const sl = document.getElementById('seq-slider');
+      if (sl) sl.value = '0';
+
+      Object.keys(appState.layers).forEach((k) => {
+        const lb = document.getElementById(`layer-${k}`);
+        if (lb) lb.classList.add('btn-active');
+      });
+      applyLayerVisibility();
+      setLoopMode('closed');
+      updateSequencerUI();
+      updateDiamondUI();
+      renderLoopQueue();
+      evaluateLogicConstructor();
+      renderProofLog();
+      selectIntersect('E0_ORIGIN');
+      saveState();
+    }
+
+    async function initObservatory() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.selectedId) appState.selectedId = saved.selectedId;
+            if (saved.loopMode) appState.loopMode = saved.loopMode;
+            if (typeof saved.turn === 'number') appState.turn = saved.turn;
+            if (typeof saved.sequencerVal === 'number') appState.sequencerVal = saved.sequencerVal;
+            if (saved.layers) appState.layers = Object.assign(appState.layers, saved.layers);
+            if (Array.isArray(saved.loopQueue) && saved.loopQueue.length > 0) appState.loopQueue = saved.loopQueue;
+            if (saved.logicInput) appState.logicInput = saved.logicInput;
+            if (saved.logicOperator) appState.logicOperator = saved.logicOperator;
+            if (saved.logicLoopMode) appState.logicLoopMode = saved.logicLoopMode;
+            if (Array.isArray(saved.proofLog)) appState.proofLog = saved.proofLog;
+            if (saved.concordanceCategory) appState.concordanceCategory = saved.concordanceCategory;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+
+      const inp = document.getElementById('logic-input');
+      if (inp) inp.value = appState.logicInput;
+      const opEl = document.getElementById('logic-operator');
+      if (opEl) opEl.value = appState.logicOperator;
+      const lmEl = document.getElementById('logic-loop-mode');
+      if (lmEl) lmEl.value = appState.logicLoopMode;
+      const seqSl = document.getElementById('seq-slider');
+      if (seqSl) seqSl.value = String(appState.sequencerVal);
+
+      Object.keys(appState.layers).forEach((k) => {
+        const b = document.getElementById(`layer-${k}`);
+        if (b) b.classList.toggle('btn-active', !!appState.layers[k]);
+      });
+
+      initThreeScene();
+      applyLayerVisibility();
+      setLoopMode(appState.loopMode);
+      updateSequencerUI();
+      updateDiamondUI();
+      renderLoopQueue();
+      evaluateLogicConstructor();
+      renderProofLog();
+      selectIntersect(appState.selectedId);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initObservatory();
+    });
+  </script>
+</body>
+</html>

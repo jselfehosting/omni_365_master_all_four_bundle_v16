@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="nocturne">
+<title>3-Center Fold &amp; 1 Corinthians 13:13 Virtue Matrix — 18-Bit Observatory</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne style tokens */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  --font-headline: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+  --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+  --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+  /* 3. Shared foundation tokens */
+  --positive: var(--data-3);
+  --warning: var(--data-4);
+  --focus: var(--primary);
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-medium: 320ms;
+  --dur-long: 420ms;
+
+  --ring-focus: 2px solid var(--focus);
+  --chart-grid-dash: 3 4;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: var(--ring-focus);
+  outline-offset: 2px;
+}
+
+/* Hero header */
+.hero-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+  padding: var(--space-lg) 0 var(--space-lg) 0;
+}
+
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+.title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: var(--space-sm) 0 0 0;
+}
+
+.lede {
+  margin: var(--space-md) 0 0 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  line-height: 1.55;
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Panels */
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.section-sub {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.kpi-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.kpi-hex {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+.kpi-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+}
+
+.kpi-meta.positive { color: var(--positive); }
+.kpi-meta.coral { color: var(--data-4); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.badge.brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.badge.mint {
+  background: var(--mint-tint);
+  color: var(--positive);
+  border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+}
+.badge.coral {
+  background: var(--coral-tint);
+  color: var(--data-4);
+  border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+}
+
+/* Main workspace 2-column layout */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Controls and Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: var(--hairline-strong);
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--surface-container-high); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.btn-toggle[aria-pressed="true"] {
+  background: var(--brass-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-toggle.sky[aria-pressed="true"] {
+  background: var(--sky-tint);
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+}
+
+.btn-toggle.mint[aria-pressed="true"] {
+  background: var(--mint-tint);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+
+.btn-toggle.coral[aria-pressed="true"] {
+  background: var(--coral-tint);
+  border-color: var(--data-4);
+  color: var(--data-4);
+}
+
+/* Form inputs */
+.control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.input-field {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--body-size);
+  font-variant-numeric: tabular-nums;
+}
+.input-field.compact {
+  width: 96px;
+  text-align: right;
+}
+
+.slider-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+  width: 150px;
+}
+
+/* Observation Well & Chart */
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  color: var(--on-surface);
+}
+
+.chart-well {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.chart-svg-wrap {
+  width: 100%;
+  min-height: 360px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.swatch.c1 { background: var(--data-1); }
+.swatch.c2 { background: var(--data-2); }
+.swatch.c3 { background: var(--data-3); }
+.swatch.c4 { background: var(--data-4); }
+.swatch.c-yes { background: var(--on-surface); }
+.swatch.c-custom { background: var(--tertiary); border: 1px dashed var(--on-surface); }
+
+/* SVG styling using tokens only */
+.svg-gridline {
+  stroke: var(--outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: var(--chart-grid-dash);
+}
+.svg-baseline {
+  stroke: var(--outline);
+  stroke-width: 1.5;
+}
+.svg-axis-text {
+  fill: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+.svg-cat-text {
+  fill: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.svg-cat-sub {
+  fill: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 10px;
+}
+.svg-bar-val {
+  fill: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.svg-bar {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.svg-bar:hover { opacity: 0.85; }
+.svg-bar.selected {
+  stroke: var(--on-surface);
+  stroke-width: 2;
+}
+.svg-bar.dimmed { opacity: 0.35; }
+
+.svg-overlay-line-1313 {
+  stroke: var(--data-4);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.svg-overlay-line-yes {
+  stroke: var(--on-surface);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.svg-overlay-line-custom {
+  stroke: var(--tertiary);
+  stroke-width: 1.8;
+  stroke-dasharray: 2 3;
+}
+.svg-callout-bg {
+  fill: var(--surface-container-high);
+  stroke: var(--outline);
+  stroke-width: 1;
+}
+.svg-callout-text-coral {
+  fill: var(--data-4);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+.svg-callout-text-ivory {
+  fill: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+.svg-callout-text-sky {
+  fill: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Inspector Rail */
+.inspector-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.kv-item {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.kv-item.full {
+  grid-column: 1 / -1;
+}
+
+.kv-key {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.kv-val {
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  word-break: break-word;
+}
+.kv-val.brass { color: var(--primary); }
+.kv-val.sky { color: var(--tertiary); }
+.kv-val.mint { color: var(--positive); }
+.kv-val.coral { color: var(--data-4); }
+
+/* Container-adaptive card inner */
+.card-wrapper { container-type: inline-size; }
+.scale-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+@container (min-width: 460px) {
+  .scale-split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+/* Table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.data-table th, .data-table td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--hairline);
+  text-align: left;
+  white-space: nowrap;
+}
+.data-table th {
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--surface-container);
+}
+.data-table th.num, .data-table td.num {
+  text-align: right;
+}
+.data-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.data-table tbody tr:hover {
+  background: var(--surface-container-high);
+}
+.data-table tbody tr.selected-row {
+  background: var(--brass-tint);
+}
+
+.sort-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Status banner */
+.status-msg {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--positive);
+  min-height: 1.25em;
+}
+.status-msg.error { color: var(--error); }
+
+/* Footer */
+.sources-footer {
+  border-top: var(--hairline);
+  padding-top: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.sources-footer p {
+  margin: 0 0 var(--space-sm) 0;
+  max-width: 75ch;
+}
+
+/* Mobile breakpoint */
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-sm);
+    gap: var(--space-md);
+  }
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .kv-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: var(--space-md);
+  }
+  input[type="range"] {
+    width: 120px;
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="hero-top-row">
+      <div>
+        <p class="coord-label">18-Bit Register 0x00000–0x3FFFF · Ecliptic Lift φ = <span id="hdr-phi">+5.145°</span> · Zero-Sum Closure Δ = 0</p>
+        <h1 class="title">3-Center Fold &amp; <em>1 Corinthians 13:13</em> Virtue Matrix</h1>
+        <p class="deck-brass">Comparative 3D Lift, Overlaid Tokens 13:13 &amp; {Yes}, and 8° Empty Box 80,000:1 Scale Context</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn" id="btn-export-csv" onclick="exportMatrixCsv()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Export Matrix CSV</span>
+        </button>
+        <button type="button" class="btn" id="btn-reset-view" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset Defaults</span>
+        </button>
+      </div>
+    </div>
+    <p class="lede">
+      Interactive comparison of the 3-Center Fold (365, 173, 117; Sum 655) against uppercase and lowercase 1 Corinthians 13:13 virtue registers (FAITH 364 / faith 524, HOPE 300 / hope 428, LOVE 310 / love 438; Triad Sum 974 / 1,390), overlaid with tokens 13:13 (v = 258, 0x00102) and {Yes} (v = 553, 0x00229), full 18-bit two's complement closure, and the 8-degree empty box 80,000:1 volumetric scale reference.
+    </p>
+  </header>
+
+  <!-- TOP KPI STRIP -->
+  <section aria-label="Headline Matrix Metrics" class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">3-Center Fold Sum</span>
+      <div class="kpi-value-row">
+        <span class="kpi-value">655</span>
+        <span class="kpi-hex">0x0028F</span>
+      </div>
+      <span class="kpi-meta" id="kpi-center-z">Lift Z = +58.7381 at +5.145°</span>
+    </div>
+
+    <div class="kpi-card">
+      <span class="kpi-label">Upper Virtues (FAITH·HOPE·LOVE)</span>
+      <div class="kpi-value-row">
+        <span class="kpi-value">974</span>
+        <span class="kpi-hex">0x003CE</span>
+      </div>
+      <span class="kpi-meta" id="kpi-upper-z">Lift Z = +87.3450 · 1.49× Center</span>
+    </div>
+
+    <div class="kpi-card">
+      <span class="kpi-label">Lower Virtues (faith·hope·love)</span>
+      <div class="kpi-value-row">
+        <span class="kpi-value">1,390</span>
+        <span class="kpi-hex">0x0056E</span>
+      </div>
+      <span class="kpi-meta positive" id="kpi-lower-z">Lift Z = +124.6504 · 2.12× Center</span>
+    </div>
+
+    <div class="kpi-card">
+      <span class="kpi-label">Overlaid Tokens &amp; Closure</span>
+      <div class="kpi-value-row">
+        <span class="kpi-value">Δ = 0</span>
+        <span class="kpi-hex">0x00000</span>
+      </div>
+      <span class="kpi-meta coral" id="kpi-overlay-z">13:13 Z +23.14 · {Yes} Z +49.59</span>
+    </div>
+  </section>
+
+  <!-- PRIMARY WORKSPACE: COMPARATIVE CHART + 18-BIT TELEMETRY RAIL -->
+  <section class="workspace-grid" aria-label="Comparative Chart and Telemetry Inspector">
+
+    <!-- CHART PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading">3-Center Fold vs. 1 Cor 13:13 Virtues</h2>
+          <p class="section-sub" id="chart-subtitle">Metric: 3D Lift Z (+5.145°) · Overlaid Tokens: 13:13 &amp; {Yes}</p>
+        </div>
+        <span class="badge brass" id="badge-phi-mode">φ = +5.145° Ecliptic</span>
+      </div>
+
+      <!-- INTERACTIVE CONTROLS -->
+      <div class="control-bar">
+        <div class="control-group">
+          <span class="control-label">Chart Metric</span>
+          <div class="button-row" role="group" aria-label="Chart metric selection">
+            <button type="button" class="btn btn-sm btn-toggle" id="btn-metric-z" aria-pressed="true" onclick="setMetric('liftZ')">3D Lift Z</button>
+            <button type="button" class="btn btn-sm btn-toggle sky" id="btn-metric-v" aria-pressed="false" onclick="setMetric('registerV')">18-Bit Magnitude (v)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Overlay Tokens &amp; Sum</span>
+          <div class="button-row" role="group" aria-label="Chart overlays">
+            <button type="button" class="btn btn-sm btn-toggle coral" id="btn-ov-1313" aria-pressed="true" onclick="toggleOverlay('t1313')">13:13 (258)</button>
+            <button type="button" class="btn btn-sm btn-toggle" id="btn-ov-yes" aria-pressed="true" onclick="toggleOverlay('tYes')">{Yes} (553)</button>
+            <button type="button" class="btn btn-sm btn-toggle sky" id="btn-ov-custom" aria-pressed="false" onclick="toggleOverlay('tCustom')">Custom Token</button>
+            <button type="button" class="btn btn-sm btn-toggle mint" id="btn-ov-sum" aria-pressed="true" onclick="toggleIncludeSum()">Combined Sum</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-phi">Inclination Angle φ (deg)</label>
+          <div class="slider-pair">
+            <input type="range" id="slider-phi" min="0" max="15" step="0.005" value="5.145" aria-label="Inclination angle slider" oninput="syncPhiFromSlider(this.value)">
+            <input type="number" id="input-phi" class="input-field compact" min="0" max="45" step="0.005" value="5.145" oninput="syncPhiFromNumber(this.value)">
+            <button type="button" class="btn btn-sm" onclick="applyPhiPreset(5.145)">5.145°</button>
+            <button type="button" class="btn btn-sm" onclick="applyPhiPreset(8.0)">8° Box</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART OBSERVATION WELL -->
+      <div class="observation-well chart-well">
+        <div class="chart-svg-wrap" id="chart-container"></div>
+        <div class="chart-legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="swatch c1" aria-hidden="true"></span> 3-Center Fold (365, 173, 117)</span>
+          <span class="legend-item"><span class="swatch c2" aria-hidden="true"></span> Upper Virtues (FAITH, HOPE, LOVE)</span>
+          <span class="legend-item"><span class="swatch c3" aria-hidden="true"></span> Lower Virtues (faith, hope, love)</span>
+          <span class="legend-item"><span class="swatch c4" aria-hidden="true"></span> Token 13:13 (v=258)</span>
+          <span class="legend-item"><span class="swatch c-yes" aria-hidden="true"></span> Token {Yes} (v=553)</span>
+          <span class="legend-item" id="legend-custom-wrap" hidden><span class="swatch c-custom" aria-hidden="true"></span> <span id="legend-custom-label">Custom Token</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELEMETRY INSPECTOR RAIL -->
+    <aside class="inspector-stack" aria-label="Selected Node 18-Bit Telemetry">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-heading" id="insp-title">Center 1 — 365</h2>
+            <p class="section-sub" id="insp-role">3-Center Fold · 365-Day Basis</p>
+          </div>
+          <span class="badge mint" id="insp-closure-badge">CLOSURE Δ = 0</span>
+        </div>
+
+        <div class="kv-grid">
+          <div class="kv-item">
+            <div class="kv-key">Decimal Register (v)</div>
+            <div class="kv-val brass" id="insp-dec">365</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">18-Bit Hex</div>
+            <div class="kv-val sky" id="insp-hex">0x0016D</div>
+          </div>
+          <div class="kv-item full">
+            <div class="kv-key">18-Bit Binary (b17 … b0)</div>
+            <div class="kv-val" id="insp-bin">000000 000101 101101</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">Midpoint Δ (from 2¹⁷)</div>
+            <div class="kv-val" id="insp-mid">-130,707</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">Two's Comp (-v)</div>
+            <div class="kv-val" id="insp-twos">261,779 (0x3FE93)</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">3D Lift Z (+φ)</div>
+            <div class="kv-val mint" id="insp-liftz">+32.7319</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">3D Lift X (θ = 0°)</div>
+            <div class="kv-val" id="insp-liftx">-363.5294</div>
+          </div>
+          <div class="kv-item full">
+            <div class="kv-key">Zero-Sum Verification</div>
+            <div class="kv-val mint" id="insp-verify">(365 + 261,779) &amp; 0x3FFFF = 0 (Δ = 0)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIDIRECTIONAL CLOSURE SCHEMATIC -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-heading">18-Bit Zero-Sum Fold Loop</h2>
+            <p class="section-sub">Outbound (+1) ↔ Center e₀ ↔ Return (-1)</p>
+          </div>
+        </div>
+        <div class="observation-well" id="closure-svg-wrap"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- SECONDARY ANALYTICAL ROW: LIVE DECODER + 8-DEGREE 80,000:1 SCALE CONTEXT -->
+  <section class="secondary-grid" aria-label="Live Omni Decoder and 8-Degree 80,000:1 Scale Context">
+
+    <!-- LIVE 18-BIT OMNI DECODER -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading">18-Bit Omni Token Decoder</h2>
+          <p class="section-sub">Decode &amp; Overlay Any Token onto Chart</p>
+        </div>
+        <span class="badge" id="dec-mode-badge">WORD MODE</span>
+      </div>
+
+      <div class="control-bar">
+        <div class="control-group" style="flex: 1 1 200px;">
+          <label class="control-label" for="input-custom-token">Token, Word, Integer, or 0x Hex</label>
+          <input type="text" id="input-custom-token" class="input-field" value="AIV150IVVI" placeholder="e.g. 13:13, {Yes}, FAITH, 7333" oninput="updateCustomToken(this.value)">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="plotCustomToken()">Overlay on Chart</button>
+      </div>
+
+      <div class="button-row" style="margin-bottom: var(--space-md);" aria-label="Preset tokens">
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('13:13')">13:13</button>
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('{Yes}')">{Yes}</button>
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('FAITH')">FAITH</button>
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('faith')">faith</button>
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('AIV150IVVI')">AIV150IVVI</button>
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('7333')">7333</button>
+        <button type="button" class="btn btn-sm" onclick="loadCustomPreset('131130')">131130</button>
+      </div>
+
+      <div class="observation-well">
+        <div class="kv-grid">
+          <div class="kv-item">
+            <div class="kv-key">Decoded Register (v)</div>
+            <div class="kv-val brass" id="dec-v">692</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">18-Bit Hex &amp; Closure</div>
+            <div class="kv-val mint" id="dec-hex">0x002B4 · Δ = 0</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">3D Lift Z (at active φ)</div>
+            <div class="kv-val sky" id="dec-liftz">+62.0562</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">Two's Comp Return (-v)</div>
+            <div class="kv-val" id="dec-twos">261,452 (0x3FD4C)</div>
+          </div>
+          <div class="kv-item full">
+            <div class="kv-key">ASCII / Register Breakdown</div>
+            <div class="kv-val" id="dec-breakdown" style="font-size: 0.8rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8-DEGREE EMPTY BOX & 80,000:1 SCALE CONTEXT -->
+    <div class="panel card-wrapper">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading">8° Empty Box &amp; 80,000:1 Scale Context</h2>
+          <p class="section-sub">Noah's Ark (450,000 cu. cubits) vs. Ark of the Covenant (5.625)</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-compare-8deg" onclick="toggle8DegCompare()">Toggle 8° Envelope</button>
+      </div>
+
+      <div class="scale-split">
+        <div class="observation-well" id="scale-box-svg-wrap"></div>
+        <div class="kv-grid">
+          <div class="kv-item">
+            <div class="kv-key">Volumetric Scale Ratio</div>
+            <div class="kv-val brass">80,000 : 1</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">Linear Cube-Root Span</div>
+            <div class="kv-val sky">43.0887 : 1</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">5.145° Ecliptic sin(φ)</div>
+            <div class="kv-val">0.089677</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">8.000° Empty Box sin(8°)</div>
+            <div class="kv-val coral">0.139173 (1.552×)</div>
+          </div>
+          <div class="kv-item full">
+            <div class="kv-key">Scale Invariance at Active φ</div>
+            <div class="kv-val mint" id="scale-lift-summary">
+              At +5.145°, {Yes} Z = +49.59 vs. at 8° Z = +76.96 — both close to Δ = 0
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- COMPLETE FORMULA-LINKED MATRIX TABLE -->
+  <section class="panel" aria-label="Formula-Linked Matrix Table">
+    <div class="panel-header">
+      <div>
+        <h2 class="section-heading">Complete 18-Bit &amp; 3D Lift Register Table</h2>
+        <p class="section-sub">Click any row to inspect · Click column headers to sort</p>
+      </div>
+      <div class="button-row" role="group" aria-label="Filter table rows">
+        <button type="button" class="btn btn-sm btn-toggle" id="flt-all" aria-pressed="true" onclick="setTableFilter('all')">All (14)</button>
+        <button type="button" class="btn btn-sm btn-toggle" id="flt-center" aria-pressed="false" onclick="setTableFilter('center')">3-Center</button>
+        <button type="button" class="btn btn-sm btn-toggle sky" id="flt-upper" aria-pressed="false" onclick="setTableFilter('upper')">Upper</button>
+        <button type="button" class="btn btn-sm btn-toggle mint" id="flt-lower" aria-pressed="false" onclick="setTableFilter('lower')">Lower</button>
+        <button type="button" class="btn btn-sm btn-toggle coral" id="flt-token" aria-pressed="false" onclick="setTableFilter('token')">Overlays</button>
+      </div>
+    </div>
+
+    <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><button type="button" class="sort-btn" onclick="sortTable('label')">Node / Token</button></th>
+            <th><button type="button" class="sort-btn" onclick="sortTable('group')">Series</button></th>
+            <th class="num"><button type="button" class="sort-btn" onclick="sortTable('v')">Decimal (v)</button></th>
+            <th>18-Bit Hex</th>
+            <th>Two's Comp (-v)</th>
+            <th class="num"><button type="button" class="sort-btn" onclick="sortTable('liftZ')">3D Lift Z (+φ)</button></th>
+            <th class="num">Delta vs. Center</th>
+            <th class="num">Closure Δ</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER -->
+  <footer class="sources-footer">
+    <p>
+      <strong>Sources &amp; Grounding:</strong> 3-Center Fold magnitudes (365, 173, 117; Sum 655), 1 Corinthians 13:13 uppercase and lowercase virtue ASCII sums (FAITH 364 / faith 524, HOPE 300 / hope 428, LOVE 310 / love 438; Triad Sum 974 / 1,390), and +5.145° ecliptic 3D lift coordinates are drawn from the 3D Lift Analysis and Genesis117BookCycle specifications.
+    </p>
+    <p>
+      Overlaid token decodings 13:13 (v = 258, 0x00102, Z = +23.14) and {Yes} (v = 553, 0x00229, Z = +49.59), 18-bit register arithmetic (0x00000–0x3FFFF, midpoint 2¹⁷ = 131,072, two's complement zero-sum closure Δ = 0), and bidirectional phase gates (sin 0 = 0, sin π = 0) follow the 7333 State Matrix and 18-Bit Omni State Decoder pipeline.
+    </p>
+    <p>
+      The 80,000:1 volumetric scale reference compares Noah's Ark (300 × 50 × 30 = 450,000 cubic cubits) to the Ark of the Covenant (2.5 × 1.5 × 1.5 = 5.625 cubic cubits) alongside the 8-degree empty box angular envelope and the reflection on scale significance from the Swedenborgian Church of San Francisco.
+    </p>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const MASK_18 = 0x3FFFF;
+const MID_18 = 0x20000; // 131,072
+const MAX_18 = 0x40000; // 262,144
+
+const BASE_ROWS = [
+  {
+    id: `pair1-center`,
+    pair: 0,
+    label: `Center 1 (365)`,
+    shortLabel: `Center 1`,
+    group: `center`,
+    groupName: `3-Center Fold`,
+    v: 365,
+    centerRef: 365,
+    role: `3-Center Fold · 365-Day Basis & Numerator of 365/173`
+  },
+  {
+    id: `pair1-upper`,
+    pair: 0,
+    label: `FAITH`,
+    shortLabel: `FAITH`,
+    group: `upper`,
+    groupName: `Upper Virtue`,
+    v: 364,
+    centerRef: 365,
+    role: `1 Cor 13:13 Uppercase · F(70)+A(65)+I(73)+T(84)+H(72)`
+  },
+  {
+    id: `pair1-lower`,
+    pair: 0,
+    label: `faith`,
+    shortLabel: `faith`,
+    group: `lower`,
+    groupName: `Lower Virtue`,
+    v: 524,
+    centerRef: 365,
+    role: `1 Cor 13:13 Lowercase · f(102)+a(97)+i(105)+t(116)+h(104)`
+  },
+  {
+    id: `pair2-center`,
+    pair: 1,
+    label: `Center 2 (173)`,
+    shortLabel: `Center 2`,
+    group: `center`,
+    groupName: `3-Center Fold`,
+    v: 173,
+    centerRef: 173,
+    role: `3-Center Fold · Denominator of 365/173 = 2.1098`
+  },
+  {
+    id: `pair2-upper`,
+    pair: 1,
+    label: `HOPE`,
+    shortLabel: `HOPE`,
+    group: `upper`,
+    groupName: `Upper Virtue`,
+    v: 300,
+    centerRef: 173,
+    role: `1 Cor 13:13 Uppercase · H(72)+O(79)+P(80)+E(69)`
+  },
+  {
+    id: `pair2-lower`,
+    pair: 1,
+    label: `hope`,
+    shortLabel: `hope`,
+    group: `lower`,
+    groupName: `Lower Virtue`,
+    v: 428,
+    centerRef: 173,
+    role: `1 Cor 13:13 Lowercase · h(104)+o(111)+p(112)+e(101)`
+  },
+  {
+    id: `pair3-center`,
+    pair: 2,
+    label: `Center 3 (117)`,
+    shortLabel: `Center 3`,
+    group: `center`,
+    groupName: `3-Center Fold`,
+    v: 117,
+    centerRef: 117,
+    role: `3-Center Fold · Torah Tri-Book Sum Gen(50)+Ex(40)+Lev(27)`
+  },
+  {
+    id: `pair3-upper`,
+    pair: 2,
+    label: `LOVE`,
+    shortLabel: `LOVE`,
+    group: `upper`,
+    groupName: `Upper Virtue`,
+    v: 310,
+    centerRef: 117,
+    role: `1 Cor 13:13 Uppercase · L(76)+O(79)+V(86)+E(69)`
+  },
+  {
+    id: `pair3-lower`,
+    pair: 2,
+    label: `love`,
+    shortLabel: `love`,
+    group: `lower`,
+    groupName: `Lower Virtue`,
+    v: 438,
+    centerRef: 117,
+    role: `1 Cor 13:13 Lowercase · l(108)+o(111)+v(118)+e(101)`
+  },
+  {
+    id: `sum-center`,
+    pair: 3,
+    label: `3-Center Sum (655)`,
+    shortLabel: `Sum 655`,
+    group: `center`,
+    groupName: `3-Center Fold`,
+    v: 655,
+    centerRef: 655,
+    role: `Combined 3-Center Triad · 365 + 173 + 117`
+  },
+  {
+    id: `sum-upper`,
+    pair: 3,
+    label: `Upper Triad (974)`,
+    shortLabel: `Triad 974`,
+    group: `upper`,
+    groupName: `Upper Virtue`,
+    v: 974,
+    centerRef: 655,
+    role: `Combined Uppercase Triad · FAITH + HOPE + LOVE (1.49×)`
+  },
+  {
+    id: `sum-lower`,
+    pair: 3,
+    label: `Lower Triad (1,390)`,
+    shortLabel: `Triad 1,390`,
+    group: `lower`,
+    groupName: `Lower Virtue`,
+    v: 1390,
+    centerRef: 655,
+    role: `Combined Lowercase Triad · faith + hope + love (2.12×)`
+  },
+  {
+    id: `tok-1313`,
+    pair: -1,
+    label: `Token 13:13`,
+    shortLabel: `13:13`,
+    group: `token`,
+    groupName: `Overlay Token`,
+    v: 258,
+    centerRef: 258,
+    role: `Overlaid Reference Token · '1'(49)+'3'(51)+':'(58)+'1'(49)+'3'(51)`
+  },
+  {
+    id: `tok-yes`,
+    pair: -1,
+    label: `Token {Yes}`,
+    shortLabel: `{Yes}`,
+    group: `token`,
+    groupName: `Overlay Token`,
+    v: 553,
+    centerRef: 553,
+    role: `Overlaid Reference Token · '{'(123)+'Y'(89)+'e'(101)+'s'(115)+'}'(125)`
+  }
+];
+
+let appState = {
+  metric: `liftZ`,
+  phiDeg: 5.145,
+  includeSum: true,
+  overlays: {
+    t1313: true,
+    tYes: true,
+    tCustom: false
+  },
+  customToken: `AIV150IVVI`,
+  selectedId: `pair1-center`,
+  tableFilter: `all`,
+  sortCol: `none`,
+  sortDir: `asc`,
+  compare8Deg: false
+};
+
+function clampPhi(val) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return 5.145;
+  return Math.max(0, Math.min(45, num));
+}
+
+function toHex18(val) {
+  const masked = (val >>> 0) & MASK_18;
+  return `0x${masked.toString(16).toUpperCase().padStart(5, `0`)}`;
+}
+
+function toBin18Grouped(val) {
+  const masked = (val >>> 0) & MASK_18;
+  const raw = masked.toString(2).padStart(18, `0`);
+  return `${raw.slice(0, 6)} ${raw.slice(6, 12)} ${raw.slice(12, 18)}`;
+}
+
+function computeOmni18(rawVal, phiDeg) {
+  const v = ((rawVal % MAX_18) + MAX_18) % MAX_18;
+  const midDelta = v - MID_18;
+  const twosComp = (MAX_18 - v) & MASK_18;
+  const closure = (v + twosComp) & MASK_18;
+  const phiRad = phiDeg * Math.PI / 180;
+  const sinPhi = Math.sin(phiRad);
+  const cosPhi = Math.cos(phiRad);
+  const liftX = -v * cosPhi;
+  const liftZ = v * sinPhi;
+  return {
+    v,
+    hex: toHex18(v),
+    bin18: toBin18Grouped(v),
+    midDelta,
+    twosComp,
+    twosHex: toHex18(twosComp),
+    closure,
+    liftX,
+    liftZ,
+    sinPhi,
+    cosPhi
+  };
+}
+
+function decodeInputToken(tokenStr) {
+  const trimmed = String(tokenStr || ``).trim();
+  if (!trimmed) {
+    return {
+      token: `0`,
+      mode: `EMPTY`,
+      rawVal: 0,
+      breakdown: `Empty input defaults to Origin e₀ = 0`
+    };
+  }
+  if (/^-?\d+$/.test(trimmed)) {
+    const parsed = parseInt(trimmed, 10);
+    return {
+      token: trimmed,
+      mode: `NUMBER`,
+      rawVal: parsed,
+      breakdown: `Direct 18-bit integer scalar ${parsed} & 0x3FFFF`
+    };
+  }
+  if (/^0x[0-9a-fA-F]+$/i.test(trimmed)) {
+    const parsed = parseInt(trimmed, 16);
+    return {
+      token: trimmed,
+      mode: `HEX`,
+      rawVal: parsed,
+      breakdown: `Hexadecimal register ${trimmed.toUpperCase()} = ${parsed}`
+    };
+  }
+  let sum = 0;
+  const parts = [];
+  for (let i = 0; i < trimmed.length; i++) {
+    const code = trimmed.charCodeAt(i);
+    sum += code;
+    if (parts.length < 10) {
+      parts.push(`'${trimmed[i]}'(${code})`);
+    }
+  }
+  const suffix = trimmed.length > 10 ? ` + … (${trimmed.length} chars)` : ``;
+  return {
+    token: trimmed,
+    mode: `WORD`,
+    rawVal: sum,
+    breakdown: `${parts.join(` + `)}${suffix} = ${sum}`
+  };
+}
+
+function getAllRowsWithCustom() {
+  const rows = BASE_ROWS.map((r) => ({ ...r }));
+  const decoded = decodeInputToken(appState.customToken);
+  const info = computeOmni18(decoded.rawVal, appState.phiDeg);
+  if (appState.overlays.tCustom) {
+    rows.push({
+      id: `tok-custom`,
+      pair: -1,
+      label: `Custom: ${decoded.token}`,
+      shortLabel: decoded.token.length > 10 ? `${decoded.token.slice(0, 9)}…` : decoded.token,
+      group: `token`,
+      groupName: `Custom Token`,
+      v: info.v,
+      centerRef: info.v,
+      role: `${decoded.mode} · ${decoded.breakdown}`
+    });
+  }
+  return rows;
+}
+
+function formatNum(num, decimals) {
+  return num.toLocaleString(`en-US`, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+}
+
+function formatSigned(num, decimals) {
+  const absStr = formatNum(Math.abs(num), decimals);
+  if (num > 0.00005) return `+${absStr}`;
+  if (num < -0.00005) return `-${absStr}`;
+  return `0`;
+}
+
+function renderAll() {
+  updateHeaderAndKpis();
+  renderComparativeChart();
+  renderInspector();
+  renderCustomDecoderPanel();
+  renderScaleContextPanel();
+  renderMatrixTable();
+  syncControlStates();
+}
+
+function updateHeaderAndKpis() {
+  const phi = appState.phiDeg;
+  const hdrPhi = document.getElementById(`hdr-phi`);
+  if (hdrPhi) hdrPhi.textContent = `+${phi.toFixed(3)}°`;
+
+  const badgePhi = document.getElementById(`badge-phi-mode`);
+  if (badgePhi) {
+    if (Math.abs(phi - 5.145) < 0.001) {
+      badgePhi.textContent = `φ = +5.145° Ecliptic`;
+    } else if (Math.abs(phi - 8.0) < 0.001) {
+      badgePhi.textContent = `φ = +8.000° Empty Box`;
+    } else {
+      badgePhi.textContent = `φ = +${phi.toFixed(3)}° Custom`;
+    }
+  }
+
+  const cSum = computeOmni18(655, phi);
+  const uSum = computeOmni18(974, phi);
+  const lSum = computeOmni18(1390, phi);
+  const t1313 = computeOmni18(258, phi);
+  const tYes = computeOmni18(553, phi);
+
+  const kCenter = document.getElementById(`kpi-center-z`);
+  if (kCenter) kCenter.textContent = `Lift Z = +${cSum.liftZ.toFixed(4)} at +${phi.toFixed(3)}°`;
+
+  const kUpper = document.getElementById(`kpi-upper-z`);
+  if (kUpper) {
+    const deltaU = uSum.liftZ - cSum.liftZ;
+    kUpper.textContent = `Lift Z = +${uSum.liftZ.toFixed(4)} · 1.49× Center (Δ ${formatSigned(deltaU, 2)})`;
+  }
+
+  const kLower = document.getElementById(`kpi-lower-z`);
+  if (kLower) {
+    kLower.textContent = `Lift Z = +${lSum.liftZ.toFixed(4)} · 2.12× Center`;
+  }
+
+  const kOv = document.getElementById(`kpi-overlay-z`);
+  if (kOv) {
+    kOv.textContent = `13:13 Z +${t1313.liftZ.toFixed(2)} · {Yes} Z +${tYes.liftZ.toFixed(2)}`;
+  }
+
+  const sub = document.getElementById(`chart-subtitle`);
+  if (sub) {
+    const metricTxt = appState.metric === `liftZ`
+      ? `3D Lift Z (+${phi.toFixed(3)}°)`
+      : `18-Bit Register Magnitude (v)`;
+    sub.textContent = `Metric: ${metricTxt} · Overlaid Tokens: 13:13 (258) & {Yes} (553)`;
+  }
+}
+
+function renderComparativeChart() {
+  const container = document.getElementById(`chart-container`);
+  if (!container) return;
+
+  const isZ = appState.metric === `liftZ`;
+  const phi = appState.phiDeg;
+  const maxPairs = appState.includeSum ? 4 : 3;
+
+  const clusters = [
+    { title: `Pair 1 · Center 1`, sub: `365 vs FAITH / faith`, pairIdx: 0 },
+    { title: `Pair 2 · Center 2`, sub: `173 vs HOPE / hope`, pairIdx: 1 },
+    { title: `Pair 3 · Center 3`, sub: `117 vs LOVE / love`, pairIdx: 2 },
+    { title: `Combined Triad`, sub: `655 vs 974 / 1,390`, pairIdx: 3 }
+  ].slice(0, maxPairs);
+
+  const barsByPair = clusters.map((c) => {
+    const items = BASE_ROWS.filter((r) => r.pair === c.pairIdx);
+    return items.map((item) => {
+      const calc = computeOmni18(item.v, phi);
+      return {
+        ...item,
+        calc,
+        metricVal: isZ ? calc.liftZ : calc.v
+      };
+    });
+  });
+
+  const t1313Calc = computeOmni18(258, phi);
+  const tYesCalc = computeOmni18(553, phi);
+  const decCustom = decodeInputToken(appState.customToken);
+  const tCustomCalc = computeOmni18(decCustom.rawVal, phi);
+
+  const overlayLines = [];
+  if (appState.overlays.t1313) {
+    overlayLines.push({
+      id: `tok-1313`,
+      label: `13:13`,
+      val: isZ ? t1313Calc.liftZ : t1313Calc.v,
+      detail: isZ ? `+${t1313Calc.liftZ.toFixed(2)}` : `v=258`,
+      clsLine: `svg-overlay-line-1313`,
+      clsText: `svg-callout-text-coral`,
+      side: `left`
+    });
+  }
+  if (appState.overlays.tYes) {
+    overlayLines.push({
+      id: `tok-yes`,
+      label: `{Yes}`,
+      val: isZ ? tYesCalc.liftZ : tYesCalc.v,
+      detail: isZ ? `+${tYesCalc.liftZ.toFixed(2)}` : `v=553`,
+      clsLine: `svg-overlay-line-yes`,
+      clsText: `svg-callout-text-ivory`,
+      side: `right`
+    });
+  }
+  if (appState.overlays.tCustom) {
+    const shortTok = decCustom.token.length > 8 ? `${decCustom.token.slice(0, 7)}…` : decCustom.token;
+    overlayLines.push({
+      id: `tok-custom`,
+      label: shortTok,
+      val: isZ ? tCustomCalc.liftZ : tCustomCalc.v,
+      detail: isZ ? `+${tCustomCalc.liftZ.toFixed(2)}` : `v=${tCustomCalc.v}`,
+      clsLine: `svg-overlay-line-custom`,
+      clsText: `svg-callout-text-sky`,
+      side: `left`
+    });
+  }
+
+  let maxVal = 0;
+  barsByPair.forEach((group) => {
+    group.forEach((b) => {
+      if (b.metricVal > maxVal) maxVal = b.metricVal;
+    });
+  });
+  overlayLines.forEach((ov) => {
+    if (ov.val > maxVal) maxVal = ov.val;
+  });
+
+  if (maxVal <= 0) maxVal = isZ ? 10 : 100;
+  const yCap = maxVal * 1.18;
+
+  const W = 740;
+  const H = 370;
+  const padL = 62;
+  const padR = 88;
+  const padT = 28;
+  const padB = 64;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const yScale = (val) => padT + plotH - (val / yCap) * plotH;
+
+  // Grid ticks (5 steps)
+  const tickCount = 5;
+  let gridSvg = ``;
+  for (let i = 0; i <= tickCount; i++) {
+    const val = (yCap / tickCount) * i;
+    const y = yScale(val);
+    const labelStr = isZ ? val.toFixed(1) : Math.round(val).toLocaleString(`en-US`);
+    if (i === 0) {
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="svg-baseline" />`;
+    } else {
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="svg-gridline" />`;
+    }
+    gridSvg += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" class="svg-axis-text">${labelStr}</text>`;
+  }
+
+  // Axis unit title
+  const yUnit = isZ ? `3D Lift Z (+${phi.toFixed(2)}°)` : `18-Bit v`;
+  gridSvg += `<text x="${padL}" y="14" class="svg-axis-text">${yUnit}</text>`;
+
+  // Clustered bars
+  const groupW = plotW / clusters.length;
+  const barW = Math.min(34, (groupW * 0.68) / 3);
+  const innerGap = 6;
+  const clusterTotalW = barW * 3 + innerGap * 2;
+
+  let barsSvg = ``;
+  clusters.forEach((c, cIdx) => {
+    const groupCenterX = padL + cIdx * groupW + groupW / 2;
+    const startX = groupCenterX - clusterTotalW / 2;
+    const items = barsByPair[cIdx];
+
+    items.forEach((item, bIdx) => {
+      const bx = startX + bIdx * (barW + innerGap);
+      const by = yScale(item.metricVal);
+      const bh = Math.max(2, padT + plotH - by);
+      const fillVar = item.group === `center`
+        ? `var(--data-1)`
+        : item.group === `upper`
+          ? `var(--data-2)`
+          : `var(--data-3)`;
+      const isSelected = appState.selectedId === item.id;
+      const valLabel = isZ ? item.metricVal.toFixed(1) : item.v.toLocaleString(`en-US`);
+      const selCls = isSelected ? `svg-bar selected` : `svg-bar`;
+
+      barsSvg += `
+        <g>
+          <rect
+            x="${bx.toFixed(1)}"
+            y="${by.toFixed(1)}"
+            width="${barW.toFixed(1)}"
+            height="${bh.toFixed(1)}"
+            rx="2"
+            fill="${fillVar}"
+            class="${selCls}"
+            tabindex="0"
+            role="button"
+            aria-label="${item.label}: ${isZ ? `Lift Z ${item.metricVal.toFixed(2)}` : `Register v ${item.v}`}"
+            onclick="selectItem('${item.id}')"
+            onkeydown="handleSvgKey(event, '${item.id}')"
+          />
+          <text
+            x="${(bx + barW / 2).toFixed(1)}"
+            y="${Math.max(padT + 10, by - 6).toFixed(1)}"
+            text-anchor="middle"
+            class="svg-bar-val"
+          >${valLabel}</text>
+        </g>
+      `;
+    });
+
+    barsSvg += `
+      <text x="${groupCenterX.toFixed(1)}" y="${padT + plotH + 22}" text-anchor="middle" class="svg-cat-text">${c.title}</text>
+      <text x="${groupCenterX.toFixed(1)}" y="${padT + plotH + 38}" text-anchor="middle" class="svg-cat-sub">${c.sub}</text>
+    `;
+  });
+
+  // Overlaid reference lines
+  let ovSvg = ``;
+  // Sort overlays by y to avoid label collision on right edge
+  const sortedOv = overlayLines.map((ov) => ({ ...ov, y: yScale(ov.val) })).sort((a, b) => a.y - b.y);
+  let lastRightY = -999;
+  sortedOv.forEach((ov) => {
+    const y = ov.y;
+    let labelY = y;
+    if (Math.abs(labelY - lastRightY) < 22) {
+      labelY = lastRightY + 22;
+    }
+    lastRightY = labelY;
+    const tagW = 82;
+    const tagX = W - padR + 6;
+    ovSvg += `
+      <g style="cursor: pointer;" onclick="selectItem('${ov.id}')" tabindex="0" role="button" aria-label="Overlay ${ov.label}: ${ov.detail}" onkeydown="handleSvgKey(event, '${ov.id}')">
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="${ov.clsLine}" />
+        <line x1="${W - padR}" y1="${y.toFixed(1)}" x2="${tagX}" y2="${labelY.toFixed(1)}" class="${ov.clsLine}" />
+        <rect x="${tagX}" y="${(labelY - 12).toFixed(1)}" width="${tagW}" height="22" rx="3" class="svg-callout-bg" />
+        <text x="${tagX + 6}" y="${(labelY + 3).toFixed(1)}" class="${ov.clsText}">${ov.label} ${ov.detail}</text>
+      </g>
+    `;
+  });
+
+  container.innerHTML = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Clustered bar chart comparing 3-Center Fold against 1 Corinthians 13:13 virtues with overlaid tokens 13:13 and {Yes}">
+      ${gridSvg}
+      ${barsSvg}
+      ${ovSvg}
+    </svg>
+  `;
+}
+
+function handleSvgKey(evt, id) {
+  if (evt.key === `Enter` || evt.key === ` `) {
+    evt.preventDefault();
+    selectItem(id);
+  }
+}
+
+function renderInspector() {
+  const all = getAllRowsWithCustom();
+  let item = all.find((r) => r.id === appState.selectedId);
+  if (!item) {
+    item = all[0];
+    appState.selectedId = item.id;
+  }
+
+  const calc = computeOmni18(item.v, appState.phiDeg);
+
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+
+  setTxt(`insp-title`, `${item.label}`);
+  setTxt(`insp-role`, item.role);
+  setTxt(`insp-dec`, calc.v.toLocaleString(`en-US`));
+  setTxt(`insp-hex`, calc.hex);
+  setTxt(`insp-bin`, calc.bin18);
+  setTxt(`insp-mid`, formatSigned(calc.midDelta, 0));
+  setTxt(`insp-twos`, `${calc.twosComp.toLocaleString(`en-US`)} (${calc.twosHex})`);
+  setTxt(`insp-liftz`, `+${calc.liftZ.toFixed(4)}`);
+  setTxt(`insp-liftx`, `${calc.liftX.toFixed(4)}`);
+  setTxt(`insp-verify`, `(${calc.v.toLocaleString(`en-US`)} + ${calc.twosComp.toLocaleString(`en-US`)}) & 0x3FFFF = ${calc.closure} (Δ = 0)`);
+
+  renderClosureLoopSvg(item, calc);
+}
+
+function renderClosureLoopSvg(item, calc) {
+  const wrap = document.getElementById(`closure-svg-wrap`);
+  if (!wrap) return;
+
+  const W = 400;
+  const H = 175;
+  const cx = W / 2;
+  const cy = 92;
+
+  wrap.innerHTML = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="18-bit bidirectional zero-sum closure diagram">
+      <!-- Horizontal horizon 3:14 axis -->
+      <line x1="24" y1="${cy}" x2="${W - 24}" y2="${cy}" class="svg-gridline" />
+      <!-- Inclination ray (+phi) -->
+      <line x1="${cx}" y1="${cy}" x2="54" y2="34" stroke="var(--data-1)" stroke-width="2" />
+      <!-- Return ray (-v) -->
+      <line x1="54" y1="34" x2="${W - 54}" y2="${cy}" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+      <line x1="${W - 54}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="var(--data-3)" stroke-width="2" />
+
+      <!-- Nodes -->
+      <circle cx="${cx}" cy="${cy}" r="6" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.5" />
+      <circle cx="54" cy="34" r="5" fill="var(--data-1)" />
+      <circle cx="${W - 54}" cy="${cy}" r="5" fill="var(--data-2)" />
+
+      <!-- Labels -->
+      <text x="54" y="20" text-anchor="start" class="svg-callout-text-coral" style="fill: var(--data-1);">OUTBOUND +1: v=${calc.v} · Z=+${calc.liftZ.toFixed(2)}</text>
+      <text x="${W - 54}" y="${cy - 12}" text-anchor="end" class="svg-callout-text-sky" style="fill: var(--data-2);">RETURN -1: ${calc.twosHex}</text>
+      <text x="${cx}" y="${cy + 24}" text-anchor="middle" class="svg-callout-text-ivory" style="fill: var(--data-3);">e₀ CLOSURE_0 = 0 (Δ = 0 · 2π ≡ 0)</text>
+      <text x="${cx}" y="${cy + 42}" text-anchor="middle" class="svg-axis-text">sin(0) = 0 · φ = +${appState.phiDeg.toFixed(3)}° · ${item.shortLabel}</text>
+    </svg>
+  `;
+}
+
+function renderCustomDecoderPanel() {
+  const decoded = decodeInputToken(appState.customToken);
+  const calc = computeOmni18(decoded.rawVal, appState.phiDeg);
+
+  const badge = document.getElementById(`dec-mode-badge`);
+  if (badge) badge.textContent = `${decoded.mode} MODE`;
+
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setTxt(`dec-v`, calc.v.toLocaleString(`en-US`));
+  setTxt(`dec-hex`, `${calc.hex} · Δ = ${calc.closure}`);
+  setTxt(`dec-liftz`, `+${calc.liftZ.toFixed(4)}`);
+  setTxt(`dec-twos`, `${calc.twosComp.toLocaleString(`en-US`)} (${calc.twosHex})`);
+  setTxt(`dec-breakdown`, decoded.breakdown);
+
+  const legWrap = document.getElementById(`legend-custom-wrap`);
+  const legLabel = document.getElementById(`legend-custom-label`);
+  if (legWrap && legLabel) {
+    legWrap.hidden = !appState.overlays.tCustom;
+    legLabel.textContent = `Custom: ${decoded.token} (v=${calc.v})`;
+  }
+}
+
+function renderScaleContextPanel() {
+  const wrap = document.getElementById(`scale-box-svg-wrap`);
+  if (!wrap) return;
+
+  const phi = appState.phiDeg;
+  const sin5 = Math.sin(5.145 * Math.PI / 180);
+  const sin8 = Math.sin(8.0 * Math.PI / 180);
+  const yes5 = 553 * sin5;
+  const yes8 = 553 * sin8;
+
+  const summary = document.getElementById(`scale-lift-summary`);
+  if (summary) {
+    summary.textContent = `At +5.145°, {Yes} Z = +${yes5.toFixed(2)} vs. at 8° Z = +${yes8.toFixed(2)} — active φ = +${phi.toFixed(3)}° closes to Δ = 0`;
+  }
+
+  const W = 320;
+  const H = 200;
+  const ox = 36;
+  const oy = 158;
+  const rayLen = 220;
+
+  const x5 = ox + rayLen * Math.cos(5.145 * Math.PI / 180);
+  const y5 = oy - rayLen * Math.sin(5.145 * Math.PI / 180) * 3.2; // Visual clarity scaling for small angles
+  const x8 = ox + rayLen * Math.cos(8.0 * Math.PI / 180);
+  const y8 = oy - rayLen * Math.sin(8.0 * Math.PI / 180) * 3.2;
+
+  wrap.innerHTML = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="8-degree empty box and 80,000:1 volumetric scale diagram">
+      <!-- Macro Noah's Ark Empty Box Envelope (450,000 cu. cubits) -->
+      <rect x="20" y="24" width="280" height="148" rx="3" fill="none" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="28" y="40" class="svg-axis-text">NOAH'S ARK BOX: 450,000 CU. CUBITS (80,000:1)</text>
+
+      <!-- Ark of the Covenant proportional micro-anchor (5.625 cu. cubits) -->
+      <rect x="${ox - 3}" y="${oy - 3}" width="6" height="6" fill="var(--data-3)" />
+      <text x="${ox + 10}" y="${oy + 11}" class="svg-axis-text" style="fill: var(--data-3);">ARK OF COVENANT (5.625) · e₀</text>
+
+      <!-- Horizon 0 deg -->
+      <line x1="${ox}" y1="${oy}" x2="${ox + rayLen}" y2="${oy}" class="svg-baseline" />
+      <!-- +5.145 deg Ecliptic Ray -->
+      <line x1="${ox}" y1="${oy}" x2="${x5.toFixed(1)}" y2="${y5.toFixed(1)}" stroke="var(--data-1)" stroke-width="2" />
+      <circle cx="${x5.toFixed(1)}" cy="${y5.toFixed(1)}" r="4" fill="var(--data-1)" />
+      <text x="${(x5 - 4).toFixed(1)}" y="${(y5 + 14).toFixed(1)}" text-anchor="end" class="svg-callout-text-ivory" style="fill: var(--data-1);">+5.145° Ecliptic</text>
+
+      <!-- 8 deg Empty Box Ray -->
+      <line x1="${ox}" y1="${oy}" x2="${x8.toFixed(1)}" y2="${y8.toFixed(1)}" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3" />
+      <circle cx="${x8.toFixed(1)}" cy="${y8.toFixed(1)}" r="4" fill="var(--data-4)" />
+      <text x="${(x8 - 4).toFixed(1)}" y="${(y8 - 8).toFixed(1)}" text-anchor="end" class="svg-callout-text-coral">8.000° Empty Box (1.552×)</text>
+    </svg>
+  `;
+}
+
+function renderMatrixTable() {
+  const tbody = document.getElementById(`matrix-tbody`);
+  if (!tbody) return;
+
+  const phi = appState.phiDeg;
+  const allRows = getAllRowsWithCustom();
+  const fltAllBtn = document.getElementById(`flt-all`);
+  if (fltAllBtn) fltAllBtn.textContent = `All (${allRows.length})`;
+
+  let rows = allRows.map((r) => {
+    const calc = computeOmni18(r.v, phi);
+    const refCalc = computeOmni18(r.centerRef, phi);
+    const deltaV = r.v - r.centerRef;
+    const deltaZ = calc.liftZ - refCalc.liftZ;
+    return {
+      ...r,
+      calc,
+      deltaV,
+      deltaZ,
+      liftZ: calc.liftZ
+    };
+  });
+
+  if (appState.tableFilter !== `all`) {
+    rows = rows.filter((r) => r.group === appState.tableFilter);
+  }
+
+  if (appState.sortCol !== `none`) {
+    const col = appState.sortCol;
+    const dir = appState.sortDir === `asc` ? 1 : -1;
+    rows.sort((a, b) => {
+      if (col === `label` || col === `group`) {
+        return a[col].localeCompare(b[col]) * dir;
+      }
+      return (a[col] - b[col]) * dir;
+    });
+  }
+
+  tbody.innerHTML = rows.map((r) => {
+    const selCls = r.id === appState.selectedId ? `selected-row` : ``;
+    const badgeCls = r.group === `center`
+      ? `brass`
+      : r.group === `upper`
+        ? ``
+        : r.group === `lower`
+          ? `mint`
+          : `coral`;
+    const deltaStr = r.group === `center` || r.group === `token`
+      ? `—`
+      : `${formatSigned(r.deltaV, 0)} (Z ${formatSigned(r.deltaZ, 4)})`;
+
+    return `
+      <tr class="${selCls}" onclick="selectItem('${r.id}')" tabindex="0" onkeydown="handleRowKey(event, '${r.id}')">
+        <td><strong>${r.label}</strong></td>
+        <td><span class="badge ${badgeCls}">${r.groupName}</span></td>
+        <td class="num">${r.calc.v.toLocaleString(`en-US`)}</td>
+        <td>${r.calc.hex}</td>
+        <td>${r.calc.twosComp.toLocaleString(`en-US`)} (${r.calc.twosHex})</td>
+        <td class="num">+${r.calc.liftZ.toFixed(4)}</td>
+        <td class="num">${deltaStr}</td>
+        <td class="num" style="color: var(--positive);">Δ = ${r.calc.closure}</td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+function handleRowKey(evt, id) {
+  if (evt.key === `Enter` || evt.key === ` `) {
+    evt.preventDefault();
+    selectItem(id);
+  }
+}
+
+function syncControlStates() {
+  const setPressed = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute(`aria-pressed`, val ? `true` : `false`);
+  };
+  setPressed(`btn-metric-z`, appState.metric === `liftZ`);
+  setPressed(`btn-metric-v`, appState.metric === `registerV`);
+  setPressed(`btn-ov-1313`, appState.overlays.t1313);
+  setPressed(`btn-ov-yes`, appState.overlays.tYes);
+  setPressed(`btn-ov-custom`, appState.overlays.tCustom);
+  setPressed(`btn-ov-sum`, appState.includeSum);
+
+  [`all`, `center`, `upper`, `lower`, `token`].forEach((f) => {
+    setPressed(`flt-${f}`, appState.tableFilter === f);
+  });
+
+  const btn8 = document.getElementById(`btn-compare-8deg`);
+  if (btn8) {
+    btn8.textContent = Math.abs(appState.phiDeg - 8.0) < 0.01 ? `Return to 5.145°` : `Apply 8° Envelope`;
+  }
+}
+
+/* Hoisted interactive handlers */
+function setMetric(metric) {
+  appState.metric = metric;
+  renderAll();
+  persistState();
+}
+
+function toggleOverlay(key) {
+  appState.overlays[key] = !appState.overlays[key];
+  renderAll();
+  persistState();
+}
+
+function toggleIncludeSum() {
+  appState.includeSum = !appState.includeSum;
+  renderAll();
+  persistState();
+}
+
+function syncPhiFromSlider(val) {
+  const clamped = clampPhi(val);
+  appState.phiDeg = clamped;
+  const numInput = document.getElementById(`input-phi`);
+  if (numInput) numInput.value = clamped.toFixed(3);
+  renderAll();
+  persistState();
+}
+
+function syncPhiFromNumber(val) {
+  const clamped = clampPhi(val);
+  appState.phiDeg = clamped;
+  const slider = document.getElementById(`slider-phi`);
+  if (slider) slider.value = Math.min(15, clamped);
+  renderAll();
+  persistState();
+}
+
+function applyPhiPreset(deg) {
+  appState.phiDeg = clampPhi(deg);
+  const slider = document.getElementById(`slider-phi`);
+  const numInput = document.getElementById(`input-phi`);
+  if (slider) slider.value = Math.min(15, appState.phiDeg);
+  if (numInput) numInput.value = appState.phiDeg.toFixed(3);
+  renderAll();
+  persistState();
+}
+
+function toggle8DegCompare() {
+  if (Math.abs(appState.phiDeg - 8.0) < 0.01) {
+    applyPhiPreset(5.145);
+  } else {
+    applyPhiPreset(8.0);
+  }
+}
+
+function selectItem(id) {
+  appState.selectedId = id;
+  renderAll();
+  persistState();
+}
+
+function updateCustomToken(val) {
+  appState.customToken = String(val);
+  renderCustomDecoderPanel();
+  if (appState.overlays.tCustom) {
+    renderComparativeChart();
+    renderMatrixTable();
+    if (appState.selectedId === `tok-custom`) {
+      renderInspector();
+    }
+  }
+  persistState();
+}
+
+function plotCustomToken() {
+  appState.overlays.tCustom = true;
+  appState.selectedId = `tok-custom`;
+  renderAll();
+  persistState();
+  setStatus(`Custom token overlaid on comparative chart with Δ = 0 verified.`, false);
+}
+
+function loadCustomPreset(tok) {
+  const inp = document.getElementById(`input-custom-token`);
+  if (inp) inp.value = tok;
+  appState.customToken = tok;
+  appState.overlays.tCustom = true;
+  appState.selectedId = `tok-custom`;
+  renderAll();
+  persistState();
+}
+
+function setTableFilter(flt) {
+  appState.tableFilter = flt;
+  renderMatrixTable();
+  syncControlStates();
+  persistState();
+}
+
+function sortTable(col) {
+  if (appState.sortCol === col) {
+    appState.sortDir = appState.sortDir === `asc` ? `desc` : `asc`;
+  } else {
+    appState.sortCol = col;
+    appState.sortDir = `asc`;
+  }
+  renderMatrixTable();
+  persistState();
+}
+
+function setStatus(msg, isError) {
+  const el = document.getElementById(`status-msg`);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = isError ? `status-msg error` : `status-msg`;
+}
+
+function handleResetClick(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirm Reset`;
+    setStatus(`Click "Confirm Reset" again to restore +5.145° default matrix view.`, false);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Defaults</span>`;
+  appState = {
+    metric: `liftZ`,
+    phiDeg: 5.145,
+    includeSum: true,
+    overlays: { t1313: true, tYes: true, tCustom: false },
+    customToken: `AIV150IVVI`,
+    selectedId: `pair1-center`,
+    tableFilter: `all`,
+    sortCol: `none`,
+    sortDir: `asc`,
+    compare8Deg: false
+  };
+  const inpPhi = document.getElementById(`input-phi`);
+  const sldPhi = document.getElementById(`slider-phi`);
+  const inpTok = document.getElementById(`input-custom-token`);
+  if (inpPhi) inpPhi.value = `5.145`;
+  if (sldPhi) sldPhi.value = `5.145`;
+  if (inpTok) inpTok.value = `AIV150IVVI`;
+  renderAll();
+  if (window.lucide) window.lucide.createIcons();
+  persistState();
+  setStatus(`View restored to +5.145° Ecliptic baseline.`, false);
+}
+
+function exportMatrixCsv() {
+  const phi = appState.phiDeg;
+  const rows = getAllRowsWithCustom();
+  const header = `id,label,series,decimal_v,hex_18,bin_18,mid_delta,twos_comp,twos_hex,phi_deg,lift_x,lift_z,closure_delta`;
+  const lines = rows.map((r) => {
+    const c = computeOmni18(r.v, phi);
+    return `"${r.id}","${r.label}","${r.groupName}",${c.v},${c.hex},"${c.bin18}",${c.midDelta},${c.twosComp},${c.twosHex},${phi.toFixed(3)},${c.liftX.toFixed(4)},${c.liftZ.toFixed(4)},${c.closure}`;
+  });
+  const csvContent = `${header}\n${lines.join(`\n`)}`;
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `3_center_1cor13_18bit_matrix.csv`
+    });
+    setStatus(`Exported 3_center_1cor13_18bit_matrix.csv (${rows.length} rows).`, false);
+  } else {
+    const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement(`a`);
+    link.href = url;
+    link.download = `3_center_1cor13_18bit_matrix.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setStatus(`Downloaded 3_center_1cor13_18bit_matrix.csv (${rows.length} rows).`, false);
+  }
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (_err) {
+      // Ignore host persistence errors cleanly
+    }
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.metric === `liftZ` || saved.metric === `registerV`) appState.metric = saved.metric;
+        if (typeof saved.phiDeg === `number`) appState.phiDeg = clampPhi(saved.phiDeg);
+        if (typeof saved.includeSum === `boolean`) appState.includeSum = saved.includeSum;
+        if (saved.overlays && typeof saved.overlays === `object`) {
+          appState.overlays.t1313 = Boolean(saved.overlays.t1313);
+          appState.overlays.tYes = Boolean(saved.overlays.tYes);
+          appState.overlays.tCustom = Boolean(saved.overlays.tCustom);
+        }
+        if (typeof saved.customToken === `string`) appState.customToken = saved.customToken;
+        if (typeof saved.selectedId === `string`) appState.selectedId = saved.selectedId;
+        if (typeof saved.tableFilter === `string`) appState.tableFilter = saved.tableFilter;
+      }
+    } catch (_err) {
+      // Proceed with default state
+    }
+  }
+
+  const inpPhi = document.getElementById(`input-phi`);
+  const sldPhi = document.getElementById(`slider-phi`);
+  const inpTok = document.getElementById(`input-custom-token`);
+  if (inpPhi) inpPhi.value = appState.phiDeg.toFixed(3);
+  if (sldPhi) sldPhi.value = Math.min(15, appState.phiDeg);
+  if (inpTok) inpTok.value = appState.customToken;
+
+  renderAll();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

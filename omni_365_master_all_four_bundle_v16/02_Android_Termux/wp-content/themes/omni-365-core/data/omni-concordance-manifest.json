@@ -1,0 +1,3825 @@
+{
+  "scale": {
+    "core_365": 365,
+    "bridge_173": 173,
+    "spine_117": 117,
+    "return_81": 81,
+    "roll_pages": 4,
+    "rolled_total": 732,
+    "full_total": 736
+  },
+  "counts": {
+    "sources": 142,
+    "artifacts": 281,
+    "total": 423
+  },
+  "items": [
+    {
+      "id": 1,
+      "class": "Source",
+      "title": "'Praise beyond Words': Psalm 150 as grand finale of the crescendo in the Psalter",
+      "type": "URL",
+      "meta": "2026-12-12 16:13",
+      "tier": "117",
+      "ascii_sum": 7101
+    },
+    {
+      "id": 2,
+      "class": "Source",
+      "title": "128-Key Numbering Index",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 22:52",
+      "tier": "117",
+      "ascii_sum": 2000
+    },
+    {
+      "id": 3,
+      "class": "Source",
+      "title": "2 Esdras 6:7 (KJV Apocrypha)",
+      "type": "URL",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 2206
+    },
+    {
+      "id": 4,
+      "class": "Source",
+      "title": "3D Light Model",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:04",
+      "tier": "365",
+      "ascii_sum": 1184
+    },
+    {
+      "id": 5,
+      "class": "Source",
+      "title": "3D Shadow Reflection Model",
+      "type": "GeminiChat",
+      "meta": "2026-12-11 10:51",
+      "tier": "365",
+      "ascii_sum": 2361
+    },
+    {
+      "id": 6,
+      "class": "Source",
+      "title": "7333 State Matrix",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 20:42",
+      "tier": "81",
+      "ascii_sum": 1414
+    },
+    {
+      "id": 7,
+      "class": "Source",
+      "title": "A4=415Hz - The Baroque Pitch \"Standard\" - ROEL'S WORLD (blog)",
+      "type": "URL",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 4622
+    },
+    {
+      "id": 8,
+      "class": "Source",
+      "title": "AI Engineering Insider (@aiengineeringinsider): \"20 GitHub repositories worth bookmarking, from LLM frameworks to model serving. Here's the list 1. huggingface/transformers - Substack",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "117",
+      "ascii_sum": 16898
+    },
+    {
+      "id": 9,
+      "class": "Source",
+      "title": "Acoustic Spacetime Transit Calculations",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "365",
+      "ascii_sum": 3837
+    },
+    {
+      "id": 10,
+      "class": "Source",
+      "title": "Al-Mu'id Meaning — The Restorer, the Repeater (60 of 99)",
+      "type": "URL",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 12701
+    },
+    {
+      "id": 11,
+      "class": "Source",
+      "title": "An Estimate of the Total DNA in the Biosphere",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "117",
+      "ascii_sum": 3985
+    },
+    {
+      "id": 12,
+      "class": "Source",
+      "title": "An Exposition of the Last Psalme (1615)",
+      "type": "URL",
+      "meta": "2026-12-12 16:13",
+      "tier": "117",
+      "ascii_sum": 3275
+    },
+    {
+      "id": 13,
+      "class": "Source",
+      "title": "Android Archive Analysis",
+      "type": "GeminiChat",
+      "meta": "2026-12-13 17:26",
+      "tier": "173",
+      "ascii_sum": 2311
+    },
+    {
+      "id": 14,
+      "class": "Source",
+      "title": "Apocrypha Overview",
+      "type": "URL",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 1822
+    },
+    {
+      "id": 15,
+      "class": "Source",
+      "title": "Archive Analysis Options",
+      "type": "GeminiChat",
+      "meta": "2026-12-16 10:41",
+      "tier": "173",
+      "ascii_sum": 2354
+    },
+    {
+      "id": 16,
+      "class": "Source",
+      "title": "Arizona's Meteor Crater",
+      "type": "URL",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 2171
+    },
+    {
+      "id": 17,
+      "class": "Source",
+      "title": "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions - arXiv",
+      "type": "PDF",
+      "meta": "2026-12-24 03:08",
+      "tier": "173",
+      "ascii_sum": 8570
+    },
+    {
+      "id": 18,
+      "class": "Source",
+      "title": "Atomic Scattering Factors Index (Henke et al., 1993)",
+      "type": "URL",
+      "meta": "2026-12-14 11:41",
+      "tier": "365",
+      "ascii_sum": 4397
+    },
+    {
+      "id": 19,
+      "class": "Source",
+      "title": "Barringer Meteor Crater, Arizona",
+      "type": "URL",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 3017
+    },
+    {
+      "id": 20,
+      "class": "Source",
+      "title": "Bible Books by Number of Chapters",
+      "type": "URL",
+      "meta": "2026-12-12 21:39",
+      "tier": "117",
+      "ascii_sum": 3023
+    },
+    {
+      "id": 21,
+      "class": "Source",
+      "title": "Bidirectional Geometric Equivalence",
+      "type": "GeminiChat",
+      "meta": "2026-12-11 19:09",
+      "tier": "81",
+      "ascii_sum": 3466
+    },
+    {
+      "id": 22,
+      "class": "Source",
+      "title": "Books of the Bible in Order: All 66 Books Listed",
+      "type": "URL",
+      "meta": "2026-12-12 21:39",
+      "tier": "117",
+      "ascii_sum": 4103
+    },
+    {
+      "id": 23,
+      "class": "Source",
+      "title": "Brandenburg Concertos",
+      "type": "URL",
+      "meta": "2026-12-12 21:39",
+      "tier": "173",
+      "ascii_sum": 2106
+    },
+    {
+      "id": 24,
+      "class": "Source",
+      "title": "Can Earth's Gravity Break The Moon Apart?",
+      "type": "URL",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 3612
+    },
+    {
+      "id": 25,
+      "class": "Source",
+      "title": "Castor (star)",
+      "type": "URL",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 1175
+    },
+    {
+      "id": 26,
+      "class": "Source",
+      "title": "Concert Pitch A History: A440, 415 Hz, 432 Hz and Historical Tuning Standards - Jean Kapsa",
+      "type": "URL",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 7412
+    },
+    {
+      "id": 27,
+      "class": "Source",
+      "title": "Concerto for Two Violins (Bach), BWV 1043",
+      "type": "URL",
+      "meta": "2026-12-12 21:39",
+      "tier": "173",
+      "ascii_sum": 3332
+    },
+    {
+      "id": 28,
+      "class": "Source",
+      "title": "Cosmic Alignment Over Water",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 00:23",
+      "tier": "365",
+      "ascii_sum": 2556
+    },
+    {
+      "id": 29,
+      "class": "Source",
+      "title": "Creation stories from the Abrahamic traditions",
+      "type": "URL",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 4492
+    },
+    {
+      "id": 30,
+      "class": "Source",
+      "title": "Deployment Environment Setup",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:03",
+      "tier": "173",
+      "ascii_sum": 2823
+    },
+    {
+      "id": 31,
+      "class": "Source",
+      "title": "Digital Notebook",
+      "type": "Text",
+      "meta": "2026-12-11 21:44",
+      "tier": "365",
+      "ascii_sum": 1567
+    },
+    {
+      "id": 32,
+      "class": "Source",
+      "title": "Discovering the Universe Through the Constellation Orion",
+      "type": "URL",
+      "meta": "2026-12-12 15:56",
+      "tier": "117",
+      "ascii_sum": 5463
+    },
+    {
+      "id": 33,
+      "class": "Source",
+      "title": "Earth Water Measurements",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 22:09",
+      "tier": "365",
+      "ascii_sum": 2352
+    },
+    {
+      "id": 34,
+      "class": "Source",
+      "title": "Endless Horizons",
+      "type": "Text",
+      "meta": "2026-12-12 09:30",
+      "tier": "365",
+      "ascii_sum": 1610
+    },
+    {
+      "id": 35,
+      "class": "Source",
+      "title": "Enhanced Program Notes: The Complete Bach Brandenburg Concertos",
+      "type": "URL",
+      "meta": "2026-12-12 21:39",
+      "tier": "173",
+      "ascii_sum": 5875
+    },
+    {
+      "id": 36,
+      "class": "Source",
+      "title": "Etymological Root Analysis",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "117",
+      "ascii_sum": 2577
+    },
+    {
+      "id": 37,
+      "class": "Source",
+      "title": "Exploring the Impact of Music Frequency and Decibels on the Viability of Neuroblastoma Cancer Cells - AWS",
+      "type": "PDF",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 9600
+    },
+    {
+      "id": 38,
+      "class": "Source",
+      "title": "Find the Twins: Gemini Constellation",
+      "type": "URL",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 3401
+    },
+    {
+      "id": 39,
+      "class": "Source",
+      "title": "Fixing Command Script Error",
+      "type": "GeminiChat",
+      "meta": "2026-12-12 14:37",
+      "tier": "173",
+      "ascii_sum": 2563
+    },
+    {
+      "id": 40,
+      "class": "Source",
+      "title": "Folding States",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 16:04",
+      "tier": "81",
+      "ascii_sum": 1367
+    },
+    {
+      "id": 41,
+      "class": "Source",
+      "title": "Fortran Ark Module",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 00:22",
+      "tier": "117",
+      "ascii_sum": 1696
+    },
+    {
+      "id": 42,
+      "class": "Source",
+      "title": "Gemini (constellation)",
+      "type": "URL",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 2121
+    },
+    {
+      "id": 43,
+      "class": "Source",
+      "title": "Gemini App Crashing on Launch - Google Help",
+      "type": "URL",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 3796
+    },
+    {
+      "id": 44,
+      "class": "Source",
+      "title": "Genesis Observatory Debugging",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 15:58",
+      "tier": "173",
+      "ascii_sum": 2874
+    },
+    {
+      "id": 45,
+      "class": "Source",
+      "title": "Genesis Sphere Simulation",
+      "type": "GeminiChat",
+      "meta": "2026-12-06 15:18",
+      "tier": "365",
+      "ascii_sum": 2458
+    },
+    {
+      "id": 46,
+      "class": "Source",
+      "title": "GenesisAI FORTRAN Architecture",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 00:23",
+      "tier": "173",
+      "ascii_sum": 2711
+    },
+    {
+      "id": 47,
+      "class": "Source",
+      "title": "GenesisAi Gemini Proxy",
+      "type": "GeminiChat",
+      "meta": "2026-12-13 16:12",
+      "tier": "173",
+      "ascii_sum": 2099
+    },
+    {
+      "id": 48,
+      "class": "Source",
+      "title": "Get started with the Gemini mobile app - Android phone and tablet - Google Help",
+      "type": "URL",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 7088
+    },
+    {
+      "id": 49,
+      "class": "Source",
+      "title": "Giant-impact hypothesis",
+      "type": "URL",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 2318
+    },
+    {
+      "id": 50,
+      "class": "Source",
+      "title": "GitHub - DigDemLab/OpenSource-LLM-Practitioner-Guide",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "173",
+      "ascii_sum": 4713
+    },
+    {
+      "id": 51,
+      "class": "Source",
+      "title": "GitHub Spark",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "117",
+      "ascii_sum": 1124
+    },
+    {
+      "id": 52,
+      "class": "Source",
+      "title": "Global biodiversity",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "117",
+      "ascii_sum": 1934
+    },
+    {
+      "id": 53,
+      "class": "Source",
+      "title": "Google Gemini - Apps on Google Play",
+      "type": "URL",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 3079
+    },
+    {
+      "id": 54,
+      "class": "Source",
+      "title": "Gravity assist",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "365",
+      "ascii_sum": 1437
+    },
+    {
+      "id": 55,
+      "class": "Source",
+      "title": "Historical Pitch (And Why “Baroque Pitch” is NOT A 415)",
+      "type": "Youtube",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 20846
+    },
+    {
+      "id": 56,
+      "class": "Source",
+      "title": "Historically Informed Performance Practice - NCEM",
+      "type": "URL",
+      "meta": "2026-12-24 03:10",
+      "tier": "365",
+      "ascii_sum": 4536
+    },
+    {
+      "id": 57,
+      "class": "Source",
+      "title": "How to Allow Install Apps From Unknown Sources on Android Phone (100% Works!)",
+      "type": "Youtube",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 6713
+    },
+    {
+      "id": 58,
+      "class": "Source",
+      "title": "How to Use the Gemini AI Assistant & Mobile App - Android",
+      "type": "URL",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 4873
+    },
+    {
+      "id": 59,
+      "class": "Source",
+      "title": "Index of Refraction (30 eV – 30 keV)",
+      "type": "URL",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 10949
+    },
+    {
+      "id": 60,
+      "class": "Source",
+      "title": "Interplanetary Transport Network",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "365",
+      "ascii_sum": 3273
+    },
+    {
+      "id": 61,
+      "class": "Source",
+      "title": "It's not the size of the box that matters…",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "365",
+      "ascii_sum": 11994
+    },
+    {
+      "id": 62,
+      "class": "Source",
+      "title": "J.S. Bach's Violin Concertos",
+      "type": "URL",
+      "meta": "2026-12-12 21:39",
+      "tier": "173",
+      "ascii_sum": 2434
+    },
+    {
+      "id": 63,
+      "class": "Source",
+      "title": "Java Self Types",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:02",
+      "tier": "173",
+      "ascii_sum": 1377
+    },
+    {
+      "id": 64,
+      "class": "Source",
+      "title": "Kotlin Mobile Download",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:02",
+      "tier": "173",
+      "ascii_sum": 2113
+    },
+    {
+      "id": 65,
+      "class": "Source",
+      "title": "Kotlin Termux Setup",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:02",
+      "tier": "173",
+      "ascii_sum": 1863
+    },
+    {
+      "id": 66,
+      "class": "Source",
+      "title": "LCM of 320 and 360",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "365",
+      "ascii_sum": 1170
+    },
+    {
+      "id": 67,
+      "class": "Source",
+      "title": "Limit Reached",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 00:22",
+      "tier": "81",
+      "ascii_sum": 1227
+    },
+    {
+      "id": 68,
+      "class": "Source",
+      "title": "List of stars in Gemini",
+      "type": "URL",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 2126
+    },
+    {
+      "id": 69,
+      "class": "Source",
+      "title": "List of stars in Orion",
+      "type": "URL",
+      "meta": "2026-12-12 15:56",
+      "tier": "365",
+      "ascii_sum": 2044
+    },
+    {
+      "id": 70,
+      "class": "Source",
+      "title": "Meet Gemini the Twins, 2 bright stars close together",
+      "type": "URL",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 4797
+    },
+    {
+      "id": 71,
+      "class": "Source",
+      "title": "Meteor Crater",
+      "type": "URL",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 1261
+    },
+    {
+      "id": 72,
+      "class": "Source",
+      "title": "Mirroring Root Directory",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "81",
+      "ascii_sum": 2386
+    },
+    {
+      "id": 73,
+      "class": "Source",
+      "title": "Mirroring Root Filesystem",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 15:58",
+      "tier": "81",
+      "ascii_sum": 2498
+    },
+    {
+      "id": 74,
+      "class": "Source",
+      "title": "Moon Formation",
+      "type": "URL",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 1384
+    },
+    {
+      "id": 75,
+      "class": "Source",
+      "title": "Notebook Deduplication Plan",
+      "type": "GeminiChat",
+      "meta": "2026-12-12 14:11",
+      "tier": "81",
+      "ascii_sum": 2641
+    },
+    {
+      "id": 76,
+      "class": "Source",
+      "title": "Older versions of Google Gemini (Android) | Uptodown",
+      "type": "URL",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 4808
+    },
+    {
+      "id": 77,
+      "class": "Source",
+      "title": "Omni Master Notebook",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:00",
+      "tier": "365",
+      "ascii_sum": 1920
+    },
+    {
+      "id": 78,
+      "class": "Source",
+      "title": "Omniglot Writing Systems",
+      "type": "Text",
+      "meta": "2026-12-13 18:39",
+      "tier": "117",
+      "ascii_sum": 2405
+    },
+    {
+      "id": 79,
+      "class": "Source",
+      "title": "OneDrive Access Limitation",
+      "type": "GeminiChat",
+      "meta": "2026-12-11 13:46",
+      "tier": "173",
+      "ascii_sum": 2504
+    },
+    {
+      "id": 80,
+      "class": "Source",
+      "title": "Opposing 3:14 Geometry",
+      "type": "GeminiChat",
+      "meta": "2026-12-12 15:20",
+      "tier": "365",
+      "ascii_sum": 1965
+    },
+    {
+      "id": 81,
+      "class": "Source",
+      "title": "Organizing Web Files",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 16:01",
+      "tier": "173",
+      "ascii_sum": 1897
+    },
+    {
+      "id": 82,
+      "class": "Source",
+      "title": "Orion",
+      "type": "URL",
+      "meta": "2026-12-12 15:56",
+      "tier": "365",
+      "ascii_sum": 519
+    },
+    {
+      "id": 83,
+      "class": "Source",
+      "title": "Orion (constellation)",
+      "type": "URL",
+      "meta": "2026-12-12 15:56",
+      "tier": "365",
+      "ascii_sum": 2039
+    },
+    {
+      "id": 84,
+      "class": "Source",
+      "title": "Parker Solar Probe",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "117",
+      "ascii_sum": 1694
+    },
+    {
+      "id": 85,
+      "class": "Source",
+      "title": "Pollux (star)",
+      "type": "URL",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 1199
+    },
+    {
+      "id": 86,
+      "class": "Source",
+      "title": "Promptware Engineering: Software Engineering for Prompt-Enabled Systems - arXiv",
+      "type": "PDF",
+      "meta": "2026-12-24 03:08",
+      "tier": "173",
+      "ascii_sum": 7516
+    },
+    {
+      "id": 87,
+      "class": "Source",
+      "title": "Psalms 150 in BISHOPS, ESV, NIV",
+      "type": "URL",
+      "meta": "2026-12-12 16:13",
+      "tier": "117",
+      "ascii_sum": 2248
+    },
+    {
+      "id": 88,
+      "class": "Source",
+      "title": "Python Bash Error",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 22:52",
+      "tier": "173",
+      "ascii_sum": 1610
+    },
+    {
+      "id": 89,
+      "class": "Source",
+      "title": "Qur'anic Eschatology and Cosmology: Classical and Modern Perspectives",
+      "type": "PDF",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 6569
+    },
+    {
+      "id": 90,
+      "class": "Source",
+      "title": "Refractive Index of H2O, D2O (Water, Heavy Water, Ice) - Hale",
+      "type": "URL",
+      "meta": "2026-12-14 11:41",
+      "tier": "365",
+      "ascii_sum": 4918
+    },
+    {
+      "id": 91,
+      "class": "Source",
+      "title": "Repository Analysis Options",
+      "type": "GeminiChat",
+      "meta": "2026-12-12 16:52",
+      "tier": "173",
+      "ascii_sum": 2736
+    },
+    {
+      "id": 92,
+      "class": "Source",
+      "title": "Research report: Arizona Meteor Crater and Moon Impact Scale",
+      "type": "Markdown",
+      "meta": "2026-12-17 20:14",
+      "tier": "365",
+      "ascii_sum": 5558
+    },
+    {
+      "id": 93,
+      "class": "Source",
+      "title": "Research report: Bach Concertos and 66-Book Biblical Structure",
+      "type": "Markdown",
+      "meta": "2026-12-12 21:39",
+      "tier": "117",
+      "ascii_sum": 5691
+    },
+    {
+      "id": 94,
+      "class": "Source",
+      "title": "Research report: CXRO f1 and f2 Optical Constants for Liquid Water (282-533 eV)",
+      "type": "Markdown",
+      "meta": "2026-12-14 11:41",
+      "tier": "365",
+      "ascii_sum": 6604
+    },
+    {
+      "id": 95,
+      "class": "Source",
+      "title": "Research report: Castor and Pollux J2000 Coordinates",
+      "type": "Markdown",
+      "meta": "2026-12-12 17:07",
+      "tier": "365",
+      "ascii_sum": 4717
+    },
+    {
+      "id": 96,
+      "class": "Source",
+      "title": "Research report: Creation and Return in the Apocrypha and Koran",
+      "type": "Markdown",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 5880
+    },
+    {
+      "id": 97,
+      "class": "Source",
+      "title": "Research report: Noah's Ark 80000:1 Scale, Biosphere DNA, and Solar Slingshot Physics",
+      "type": "Markdown",
+      "meta": "2026-12-18 15:02",
+      "tier": "117",
+      "ascii_sum": 7306
+    },
+    {
+      "id": 98,
+      "class": "Source",
+      "title": "Research report: Orion Constellation Star Coordinates",
+      "type": "Markdown",
+      "meta": "2026-12-12 15:54",
+      "tier": "365",
+      "ascii_sum": 5150
+    },
+    {
+      "id": 99,
+      "class": "Source",
+      "title": "Research report: Orion Constellation Star Coordinates (2)",
+      "type": "Markdown",
+      "meta": "2026-12-12 15:56",
+      "tier": "365",
+      "ascii_sum": 5313
+    },
+    {
+      "id": 100,
+      "class": "Source",
+      "title": "Research report: Psalm 150 (1-6) in Book V and the Bishops' Bible",
+      "type": "Markdown",
+      "meta": "2026-12-12 16:13",
+      "tier": "117",
+      "ascii_sum": 5348
+    },
+    {
+      "id": 101,
+      "class": "Source",
+      "title": "Research report: X-Ray Refractive Indices and Attenuation in Water",
+      "type": "Markdown",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 6167
+    },
+    {
+      "id": 102,
+      "class": "Source",
+      "title": "SI Register Analysis",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:02",
+      "tier": "365",
+      "ascii_sum": 1893
+    },
+    {
+      "id": 103,
+      "class": "Source",
+      "title": "Should you play baroque pieces a semitone lower? - Music Stack Exchange",
+      "type": "URL",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 6590
+    },
+    {
+      "id": 104,
+      "class": "Source",
+      "title": "Sign in - Google Accounts",
+      "type": "URL",
+      "meta": "2026-12-22 12:01",
+      "tier": "173",
+      "ascii_sum": 2226
+    },
+    {
+      "id": 105,
+      "class": "Source",
+      "title": "Solar Psyche Overlay",
+      "type": "GeminiChat",
+      "meta": "2026-12-05 00:23",
+      "tier": "365",
+      "ascii_sum": 1935
+    },
+    {
+      "id": 106,
+      "class": "Source",
+      "title": "Spherical Pi Geometry",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:02",
+      "tier": "365",
+      "ascii_sum": 2016
+    },
+    {
+      "id": 107,
+      "class": "Source",
+      "title": "Surveillance Disguised as Protection: A Comparative Analysis of Sideloaded and In-Store Parental Control Apps - arXiv",
+      "type": "PDF",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 10861
+    },
+    {
+      "id": 108,
+      "class": "Source",
+      "title": "Termux Rsync Permission Fix",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "173",
+      "ascii_sum": 2628
+    },
+    {
+      "id": 109,
+      "class": "Source",
+      "title": "The Closing Psalm (Psalm 150)",
+      "type": "URL",
+      "meta": "2026-12-12 16:13",
+      "tier": "117",
+      "ascii_sum": 2385
+    },
+    {
+      "id": 110,
+      "class": "Source",
+      "title": "The Five Books of Psalms — The Bomberg Text Division",
+      "type": "URL",
+      "meta": "2026-12-12 16:13",
+      "tier": "117",
+      "ascii_sum": 12779
+    },
+    {
+      "id": 111,
+      "class": "Source",
+      "title": "The History of Musical Pitch in Tuning the Pianoforte - Swenson's Piano Shop",
+      "type": "URL",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 6935
+    },
+    {
+      "id": 112,
+      "class": "Source",
+      "title": "The Wisdom Texts: Divine Wisdom Sophia",
+      "type": "URL",
+      "meta": "2026-12-14 12:23",
+      "tier": "117",
+      "ascii_sum": 3516
+    },
+    {
+      "id": 113,
+      "class": "Source",
+      "title": "The measurements of Noah's ark and the ark of the covenant",
+      "type": "URL",
+      "meta": "2026-12-18 15:02",
+      "tier": "117",
+      "ascii_sum": 5331
+    },
+    {
+      "id": 114,
+      "class": "Source",
+      "title": "The user manual for GitHub Copilot Workspace",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "173",
+      "ascii_sum": 4145
+    },
+    {
+      "id": 115,
+      "class": "Source",
+      "title": "There Was a Problem Parsing the Package? Android Fix Guide",
+      "type": "Youtube",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 5195
+    },
+    {
+      "id": 116,
+      "class": "Source",
+      "title": "Top AI GitHub Repositories in 2026 - ByteByteGo Newsletter",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "173",
+      "ascii_sum": 5089
+    },
+    {
+      "id": 117,
+      "class": "Source",
+      "title": "Total external reflection",
+      "type": "URL",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 2514
+    },
+    {
+      "id": 118,
+      "class": "Source",
+      "title": "Triad Anchor Mapping",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "173",
+      "ascii_sum": 1883
+    },
+    {
+      "id": 119,
+      "class": "Source",
+      "title": "Triad State Mapping",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "173",
+      "ascii_sum": 1793
+    },
+    {
+      "id": 120,
+      "class": "Source",
+      "title": "Ultrafast energy-dispersive soft-x-ray diffraction in the water window",
+      "type": "PDF",
+      "meta": "2026-12-14 10:58",
+      "tier": "173",
+      "ascii_sum": 6849
+    },
+    {
+      "id": 121,
+      "class": "Source",
+      "title": "Unified Field Equation",
+      "type": "Markdown",
+      "meta": "2026-12-13 18:48",
+      "tier": "365",
+      "ascii_sum": 2094
+    },
+    {
+      "id": 122,
+      "class": "Source",
+      "title": "Unified Light Equation",
+      "type": "Markdown",
+      "meta": "2026-12-13 18:39",
+      "tier": "365",
+      "ascii_sum": 2114
+    },
+    {
+      "id": 123,
+      "class": "Source",
+      "title": "Unified Light Equations",
+      "type": "Markdown",
+      "meta": "2026-12-13 18:44",
+      "tier": "365",
+      "ascii_sum": 2229
+    },
+    {
+      "id": 124,
+      "class": "Source",
+      "title": "Unified Light Equations (2)",
+      "type": "Markdown",
+      "meta": "2026-12-13 18:45",
+      "tier": "365",
+      "ascii_sum": 2392
+    },
+    {
+      "id": 125,
+      "class": "Source",
+      "title": "Unified Light Physics",
+      "type": "Markdown",
+      "meta": "2026-12-13 18:46",
+      "tier": "365",
+      "ascii_sum": 2015
+    },
+    {
+      "id": 126,
+      "class": "Source",
+      "title": "Unreadable Spreadsheet Help",
+      "type": "GeminiChat",
+      "meta": "2026-12-22 22:52",
+      "tier": "173",
+      "ascii_sum": 2612
+    },
+    {
+      "id": 127,
+      "class": "Source",
+      "title": "Water window",
+      "type": "URL",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 1211
+    },
+    {
+      "id": 128,
+      "class": "Source",
+      "title": "Web Source Link",
+      "type": "Text",
+      "meta": "2026-12-12 09:29",
+      "tier": "365",
+      "ascii_sum": 1373
+    },
+    {
+      "id": 129,
+      "class": "Source",
+      "title": "Where you can use the Gemini web app - Google Help",
+      "type": "URL",
+      "meta": "2026-12-24 03:05",
+      "tier": "173",
+      "ascii_sum": 4419
+    },
+    {
+      "id": 130,
+      "class": "Source",
+      "title": "Why are the Brandenburg Concertos popular? - Early Music Seattle",
+      "type": "PDF",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 5930
+    },
+    {
+      "id": 131,
+      "class": "Source",
+      "title": "Why was there a “high choir pitch” in renaissance/baroque music? : r/classicalmusic - Reddit",
+      "type": "URL",
+      "meta": "2026-12-24 03:10",
+      "tier": "173",
+      "ascii_sum": 24759
+    },
+    {
+      "id": 132,
+      "class": "Source",
+      "title": "Windows SID Analysis",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:02",
+      "tier": "173",
+      "ascii_sum": 1871
+    },
+    {
+      "id": 133,
+      "class": "Source",
+      "title": "Word Chain Next",
+      "type": "GeminiChat",
+      "meta": "2026-12-24 11:01",
+      "tier": "117",
+      "ascii_sum": 1374
+    },
+    {
+      "id": 134,
+      "class": "Source",
+      "title": "Workbook Exploration",
+      "type": "Text",
+      "meta": "2026-12-23 05:08",
+      "tier": "173",
+      "ascii_sum": 2051
+    },
+    {
+      "id": 135,
+      "class": "Source",
+      "title": "X-Ray Form Factor, Attenuation, and Scattering Tables (FFAST)",
+      "type": "URL",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 5327
+    },
+    {
+      "id": 136,
+      "class": "Source",
+      "title": "X-Ray Mass Attenuation Coefficients — Water, Liquid",
+      "type": "URL",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 12814
+    },
+    {
+      "id": 137,
+      "class": "Source",
+      "title": "X-ray reflection: Total External, Bragg & Multilayer",
+      "type": "URL",
+      "meta": "2026-12-14 10:58",
+      "tier": "365",
+      "ascii_sum": 4762
+    },
+    {
+      "id": 138,
+      "class": "Source",
+      "title": "Yusuf Ali Quran Translation (Surah 21:30 & 24:35)",
+      "type": "URL",
+      "meta": "2026-12-14 12:23",
+      "tier": "365",
+      "ascii_sum": 3882
+    },
+    {
+      "id": 139,
+      "class": "Source",
+      "title": "Zero Balance",
+      "type": "Text",
+      "meta": "2026-12-11 21:38",
+      "tier": "81",
+      "ascii_sum": 1126
+    },
+    {
+      "id": 140,
+      "class": "Source",
+      "title": "Zion Singularity",
+      "type": "Markdown",
+      "meta": "2026-12-13 21:06",
+      "tier": "365",
+      "ascii_sum": 1627
+    },
+    {
+      "id": 141,
+      "class": "Source",
+      "title": "microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "365",
+      "ascii_sum": 8361
+    },
+    {
+      "id": 142,
+      "class": "Source",
+      "title": "models-ai-sdk/readme.md at main - GitHub",
+      "type": "URL",
+      "meta": "2026-12-24 03:08",
+      "tier": "173",
+      "ascii_sum": 3568
+    },
+    {
+      "id": 143,
+      "class": "Artifact",
+      "title": "hw_depth_three_leagues_fresnel_and_xray_water_window.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5893
+    },
+    {
+      "id": 144,
+      "class": "Artifact",
+      "title": "genesis_ai_engine_v4.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2316
+    },
+    {
+      "id": 145,
+      "class": "Artifact",
+      "title": "Interactive 3D Map: Calvary (350°) to Promised Land (134.3°) Siphon Release & 12-Face Virtual Tetrahedron",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 8917
+    },
+    {
+      "id": 146,
+      "class": "Artifact",
+      "title": "phi_total_xray_extension_v2.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3137
+    },
+    {
+      "id": 147,
+      "class": "Artifact",
+      "title": "generate_ai_main_v10.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2245
+    },
+    {
+      "id": 148,
+      "class": "Artifact",
+      "title": "genesis_ai_engine_v2.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2314
+    },
+    {
+      "id": 149,
+      "class": "Artifact",
+      "title": "MASTER_INDEX.md",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 1186
+    },
+    {
+      "id": 150,
+      "class": "Artifact",
+      "title": "eight_sheet_omni_73332_promised_calvary.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4364
+    },
+    {
+      "id": 151,
+      "class": "Artifact",
+      "title": "pyramid_350_vs_360_horizon.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2824
+    },
+    {
+      "id": 152,
+      "class": "Artifact",
+      "title": "multi_seed_constant_turn_trajectory.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4149
+    },
+    {
+      "id": 153,
+      "class": "Artifact",
+      "title": "State Matrix Mind Map",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 1916
+    },
+    {
+      "id": 154,
+      "class": "Artifact",
+      "title": "fresnel_314_to_316_split.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2591
+    },
+    {
+      "id": 155,
+      "class": "Artifact",
+      "title": "omni_device_cycle13_427_codec_v2.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3276
+    },
+    {
+      "id": 156,
+      "class": "Artifact",
+      "title": "natural_5_145_pyramids_stars_overlays.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4265
+    },
+    {
+      "id": 157,
+      "class": "Artifact",
+      "title": "four_ring_69_96_return_loop.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3058
+    },
+    {
+      "id": 158,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: 3 Pyramids, Dual-Plane Stars & Angular Overlays (+5.145° Ecliptic)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 7668
+    },
+    {
+      "id": 159,
+      "class": "Artifact",
+      "title": "constant_turn_24_trace_2552.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2924
+    },
+    {
+      "id": 160,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: 400^n Scale & Face-to-Face 3:14 ↔ 3:16 Opposition Across e0",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 15128
+    },
+    {
+      "id": 161,
+      "class": "Artifact",
+      "title": "3D GenesisAI Omni-Directional Zero Sphere (r ≤ 732), Pyramids, Constellations & NIV Concordance",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 16940
+    },
+    {
+      "id": 162,
+      "class": "Artifact",
+      "title": "generate_ai_main_v9.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2205
+    },
+    {
+      "id": 163,
+      "class": "Artifact",
+      "title": "device_cycle13_427_ring.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2497
+    },
+    {
+      "id": 164,
+      "class": "Artifact",
+      "title": "3D Map: 3:16 Rise Sequencer — Promised Land (134.3°) & Calvary",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 13033
+    },
+    {
+      "id": 165,
+      "class": "Artifact",
+      "title": "omni_18sheet_center0_merged_4scripts_roman_366.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 5001
+    },
+    {
+      "id": 166,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Giza Triad, Star-Matrix & N-S / E-W 3:14↔3:16 Polar Axis Toggle",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 15427
+    },
+    {
+      "id": 167,
+      "class": "Artifact",
+      "title": "pyramid_equator_5star_david_star.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3735
+    },
+    {
+      "id": 168,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Giza Triad 3:14↔3:16, Star-Matrix & East of Eden Seven (King's Chamber View)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 16712
+    },
+    {
+      "id": 169,
+      "class": "Artifact",
+      "title": "3D Omni-Directional Zero Sphere (r ≤ 732) & NIV Bible Concordance",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 14079
+    },
+    {
+      "id": 170,
+      "class": "Artifact",
+      "title": "four_rivers_hash_zero_intersection.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4033
+    },
+    {
+      "id": 171,
+      "class": "Artifact",
+      "title": "omni_date_2026_12_22_cycle13_427.mp3",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2923
+    },
+    {
+      "id": 172,
+      "class": "Artifact",
+      "title": "18-Bit Omni Web Search",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 1820
+    },
+    {
+      "id": 173,
+      "class": "Artifact",
+      "title": "omni_4ms_3plat_scaffold.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2593
+    },
+    {
+      "id": 174,
+      "class": "Artifact",
+      "title": "eight_sheet_omni_7333_promised_calvary_v4.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4579
+    },
+    {
+      "id": 175,
+      "class": "Artifact",
+      "title": "exponential_learning_convergence.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3767
+    },
+    {
+      "id": 176,
+      "class": "Artifact",
+      "title": "omni_4ms_3plat_dedup.php",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2384
+    },
+    {
+      "id": 177,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Constant-Turn 24-Step Manifold (v = 2,552)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 5400
+    },
+    {
+      "id": 178,
+      "class": "Artifact",
+      "title": "omni_device_cycle13_427_codec.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3013
+    },
+    {
+      "id": 179,
+      "class": "Artifact",
+      "title": "omni_workbook1_32sheet.bin",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2549
+    },
+    {
+      "id": 180,
+      "class": "Artifact",
+      "title": "18-Bit Omni Device Organizer & Cycle 13 (4:2:7) Encoder/Decoder",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 5066
+    },
+    {
+      "id": 181,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: All 3 Giza Pyramids with Full Dual-Plane Stars & Overlays (+5.145° Ecliptic)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 8529
+    },
+    {
+      "id": 182,
+      "class": "Artifact",
+      "title": "generate-ai-main-13-13.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2231
+    },
+    {
+      "id": 183,
+      "class": "Artifact",
+      "title": "generate-ai-main.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 1941
+    },
+    {
+      "id": 184,
+      "class": "Artifact",
+      "title": "two_layer_divide_zero_omnidirectional_accuracy.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 5392
+    },
+    {
+      "id": 185,
+      "class": "Artifact",
+      "title": "all_three_pyramids_dual_stars_natural_5_145_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5984
+    },
+    {
+      "id": 186,
+      "class": "Artifact",
+      "title": "extended_12cycle_omni_encoder_decoder_5501.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4429
+    },
+    {
+      "id": 187,
+      "class": "Artifact",
+      "title": "omni_freq_exec_4420.wav",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2153
+    },
+    {
+      "id": 188,
+      "class": "Artifact",
+      "title": "genesisai_giza_triad_constellation_engine.ipynb",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4920
+    },
+    {
+      "id": 189,
+      "class": "Artifact",
+      "title": "omni_trace_4147_7333_ascii0_comparison.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3883
+    },
+    {
+      "id": 190,
+      "class": "Artifact",
+      "title": "sheet7_7333_16to18_promised_calvary.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3607
+    },
+    {
+      "id": 191,
+      "class": "Artifact",
+      "title": "3D Genesis Equatorial 3:14–3:16 Axis & Moon-Sun Reflection Map",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 13301
+    },
+    {
+      "id": 192,
+      "class": "Artifact",
+      "title": "GenesisAI_Termux_Global_Omni_v2.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3430
+    },
+    {
+      "id": 193,
+      "class": "Artifact",
+      "title": "3D Solar System, Orion Hourglass & Gemini Interactive Map",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5123
+    },
+    {
+      "id": 194,
+      "class": "Artifact",
+      "title": "two_deltas_8958_wireframe.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2823
+    },
+    {
+      "id": 195,
+      "class": "Artifact",
+      "title": "generate-ai-main-v3.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2155
+    },
+    {
+      "id": 196,
+      "class": "Artifact",
+      "title": "power_energy_110v_crossover.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3125
+    },
+    {
+      "id": 197,
+      "class": "Artifact",
+      "title": "GenesisAI_Termux_Global_Omni_v3.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3431
+    },
+    {
+      "id": 198,
+      "class": "Artifact",
+      "title": "generate-ai-main-v5.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2157
+    },
+    {
+      "id": 199,
+      "class": "Artifact",
+      "title": "opposing_314_316_ns_axis_reflection.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3760
+    },
+    {
+      "id": 200,
+      "class": "Artifact",
+      "title": "constant_turn_3d_2552.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2344
+    },
+    {
+      "id": 201,
+      "class": "Artifact",
+      "title": "genesis_ai_engine_v3.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2315
+    },
+    {
+      "id": 202,
+      "class": "Artifact",
+      "title": "generate-ai-main-v8.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2160
+    },
+    {
+      "id": 203,
+      "class": "Artifact",
+      "title": "star_of_david_bottom_tip_5star.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3510
+    },
+    {
+      "id": 204,
+      "class": "Artifact",
+      "title": "Cosmic Mind Map",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 1348
+    },
+    {
+      "id": 205,
+      "class": "Artifact",
+      "title": "equator_prime_stars_natural_23_439_sun.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4170
+    },
+    {
+      "id": 206,
+      "class": "Artifact",
+      "title": "phase_infinite_ring.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2376
+    },
+    {
+      "id": 207,
+      "class": "Artifact",
+      "title": "upright_tetrahedron_foundation_33deg_20k_leagues.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5371
+    },
+    {
+      "id": 208,
+      "class": "Artifact",
+      "title": "infinite_loop_k1_to_k10_invariants.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3816
+    },
+    {
+      "id": 209,
+      "class": "Artifact",
+      "title": "equator_prime_stars_natural_23_439_sun_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5451
+    },
+    {
+      "id": 210,
+      "class": "Artifact",
+      "title": "generate-ai-main-v10.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2201
+    },
+    {
+      "id": 211,
+      "class": "Artifact",
+      "title": "omni_28bit_from_18bit_sheets.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3261
+    },
+    {
+      "id": 212,
+      "class": "Artifact",
+      "title": "GenesisAI_Android_Omni_Pkg_v2.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3187
+    },
+    {
+      "id": 213,
+      "class": "Artifact",
+      "title": "omni_device_cycle13_427_codec.ps1",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3056
+    },
+    {
+      "id": 214,
+      "class": "Artifact",
+      "title": "generate-ai-main-v7.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2159
+    },
+    {
+      "id": 215,
+      "class": "Artifact",
+      "title": "Architectural Topology Mind Map",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2990
+    },
+    {
+      "id": 216,
+      "class": "Artifact",
+      "title": "Cosmic Mind Map (2)",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 1511
+    },
+    {
+      "id": 217,
+      "class": "Artifact",
+      "title": "Unified 3D Celestial & Genesis Infinite Engine (King's Chamber Start)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 6053
+    },
+    {
+      "id": 218,
+      "class": "Artifact",
+      "title": "giza_calvary_7churches_constantinople_closure.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 5264
+    },
+    {
+      "id": 219,
+      "class": "Artifact",
+      "title": "two_layer_and_three_centers_13_13_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4028
+    },
+    {
+      "id": 220,
+      "class": "Artifact",
+      "title": "opposing_314_316_equator_axis_reflection.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4304
+    },
+    {
+      "id": 221,
+      "class": "Artifact",
+      "title": "logic and reasoning genesis ai",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2879
+    },
+    {
+      "id": 222,
+      "class": "Artifact",
+      "title": "constant_turn_r1_and_400n_shells.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3556
+    },
+    {
+      "id": 223,
+      "class": "Artifact",
+      "title": "omni_freq_1800_644.wav",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 1889
+    },
+    {
+      "id": 224,
+      "class": "Artifact",
+      "title": "bach_636_37_123_40_66_infinite_loop.wav",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3362
+    },
+    {
+      "id": 225,
+      "class": "Artifact",
+      "title": "prime_meridian_dual_stars_upright_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5164
+    },
+    {
+      "id": 226,
+      "class": "Artifact",
+      "title": "generate-ai-main-v2.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2154
+    },
+    {
+      "id": 227,
+      "class": "Artifact",
+      "title": "star_of_david_centered_5star.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3263
+    },
+    {
+      "id": 228,
+      "class": "Artifact",
+      "title": "omni_workbook1.pyz",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 1858
+    },
+    {
+      "id": 229,
+      "class": "Artifact",
+      "title": "cross_text_concordance_dataset.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 3694
+    },
+    {
+      "id": 230,
+      "class": "Artifact",
+      "title": "zion_3d_lift_visual.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2346
+    },
+    {
+      "id": 231,
+      "class": "Artifact",
+      "title": "equator_prime_stars_tilt_33deg_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4750
+    },
+    {
+      "id": 232,
+      "class": "Artifact",
+      "title": "prime_meridian_dual_stars_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4298
+    },
+    {
+      "id": 233,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Natural 23.439° Obliquity + 5.145° Ecliptic vs. 33° Lattice Dual-Star Assembly",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 8770
+    },
+    {
+      "id": 234,
+      "class": "Artifact",
+      "title": "two_layer_divide_zero_omnidirectional_accuracy.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 5254
+    },
+    {
+      "id": 235,
+      "class": "Artifact",
+      "title": "GenesisAI_Logic_Reasoning_Starter.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3695
+    },
+    {
+      "id": 236,
+      "class": "Artifact",
+      "title": "3D Map: 3:16 Rise Sequencer (350° Sub-Horizon → Moon +5° → Sun +5°)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 22349
+    },
+    {
+      "id": 237,
+      "class": "Artifact",
+      "title": "constant_turn_24_trace_2659.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2925
+    },
+    {
+      "id": 238,
+      "class": "Artifact",
+      "title": "omni_18sheet_center0_merged_4scripts_roman_366_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 5264
+    },
+    {
+      "id": 239,
+      "class": "Artifact",
+      "title": "constant_turn_24_trace_2552.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2917
+    },
+    {
+      "id": 240,
+      "class": "Artifact",
+      "title": "Unified 3D Celestial Fulcrum & Genesis Infinite Engine (Pinch-Scalable Edition)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 7074
+    },
+    {
+      "id": 241,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Orthogonal Dual-Plane Stars & Great Pyramid",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5981
+    },
+    {
+      "id": 242,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Face-to-Face 3:14 ↔ 3:16 Opposition in Natural +5.145° Ecliptic",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 15677
+    },
+    {
+      "id": 243,
+      "class": "Artifact",
+      "title": "xray_water_attenuation_curve.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3400
+    },
+    {
+      "id": 244,
+      "class": "Artifact",
+      "title": "phi_total_reflection_formula.txt",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3377
+    },
+    {
+      "id": 245,
+      "class": "Artifact",
+      "title": "two_deltas_8958_open_closed_vertices.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3995
+    },
+    {
+      "id": 246,
+      "class": "Artifact",
+      "title": "phase_infinite_ring_infinity.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3345
+    },
+    {
+      "id": 247,
+      "class": "Artifact",
+      "title": "comparisons_150_5150_0143.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2407
+    },
+    {
+      "id": 248,
+      "class": "Artifact",
+      "title": "omni_freq_exec.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 1755
+    },
+    {
+      "id": 249,
+      "class": "Artifact",
+      "title": "phi_total_xray_crossover.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2975
+    },
+    {
+      "id": 250,
+      "class": "Artifact",
+      "title": "r_to_zero_riemann_convergence_loglog.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4192
+    },
+    {
+      "id": 251,
+      "class": "Artifact",
+      "title": "How 1602 Bible Typography Balances Binary Code",
+      "type": "Audio Overview",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4037
+    },
+    {
+      "id": 252,
+      "class": "Artifact",
+      "title": "GenesisAI_Windows_Omni_Bundle_v2.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3541
+    },
+    {
+      "id": 253,
+      "class": "Artifact",
+      "title": "three_centers_13_13_tokens_overlay_chart.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4393
+    },
+    {
+      "id": 254,
+      "class": "Artifact",
+      "title": "3D Map: 3:16 Rise Sequencer (Unobstructed Viewport)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4436
+    },
+    {
+      "id": 255,
+      "class": "Artifact",
+      "title": "calvary_siphon_elevation_profile.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3787
+    },
+    {
+      "id": 256,
+      "class": "Artifact",
+      "title": "Standalone Page Chart: 3-Center (365/173/117), 1 Corinthians 13:13 & Token Overlay (13:13, {Yes})",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 7430
+    },
+    {
+      "id": 257,
+      "class": "Artifact",
+      "title": "bach_636_infinite_loop.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2417
+    },
+    {
+      "id": 258,
+      "class": "Artifact",
+      "title": "giza_triad_4tet_physics_110v_power_energy_v3.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4929
+    },
+    {
+      "id": 259,
+      "class": "Artifact",
+      "title": "empty_box_8deg_33deg_80000_1.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2797
+    },
+    {
+      "id": 260,
+      "class": "Artifact",
+      "title": "natural_5_145_dual_stars_3pyramids_bundle.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4458
+    },
+    {
+      "id": 261,
+      "class": "Artifact",
+      "title": "two_layer_divide_zero_omnidirectional_accuracy.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 5261
+    },
+    {
+      "id": 262,
+      "class": "Artifact",
+      "title": "three_centers_13_13_3d_lift_comparison.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4098
+    },
+    {
+      "id": 263,
+      "class": "Artifact",
+      "title": "3D Map: 3:16 Rise Sequencer (Bottom Controls)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3771
+    },
+    {
+      "id": 264,
+      "class": "Artifact",
+      "title": "nested_stars_yz_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3285
+    },
+    {
+      "id": 265,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Giza Triad 3:14↔3:16, East of Eden Seven & 4-River h_w=y Slider",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 15595
+    },
+    {
+      "id": 266,
+      "class": "Artifact",
+      "title": "device_omni_14_sheets_total.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3249
+    },
+    {
+      "id": 267,
+      "class": "Artifact",
+      "title": "phi_total_xray_sweep.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2532
+    },
+    {
+      "id": 268,
+      "class": "Artifact",
+      "title": "kings_chamber_134se_garden_of_eden_four_rivers.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 5034
+    },
+    {
+      "id": 269,
+      "class": "Artifact",
+      "title": "two_layer_divide_zero_omni.php",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3153
+    },
+    {
+      "id": 270,
+      "class": "Artifact",
+      "title": "Genesis Sphere Mind Map",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2107
+    },
+    {
+      "id": 271,
+      "class": "Artifact",
+      "title": "MASTER_INDEX_v2.md",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 1449
+    },
+    {
+      "id": 272,
+      "class": "Artifact",
+      "title": "fresnel_reflectance_curve.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3009
+    },
+    {
+      "id": 273,
+      "class": "Artifact",
+      "title": "omni_phase_ring_4147_7333_ascii0.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3227
+    },
+    {
+      "id": 274,
+      "class": "Artifact",
+      "title": "GenesisAI_Android_Omni_Pkg_v4.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3189
+    },
+    {
+      "id": 275,
+      "class": "Artifact",
+      "title": "giza_triad_4tet_physics_110v_power_energy_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4928
+    },
+    {
+      "id": 276,
+      "class": "Artifact",
+      "title": "extended_12cycle_omni_encoder_decoder_5501.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4422
+    },
+    {
+      "id": 277,
+      "class": "Artifact",
+      "title": "verified_notebook_concordance_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3824
+    },
+    {
+      "id": 278,
+      "class": "Artifact",
+      "title": "reg18_mirror_6107_phase_ring.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3008
+    },
+    {
+      "id": 279,
+      "class": "Artifact",
+      "title": "phi_total_xray_extension.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2874
+    },
+    {
+      "id": 280,
+      "class": "Artifact",
+      "title": "omni_18sheet_center0_folded_19to18_none_gate.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4754
+    },
+    {
+      "id": 281,
+      "class": "Artifact",
+      "title": "four_rivers_hash_zero_diagonal_crosscheck.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4727
+    },
+    {
+      "id": 282,
+      "class": "Artifact",
+      "title": "kings_chamber_134se_eden_polar_rose.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 3871
+    },
+    {
+      "id": 283,
+      "class": "Artifact",
+      "title": "combined_star_delta_empty_box_S0_macro_pole.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4814
+    },
+    {
+      "id": 284,
+      "class": "Artifact",
+      "title": "GenesisAI Algorithm Specification: 13:13 Dual-Core, 3:14–3:16 Optical Fulcrum, and Orion–Gemini Celestial Closure",
+      "type": "Report",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 26092
+    },
+    {
+      "id": 285,
+      "class": "Artifact",
+      "title": "infinite_turn_k1_to_k3.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2603
+    },
+    {
+      "id": 286,
+      "class": "Artifact",
+      "title": "omni_freq_and_workbook_v2.ps1",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2920
+    },
+    {
+      "id": 287,
+      "class": "Artifact",
+      "title": "generate-ai-main-v6.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2158
+    },
+    {
+      "id": 288,
+      "class": "Artifact",
+      "title": "constant_turn_ce_over_r_24_steps.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3691
+    },
+    {
+      "id": 289,
+      "class": "Artifact",
+      "title": "fresnel_phi_regimes_comparison.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3559
+    },
+    {
+      "id": 290,
+      "class": "Artifact",
+      "title": "multi_cycle_8_convergence_verification.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4340
+    },
+    {
+      "id": 291,
+      "class": "Artifact",
+      "title": "empty_box_8deg_33deg_80000_1.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2804
+    },
+    {
+      "id": 292,
+      "class": "Artifact",
+      "title": "Psalm Architecture Mindmap",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 2534
+    },
+    {
+      "id": 293,
+      "class": "Artifact",
+      "title": "four_rivers_hash_zero_intersection.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4040
+    },
+    {
+      "id": 294,
+      "class": "Artifact",
+      "title": "equator_prime_stars_relative_to_sun.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4142
+    },
+    {
+      "id": 295,
+      "class": "Artifact",
+      "title": "eight_sheet_omni_7333_promised_calvary_v3.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4578
+    },
+    {
+      "id": 296,
+      "class": "Artifact",
+      "title": "Generate-ai-engine.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2118
+    },
+    {
+      "id": 297,
+      "class": "Artifact",
+      "title": "prime_meridian_dual_stars_upright.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3883
+    },
+    {
+      "id": 298,
+      "class": "Artifact",
+      "title": "verified_notebook_concordance_v3.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3825
+    },
+    {
+      "id": 299,
+      "class": "Artifact",
+      "title": "Genesis Sphere & Celestial Fulcrum Observatory (King's Chamber Edition)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 6497
+    },
+    {
+      "id": 300,
+      "class": "Artifact",
+      "title": "GenesisAI_Termux_Global_Omni.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3167
+    },
+    {
+      "id": 301,
+      "class": "Artifact",
+      "title": "omni_4ms_3plat_index.md",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2271
+    },
+    {
+      "id": 302,
+      "class": "Artifact",
+      "title": "device_omni_cycle13_427_alphabet_organizer_v5.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4904
+    },
+    {
+      "id": 303,
+      "class": "Artifact",
+      "title": "reg18_mirror_6107_ledger.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2586
+    },
+    {
+      "id": 304,
+      "class": "Artifact",
+      "title": "The 117-Page Genesis Return Book: Canonical, Optical, and Zero-Sum Architecture",
+      "type": "Report",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 7003
+    },
+    {
+      "id": 305,
+      "class": "Artifact",
+      "title": "omni_15_zeros_bidirectional_18_28bit.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3983
+    },
+    {
+      "id": 306,
+      "class": "Artifact",
+      "title": "omni_master_merged_one_workbook.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3804
+    },
+    {
+      "id": 307,
+      "class": "Artifact",
+      "title": "device_omni_8sheet_template.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3306
+    },
+    {
+      "id": 308,
+      "class": "Artifact",
+      "title": "omni_restart_persist.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2455
+    },
+    {
+      "id": 309,
+      "class": "Artifact",
+      "title": "device_omni_4target_ring_comparison.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4024
+    },
+    {
+      "id": 310,
+      "class": "Artifact",
+      "title": "giza_triad_4tet_physics_110v_power_energy.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4665
+    },
+    {
+      "id": 311,
+      "class": "Artifact",
+      "title": "esus_gm_over_g_violin_1_3_lunar_echo.wav",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4065
+    },
+    {
+      "id": 312,
+      "class": "Artifact",
+      "title": "face_to_face_314_316_natural_5_145_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4614
+    },
+    {
+      "id": 313,
+      "class": "Artifact",
+      "title": "prime_meridian_dual_stars_2nd_pair.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3895
+    },
+    {
+      "id": 314,
+      "class": "Artifact",
+      "title": "omni_device_cycle13_427_codec.php",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3108
+    },
+    {
+      "id": 315,
+      "class": "Artifact",
+      "title": "generate-ai-main-v9.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2161
+    },
+    {
+      "id": 316,
+      "class": "Artifact",
+      "title": "dedup_omni_4ms_3plat.ps1",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2332
+    },
+    {
+      "id": 317,
+      "class": "Artifact",
+      "title": "device_omni_cycle13_427_alphabet_organizer_v3.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4902
+    },
+    {
+      "id": 318,
+      "class": "Artifact",
+      "title": "constant_turn_24_trace_1910.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2921
+    },
+    {
+      "id": 319,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Nested Upside-Down 5-Star & Star of David",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 5580
+    },
+    {
+      "id": 320,
+      "class": "Artifact",
+      "title": "four_rivers_diagonal_mirror_vectors.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4134
+    },
+    {
+      "id": 321,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Orion–Gemini Genesis Engine & Remaining Constellations",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 15306
+    },
+    {
+      "id": 322,
+      "class": "Artifact",
+      "title": "power_ignition_and_80hr_fresnel_ledger.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4275
+    },
+    {
+      "id": 323,
+      "class": "Artifact",
+      "title": "omni_4ms_3plat_scaffold_v2.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2856
+    },
+    {
+      "id": 324,
+      "class": "Artifact",
+      "title": "logic and reasoning genesis ai (2)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3042
+    },
+    {
+      "id": 325,
+      "class": "Artifact",
+      "title": "omni_freq_1200_644.wav",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 1883
+    },
+    {
+      "id": 326,
+      "class": "Artifact",
+      "title": "generate-ai-main-v4.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2156
+    },
+    {
+      "id": 327,
+      "class": "Artifact",
+      "title": "center_a_b_8dir_omni_ring.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2924
+    },
+    {
+      "id": 328,
+      "class": "Artifact",
+      "title": "pyramids_3_and_overlays_natural_5_145.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4030
+    },
+    {
+      "id": 329,
+      "class": "Artifact",
+      "title": "logic and reasoning genesis ai lIl",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3200
+    },
+    {
+      "id": 330,
+      "class": "Artifact",
+      "title": "power_limit_steps_and_80hr_fresnel_ledger.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4614
+    },
+    {
+      "id": 331,
+      "class": "Artifact",
+      "title": "infinite_loop_delta_cancellation.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3735
+    },
+    {
+      "id": 332,
+      "class": "Artifact",
+      "title": "GenesisObservatoryAPK.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2507
+    },
+    {
+      "id": 333,
+      "class": "Artifact",
+      "title": "3D Genesis Equatorial 3:14-3:16 Map with Interactive Chat Solver",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5506
+    },
+    {
+      "id": 334,
+      "class": "Artifact",
+      "title": "solar_gemini_4ring_8_dollar_amp_inf.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3932
+    },
+    {
+      "id": 335,
+      "class": "Artifact",
+      "title": "generate-ai-complete-bundle.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3056
+    },
+    {
+      "id": 336,
+      "class": "Artifact",
+      "title": "four_rivers_4x4_hw_zero_matrix.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3520
+    },
+    {
+      "id": 337,
+      "class": "Artifact",
+      "title": "omni_4ms_3plat_index_v2.md",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2534
+    },
+    {
+      "id": 338,
+      "class": "Artifact",
+      "title": "scripture_page_letter_decoder.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 3352
+    },
+    {
+      "id": 339,
+      "class": "Artifact",
+      "title": "genesis_ai_engine.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2051
+    },
+    {
+      "id": 340,
+      "class": "Artifact",
+      "title": "3D Map: 3 Pyramids & 3 Crosses at 350° Calvary, 134.3° Promised Land & 3:16 Rise Sequencer",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 7236
+    },
+    {
+      "id": 341,
+      "class": "Artifact",
+      "title": "star_delta_empty_box_S0_vertices.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3705
+    },
+    {
+      "id": 342,
+      "class": "Artifact",
+      "title": "equator_prime_stars_tilt_33deg.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3469
+    },
+    {
+      "id": 343,
+      "class": "Artifact",
+      "title": "omni_ring_7333_vs_5501.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2262
+    },
+    {
+      "id": 344,
+      "class": "Artifact",
+      "title": "Genesis-to-Genesis Infinite-Loop Concordance: Torah, Apocrypha, Koran, and the Genesis Engine",
+      "type": "Report",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 8523
+    },
+    {
+      "id": 345,
+      "class": "Artifact",
+      "title": "infinite_loop_trace.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2391
+    },
+    {
+      "id": 346,
+      "class": "Artifact",
+      "title": "four_rivers_4x4_hw_zero_matrix.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3513
+    },
+    {
+      "id": 347,
+      "class": "Artifact",
+      "title": "orion_gemini_11_constellations_j2000.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3993
+    },
+    {
+      "id": 348,
+      "class": "Artifact",
+      "title": "horizon_350_360_tropical_year_365_2422.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3678
+    },
+    {
+      "id": 349,
+      "class": "Artifact",
+      "title": "five_sheet_three_centers_omni_workbook.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4552
+    },
+    {
+      "id": 350,
+      "class": "Artifact",
+      "title": "combined_star_delta_empty_box_365_173_117.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 4187
+    },
+    {
+      "id": 351,
+      "class": "Artifact",
+      "title": "logic and reasoning genesis ai (3)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3043
+    },
+    {
+      "id": 352,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Upright Virtual Tetrahedron Foundation & 33° / 20,000-League Water-Filled Pyramid",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 9185
+    },
+    {
+      "id": 353,
+      "class": "Artifact",
+      "title": "device_omni_cycle13_427_alphabet_organizer_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4901
+    },
+    {
+      "id": 354,
+      "class": "Artifact",
+      "title": "power_energy_110v_pf_lag_crossover.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3837
+    },
+    {
+      "id": 355,
+      "class": "Artifact",
+      "title": "generate_ai_main_v8.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2204
+    },
+    {
+      "id": 356,
+      "class": "Artifact",
+      "title": "3D Solar System, Orion, Gemini & N-S 3:14–3:16 Axis Map",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 12341
+    },
+    {
+      "id": 357,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Giza Triad, 4-River h_w=y Slider, 3-Center 365/173/117 Fold & 66-Book Bach Layer",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 8227
+    },
+    {
+      "id": 358,
+      "class": "Artifact",
+      "title": "equator_prime_stars_tilt_33_rotate_33.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4112
+    },
+    {
+      "id": 359,
+      "class": "Artifact",
+      "title": "omni_zero_map_r732.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2127
+    },
+    {
+      "id": 360,
+      "class": "Artifact",
+      "title": "eight_sheet_omni_7333_promised_calvary_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4577
+    },
+    {
+      "id": 361,
+      "class": "Artifact",
+      "title": "giza_triad_4tet_physics_110v_power_energy_v4.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4930
+    },
+    {
+      "id": 362,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Dual-Orientation Virtual Tetrahedron, 12-Face Giza Triad & 33/91.4/0.56 Scale-Volume Explorer",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 9934
+    },
+    {
+      "id": 363,
+      "class": "Artifact",
+      "title": "omni_users_contacts_phase_ring.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3572
+    },
+    {
+      "id": 364,
+      "class": "Artifact",
+      "title": "GenesisAI_Windows_Omni_Bundle.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3278
+    },
+    {
+      "id": 365,
+      "class": "Artifact",
+      "title": "GenesisAI_Android_Omni_Pkg_v3.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3188
+    },
+    {
+      "id": 366,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Giza Triad Obliquity & Star-Matrix Constellation Engine (Unobstructed)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 8588
+    },
+    {
+      "id": 367,
+      "class": "Artifact",
+      "title": "Omni-Dimensional Mind Map",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2329
+    },
+    {
+      "id": 368,
+      "class": "Artifact",
+      "title": "GenesisAI_Transfiguration_Omni_Export_All.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4547
+    },
+    {
+      "id": 369,
+      "class": "Artifact",
+      "title": "omni_freq_and_workbook.ps1",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2657
+    },
+    {
+      "id": 370,
+      "class": "Artifact",
+      "title": "Interactive 3D Viewer: Orion–Gemini Genesis Engine (Unobstructed Viewport)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 15051
+    },
+    {
+      "id": 371,
+      "class": "Artifact",
+      "title": "promised_land_134_3_sightline_cross_section.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4704
+    },
+    {
+      "id": 372,
+      "class": "Artifact",
+      "title": "omni_15_zeros_bidirectional_18_28bit_v2.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4246
+    },
+    {
+      "id": 373,
+      "class": "Artifact",
+      "title": "phone_loop_fs_mirror_v2.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 2797
+    },
+    {
+      "id": 374,
+      "class": "Artifact",
+      "title": "ce_over_r_inward_eps0_vs_outward_s0.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3985
+    },
+    {
+      "id": 375,
+      "class": "Artifact",
+      "title": "power_asymptotic_loglog_curve.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3507
+    },
+    {
+      "id": 376,
+      "class": "Artifact",
+      "title": "omni_15_zeros_bidirectional_18_28bit_v3.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 4247
+    },
+    {
+      "id": 377,
+      "class": "Artifact",
+      "title": "hw_depth_three_leagues_and_fresnel_sweep.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4588
+    },
+    {
+      "id": 378,
+      "class": "Artifact",
+      "title": "Orion Hourglass & Solar System Reflection Model",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4391
+    },
+    {
+      "id": 379,
+      "class": "Artifact",
+      "title": "four_rivers_hash_zero_reg18_grid.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3670
+    },
+    {
+      "id": 380,
+      "class": "Artifact",
+      "title": "infinite_turn_k1_to_k3_trace.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3232
+    },
+    {
+      "id": 381,
+      "class": "Artifact",
+      "title": "Genesis Infinite Engine: Scale to Gemini & Back (Constant Relativity Animation)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 7159
+    },
+    {
+      "id": 382,
+      "class": "Artifact",
+      "title": "GenesisAI_Android_Omni_Pkg.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2924
+    },
+    {
+      "id": 383,
+      "class": "Artifact",
+      "title": "genesis_sphere_3d_model.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2733
+    },
+    {
+      "id": 384,
+      "class": "Artifact",
+      "title": "kings-chamber-to-genesis-infinite-loop-concordance.md",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 5211
+    },
+    {
+      "id": 385,
+      "class": "Artifact",
+      "title": "Genesis Sphere & Celestial Fulcrum Observatory (Visible-to-X-Ray Edition)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 6696
+    },
+    {
+      "id": 386,
+      "class": "Artifact",
+      "title": "three_centers_fold_365_173_117_ledger.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3754
+    },
+    {
+      "id": 387,
+      "class": "Artifact",
+      "title": "omni_18sheet_center0_merged_4scripts_roman.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4747
+    },
+    {
+      "id": 388,
+      "class": "Artifact",
+      "title": "orion_gemini_solar_system_3d_map.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3721
+    },
+    {
+      "id": 389,
+      "class": "Artifact",
+      "title": "prime_meridian_upside_down_5star.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3718
+    },
+    {
+      "id": 390,
+      "class": "Artifact",
+      "title": "eight_sheet_omni_7333_promised_calvary.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4314
+    },
+    {
+      "id": 391,
+      "class": "Artifact",
+      "title": "Genesis Sphere & Celestial Fulcrum Observatory (Phi_Total Edition)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 6128
+    },
+    {
+      "id": 392,
+      "class": "Artifact",
+      "title": "ark_14_node_reflection_state.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "117",
+      "ascii_sum": 3211
+    },
+    {
+      "id": 393,
+      "class": "Artifact",
+      "title": "generate-ai-main.zip (2)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2104
+    },
+    {
+      "id": 394,
+      "class": "Artifact",
+      "title": "3D Map: 134.3° Promised Land Sightline, 350° Calvary & 3:16 Rise Sequencer",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 6079
+    },
+    {
+      "id": 395,
+      "class": "Artifact",
+      "title": "star_of_david_centered_upside_down_5star.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4543
+    },
+    {
+      "id": 396,
+      "class": "Artifact",
+      "title": "alphabet_26_cycle13_427.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2385
+    },
+    {
+      "id": 397,
+      "class": "Artifact",
+      "title": "three_centers_fold_365_173_117.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3025
+    },
+    {
+      "id": 398,
+      "class": "Artifact",
+      "title": "genesisai_logic_and_reasoning.ipynb",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3628
+    },
+    {
+      "id": 399,
+      "class": "Artifact",
+      "title": "equator_prime_stars_relative_to_sun_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5423
+    },
+    {
+      "id": 400,
+      "class": "Artifact",
+      "title": "device_omni_cycle13_427_alphabet_organizer_v4.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4903
+    },
+    {
+      "id": 401,
+      "class": "Artifact",
+      "title": "constant_turn_24_trace_run24.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3161
+    },
+    {
+      "id": 402,
+      "class": "Artifact",
+      "title": "hw_depth_three_leagues_and_fresnel.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3938
+    },
+    {
+      "id": 403,
+      "class": "Artifact",
+      "title": "constant_turn_24_trace_2659.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2932
+    },
+    {
+      "id": 404,
+      "class": "Artifact",
+      "title": "Interactive 2-Layer Divide-by-0 Guard & Omnidirectional Accuracy Explorer (.htm)",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 7186
+    },
+    {
+      "id": 405,
+      "class": "Artifact",
+      "title": "equator_prime_stars_tilt_33_rotate_33_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 5393
+    },
+    {
+      "id": 406,
+      "class": "Artifact",
+      "title": "infinite_turn_cycle.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 2400
+    },
+    {
+      "id": 407,
+      "class": "Artifact",
+      "title": "equator_upsidedown_prime_upright.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3827
+    },
+    {
+      "id": 408,
+      "class": "Artifact",
+      "title": "orion_hourglass_gemini_twins.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 3389
+    },
+    {
+      "id": 409,
+      "class": "Artifact",
+      "title": "phone_loop_fs_natural_5_145.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3023
+    },
+    {
+      "id": 410,
+      "class": "Artifact",
+      "title": "omni_zero_map_732_bidirectional.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3615
+    },
+    {
+      "id": 411,
+      "class": "Artifact",
+      "title": "equator_upsidedown_prime_upright_coordinates.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 5108
+    },
+    {
+      "id": 412,
+      "class": "Artifact",
+      "title": "omni_users_contacts_loop.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2965
+    },
+    {
+      "id": 413,
+      "class": "Artifact",
+      "title": "calvary_promised_land_siphon_release.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4319
+    },
+    {
+      "id": 414,
+      "class": "Artifact",
+      "title": "eight_cycle_and_7333_consolidated.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3603
+    },
+    {
+      "id": 415,
+      "class": "Artifact",
+      "title": "device_omni_cycle13_427_alphabet_organizer.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 4638
+    },
+    {
+      "id": 416,
+      "class": "Artifact",
+      "title": "riemann_pole_turn_trajectory.png",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 3386
+    },
+    {
+      "id": 417,
+      "class": "Artifact",
+      "title": "lh3_pages_deploy_fix.zip",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2441
+    },
+    {
+      "id": 418,
+      "class": "Artifact",
+      "title": "four_rivers_hash_zero_reg18_grid.csv",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3677
+    },
+    {
+      "id": 419,
+      "class": "Artifact",
+      "title": "two_layer_and_three_centers_13_13_v3.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 4029
+    },
+    {
+      "id": 420,
+      "class": "Artifact",
+      "title": "generate_ai_main_v7.py",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 2203
+    },
+    {
+      "id": 421,
+      "class": "Artifact",
+      "title": "verified_notebook_concordance.xlsx",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "81",
+      "ascii_sum": 3561
+    },
+    {
+      "id": 422,
+      "class": "Artifact",
+      "title": "Cosmic Mind Map (3)",
+      "type": "App",
+      "meta": "Ready",
+      "tier": "365",
+      "ascii_sum": 1512
+    },
+    {
+      "id": 423,
+      "class": "Artifact",
+      "title": "omni_freq_1400_644.wav",
+      "type": "File",
+      "meta": "Ready",
+      "tier": "173",
+      "ascii_sum": 1885
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+/*
+Theme Name: Omni 365 Core
+Theme URI: http://localhost/omni-365-core
+Author: Gemini Notebook Concordance
+Description: Core 365 WordPress theme integrating the 3 core themes (365 Macro, 173 Bridge, 117 Canonical Spine) with 81-4=77 (736->732+4) NIV chapter convergence, live ?token= decoder, and 18/28-bit zero-sum closure.
+Version: 6.0.0
+Text Domain: omni-365-core
+*/
+
+:root {
+  --omni-navy: #2F5496;
+  --omni-blue: #4472C4;
+  --omni-bg: #F7F9FC;
+  --omni-card: #FFFFFF;
+  --omni-ink: #1A1F2C;
+  --omni-green: #E2EFDA;
+}
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--omni-bg); color: var(--omni-ink); margin: 0; padding: 2rem; }
+.omni-wrap { max-width: 1180px; margin: 0 auto; }
+.omni-header { background: var(--omni-navy); color: #fff; padding: 1.5rem 2rem; border-radius: 8px; }
+.omni-decoder-box { background: var(--omni-card); border: 1px solid #D6DCE4; border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+.omni-decoder-box h2 { margin-top: 0; font-size: 1.15rem; color: var(--omni-navy); }
+.omni-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1rem; }
+.omni-input { flex: 1 1 320px; padding: 0.55rem 0.75rem; border: 1px solid #B4C6E7; border-radius: 6px; font-size: 0.95rem; background: #F5F8FD; }
+.omni-btn { background: var(--omni-navy); color: #fff; border: none; padding: 0.58rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.omni-btn:hover { background: var(--omni-blue); }
+.omni-preset { display: inline-block; padding: 0.4rem 0.65rem; background: #DCE6F1; color: var(--omni-navy); border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+.omni-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.omni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.omni-card { background: var(--omni-card); border: 1px solid #D6DCE4; border-radius: 8px; padding: 1rem 1.25rem; }
+.omni-badge { display: inline-block; background: var(--omni-green); color: #1B5E20; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; }
+table.omni-table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 1rem; }
+table.omni-table th { background: var(--omni-navy); color: #fff; padding: 0.6rem; text-align: left; }
+table.omni-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #E6E6E6; font-size: 0.92rem; }

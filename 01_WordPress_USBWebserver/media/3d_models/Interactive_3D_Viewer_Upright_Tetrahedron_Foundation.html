@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="nocturne">
+<title>Great Pyramid of Giza &amp; Upright Virtual Tetrahedron Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<style>
+  :root {
+    color-scheme: dark;
+
+    /* Nocturne Surfaces */
+    --background: #0a101d;
+    --surface-container-low: #0e1626;
+    --surface-container: #111b2e;
+    --surface-container-high: #17243c;
+
+    /* Nocturne Text */
+    --on-surface: #f2ece1;
+    --on-surface-variant: #9ba8bf;
+
+    /* Nocturne Borders */
+    --outline: #384d73;
+    --outline-variant: #21304d;
+
+    /* Nocturne Accents */
+    --primary: #dfaa5b;
+    --on-primary: #0a101d;
+    --primary-container: #2b261c;
+    --on-primary-container: #f5dcb0;
+    --secondary: #687a99;
+    --tertiary: #7cc4e8;
+    --error: #f27474;
+    --on-error: #1a0606;
+
+    /* Data & 3D Scene Palette Tokens */
+    --data-1: #dfaa5b;
+    --data-2: #7cc4e8;
+    --data-3: #52d19c;
+    --data-4: #e07a5f;
+    --data-context: #4a5d80;
+    --water-deep: #0b2d48;
+    --water-glow: #38bdf8;
+    --stone-warm: #c9a265;
+    --stone-shadow: #57452a;
+
+    /* Typography */
+    --font-headline: 'EB Garamond', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-label: 'JetBrains Mono', monospace;
+
+    /* Type Scale (Focused Tool) */
+    --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+    --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+    --label-size: 0.75rem;
+
+    /* Radii & Effects */
+    --rounded: 0.25rem;
+    --rounded-lg: 0.375rem;
+    --rounded-full: 9999px;
+    --hairline: 1px solid var(--outline-variant);
+    --hairline-strong: 1px solid var(--outline);
+    --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+    --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+    --heading-tracking: -0.015em;
+    --label-tracking: 0.06em;
+    --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+    --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+    --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+    --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+    /* Semantic & Focus */
+    --positive: #52d19c;
+    --warning: #dfaa5b;
+    --focus: var(--primary);
+
+    /* Spacing Scale (4pt base) */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+    --dur-long: 420ms;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { position: static !important; }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Observatory Header */
+  .hero-header {
+    background-color: var(--background);
+    background-image: var(--brass-glow);
+    border-bottom: var(--hairline);
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-md);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-headline);
+    font-size: var(--display-size);
+    font-weight: 500;
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.08;
+    color: var(--on-surface);
+  }
+  .title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--primary);
+  }
+  .deck-brass {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-top: var(--space-xs);
+  }
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+  .badge {
+    background: var(--sky-tint);
+    color: var(--tertiary);
+    border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    border-radius: var(--rounded);
+    padding: var(--space-xs) var(--space-sm);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge.brass {
+    background: var(--brass-tint);
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+
+  /* Main Workspace Grid */
+  .page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    max-width: 1440px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .page-grid * { min-width: 0; }
+
+  .primary-stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  .telemetry-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  /* Nocturne Panels */
+  .panel {
+    background: var(--surface-container);
+    border: var(--hairline);
+    box-shadow: var(--panel-highlight);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-lg);
+  }
+  .panel-compact {
+    padding: var(--space-md);
+  }
+  .section-heading {
+    margin: 0 0 var(--space-xs);
+    font-family: var(--font-headline);
+    font-size: var(--headline-size);
+    font-weight: 500;
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.12;
+    color: var(--on-surface);
+  }
+  .coord-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--tertiary);
+    margin: 0;
+  }
+  .sub-copy {
+    margin: var(--space-xs) 0 0;
+    color: var(--on-surface-variant);
+    font-size: var(--body-size);
+    max-width: 65ch;
+  }
+
+  /* 3D Observation Well */
+  .viewer-shell {
+    background: var(--surface-container);
+    border: var(--hairline);
+    box-shadow: var(--panel-highlight);
+    border-radius: var(--rounded-lg);
+    overflow: hidden;
+  }
+  .viewer-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--surface-container-low);
+    border-bottom: var(--hairline);
+  }
+  .preset-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  .observation-well {
+    position: relative;
+    width: 100%;
+    height: clamp(440px, 60vh, 660px);
+    min-height: 440px;
+    background: var(--background);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+  }
+  .observation-well:active {
+    cursor: grabbing;
+  }
+  #webgl-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .labels-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .pin-label {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--rounded);
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--background) 86%, transparent);
+    border: var(--hairline);
+    color: var(--on-surface);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .pin-label:hover {
+    border-color: var(--primary);
+  }
+  .pin-label.dry {
+    border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+    color: var(--on-primary-container);
+  }
+  .pin-label.flooded {
+    border-color: color-mix(in srgb, var(--tertiary) 60%, transparent);
+    color: var(--tertiary);
+  }
+  .pin-label.datum {
+    border-color: color-mix(in srgb, var(--data-3) 60%, transparent);
+    color: var(--data-3);
+  }
+  .pin-label.active-pin {
+    background: var(--surface-container-high);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+  .pin-sub {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--on-surface-variant);
+  }
+
+  .viewer-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--surface-container-low);
+    border-top: var(--hairline);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+  }
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    align-items: center;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch.dry { background: var(--primary); }
+  .swatch.flooded { background: var(--tertiary); }
+  .swatch.datum { background: var(--data-3); }
+  .swatch.variance { background: var(--data-4); }
+
+  /* Buttons */
+  .btn {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border-radius: var(--rounded);
+    padding: 0.45rem 0.7rem;
+    min-height: 36px;
+    cursor: pointer;
+    border: var(--hairline-strong);
+    background: transparent;
+    color: var(--on-surface);
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover {
+    background: var(--surface-container-high);
+    border-color: var(--tertiary);
+  }
+  .btn.active, .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background: var(--on-primary-container);
+    border-color: var(--on-primary-container);
+  }
+  .btn.active-sky {
+    background: var(--sky-tint);
+    color: var(--tertiary);
+    border-color: var(--tertiary);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Summary KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+  .kpi-tile {
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-sm) var(--space-md);
+  }
+  .kpi-label {
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+  .kpi-value {
+    font-family: var(--font-headline);
+    font-size: 1.45rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    color: var(--on-surface);
+    margin-top: var(--space-xs);
+  }
+  .kpi-value.brass { color: var(--primary); }
+  .kpi-value.sky { color: var(--tertiary); }
+  .kpi-value.mint { color: var(--data-3); }
+  .kpi-note {
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--on-surface-variant);
+    margin-top: 2px;
+  }
+
+  /* Controls */
+  .control-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-sm);
+    border-top: var(--hairline);
+    margin-top: var(--space-sm);
+  }
+  .control-block:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: var(--space-xs);
+  }
+  .control-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  label.field-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+  .input-row {
+    display: flex;
+    align-items: end;
+    gap: var(--space-sm);
+  }
+  input[type="range"] {
+    flex: 1 1 auto;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 36px;
+    margin: 0;
+  }
+  input[type="number"] {
+    width: 5.5rem;
+    min-height: 36px;
+    background: var(--background);
+    border: var(--hairline-strong);
+    border-radius: var(--rounded);
+    color: var(--on-surface);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    padding: var(--space-xs) var(--space-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+  .segmented .btn {
+    min-height: 44px;
+    text-align: center;
+  }
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  .toggle-row .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+  .status-msg {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--primary);
+    min-height: 1.2em;
+    margin-top: var(--space-xs);
+  }
+
+  /* Chamber Partition Ledger */
+  .partition-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+  .partition-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--hairline);
+    margin-bottom: var(--space-sm);
+  }
+  .chamber-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .chamber-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    color: var(--on-surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .chamber-btn:hover {
+    background: var(--surface-container-high);
+    border-color: var(--outline);
+  }
+  .chamber-btn.selected {
+    background: var(--surface-container-high);
+    border-color: var(--primary);
+  }
+  .chamber-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+  }
+  .chamber-meta {
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    color: var(--on-surface-variant);
+    display: block;
+  }
+  .state-pill {
+    font-family: var(--font-label);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: var(--rounded);
+    white-space: nowrap;
+  }
+  .state-pill.dry {
+    background: var(--brass-tint);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  .state-pill.flooded {
+    background: var(--sky-tint);
+    color: var(--tertiary);
+    border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+  }
+
+  /* Selected Chamber Detail Strip */
+  .inspector-box {
+    margin-top: var(--space-md);
+    background: var(--background);
+    border: var(--hairline);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--rounded);
+    padding: var(--space-md);
+  }
+  .inspector-box.flooded-box {
+    border-left-color: var(--tertiary);
+  }
+  .inspector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+  .inspector-title {
+    font-family: var(--font-headline);
+    font-size: var(--subhead-size);
+    font-weight: 500;
+    color: var(--on-surface);
+    margin: 0;
+  }
+
+  /* Geodetic & Hydrological Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--space-sm);
+    font-size: 0.85rem;
+  }
+  .data-table th {
+    text-align: left;
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+    padding: var(--space-xs) 0;
+    border-bottom: var(--hairline);
+    font-weight: 500;
+  }
+  .data-table td {
+    padding: var(--space-xs) 0;
+    border-bottom: var(--hairline);
+    color: var(--on-surface);
+  }
+  .data-table td.num, .data-table th.num {
+    text-align: right;
+    font-family: var(--font-label);
+    font-variant-numeric: tabular-nums;
+    color: var(--tertiary);
+  }
+  .data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .source-footer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg) var(--space-xl);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .page-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-grid {
+      padding: var(--space-sm);
+      gap: var(--space-md);
+    }
+    .hero-header {
+      padding: var(--space-md) var(--space-sm);
+    }
+    .partition-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .observation-well {
+      height: 380px;
+      min-height: 380px;
+    }
+    .kpi-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="header-inner">
+    <div>
+      <h1 class="title">Great Pyramid of Giza &amp; Upright <em>Tetrahedron</em> Foundation</h1>
+      <div class="deck-brass">29°58′45″N · 31°08′03″E · Z = 0 Waterline Partition · 20,000 Leagues at 33° Variance</div>
+    </div>
+    <div class="header-badges">
+      <span class="badge brass">Above Land: 0 → +H (+146.6 m)</span>
+      <span class="badge">Foundation: −H → 0 (−146.6 m)</span>
+    </div>
+  </div>
+</header>
+
+<main class="page-grid">
+  <section class="primary-stage" aria-label="Interactive 3D Geodetic Viewer">
+    <div class="viewer-shell">
+      <div class="viewer-toolbar">
+        <div class="preset-group" role="group" aria-label="Camera Presets">
+          <button type="button" class="btn active" id="cam-overview" onclick="setCameraPreset('overview')">Full Assembly</button>
+          <button type="button" class="btn" id="cam-foundation" onclick="setCameraPreset('foundation')">Upright Foundation</button>
+          <button type="button" class="btn" id="cam-dry" onclick="setCameraPreset('dry')">Dry Upper Route</button>
+          <button type="button" class="btn" id="cam-flooded" onclick="setCameraPreset('flooded')">Flooded Subterranean</button>
+          <button type="button" class="btn" id="cam-variance" onclick="setCameraPreset('variance')">33° Variance Edge</button>
+        </div>
+        <div class="preset-group">
+          <button type="button" class="btn active-sky" id="btn-labels" onclick="toggleLabels()">Pins: On</button>
+          <button type="button" class="btn active-sky" id="btn-cutaway" onclick="toggleCutaway()">Cutaway: On</button>
+        </div>
+      </div>
+
+      <div class="observation-well" id="viewport-container">
+        <canvas id="webgl-canvas" aria-label="3D model of the Great Pyramid above land and the upright Virtual Tetrahedron foundation below the z = 0 waterline"></canvas>
+        <div class="labels-overlay" id="labels-layer"></div>
+      </div>
+
+      <div class="viewer-legend">
+        <div class="legend-items">
+          <span class="legend-item"><span class="swatch dry"></span> Dry Upper Chambers (&gt; 0)</span>
+          <span class="legend-item"><span class="swatch datum"></span> z = 0 Waterline / e₀ Apex Support</span>
+          <span class="legend-item"><span class="swatch flooded"></span> Water-Filled Cavities (&lt; 0)</span>
+          <span class="legend-item"><span class="swatch variance"></span> 33° Variance Plane (20k Leagues)</span>
+        </div>
+        <span>Drag to orbit · Scroll to zoom · Shift-drag to pan</span>
+      </div>
+    </div>
+
+    <article class="panel" aria-label="Chamber Partition Ledger">
+      <div class="control-label-row">
+        <div>
+          <p class="coord-label">Internal Architecture Partitioned at z = 0</p>
+          <h2 class="section-heading">Dry Ascent Passages vs. Flooded Subterranean Cavities</h2>
+        </div>
+        <span class="badge" id="selected-elev-badge">King’s Chamber · +43.0 m</span>
+      </div>
+      <p class="sub-copy">
+        The z = 0 waterline divides the monument cleanly: passages ascending to the Queen’s and King’s Chambers remain dry above ground, while the Lower Descending Passage, Subterranean Chamber, and upright Virtual Tetrahedron cavities below z = 0 hold 20,000 leagues of water projected at a 33° variance.
+      </p>
+
+      <div class="partition-columns">
+        <div>
+          <div class="partition-col-head">
+            <span class="coord-label">Above Waterline (Dry · y &gt; 0)</span>
+            <span class="state-pill dry">6 Dry Features</span>
+          </div>
+          <div class="chamber-list" id="dry-chamber-list"></div>
+        </div>
+        <div>
+          <div class="partition-col-head">
+            <span class="coord-label">Below Waterline (Water-Filled · y &lt; 0)</span>
+            <span class="state-pill flooded">3 Flooded Systems</span>
+          </div>
+          <div class="chamber-list" id="flooded-chamber-list"></div>
+        </div>
+      </div>
+
+      <div class="inspector-box" id="chamber-inspector">
+        <div class="inspector-header">
+          <h3 class="inspector-title" id="inspector-name">King’s Chamber (Dry Sanctuary)</h3>
+          <span class="state-pill dry" id="inspector-pill">Dry · Above z = 0</span>
+        </div>
+        <p class="sub-copy" id="inspector-desc">
+          Positioned near +H/3 inside the upper Great Pyramid and reached via the dry North Entrance, Junction, Ascending Passage, and Grand Gallery above the z = 0 waterline.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <aside class="telemetry-rail" aria-label="Configuration Controls and Geodetic Telemetry">
+    <section class="panel panel-compact">
+      <p class="coord-label">Structural &amp; Hydrological Verdict</p>
+      <h2 class="section-heading">Foundation &amp; Waterline Telemetry</h2>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-label">Tetrahedron Orientation</div>
+          <div class="kpi-value brass" id="kpi-orientation">Upright</div>
+          <div class="kpi-note" id="kpi-orient-note">Apex at 0 · Base at −H</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Waterline Variance</div>
+          <div class="kpi-value sky" id="kpi-variance">33.00°</div>
+          <div class="kpi-note" id="kpi-fresnel">R = 2.18% · θₜ = 24.11°</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">20,000 Leagues Depth</div>
+          <div class="kpi-value" id="kpi-depth-span">60,520.3 km</div>
+          <div class="kpi-note" id="kpi-horiz-span">Horiz: 93,193.1 km</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Equal Vertical Span</div>
+          <div class="kpi-value mint">±146.60 m</div>
+          <div class="kpi-note">0 → +H Pyramid | −H → 0 Tet</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-compact">
+      <p class="coord-label">Interactive Configuration</p>
+      <h2 class="section-heading">Foundation &amp; Water Controls</h2>
+
+      <div class="control-block">
+        <label class="field-label">Virtual Tetrahedron Orientation (−H to 0)</label>
+        <div class="segmented">
+          <button type="button" class="btn active" id="btn-upright" onclick="setOrientation('upright')">Upright (Apex Up)</button>
+          <button type="button" class="btn" id="btn-inverted" onclick="setOrientation('inverted')">Prior Inverted</button>
+        </div>
+        <button type="button" class="btn" id="btn-replay-flip" onclick="replayFlip()">Animate Inverted → Upright Flip (180°)</button>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label class="field-label" for="slider-variance">Waterline Variance Angle (θ)</label>
+          <span class="coord-label" id="variance-rad-label">0.57596 rad</span>
+        </div>
+        <div class="input-row">
+          <input type="range" id="slider-variance" min="0" max="45" step="0.05" value="33.00" oninput="syncVarianceFromSlider(this.value)">
+          <input type="number" id="input-variance" min="0" max="45" step="0.05" value="33.00" oninput="syncVarianceFromNumber(this.value)" aria-label="Waterline variance angle in degrees">
+        </div>
+        <div class="toggle-row">
+          <button type="button" class="btn" onclick="setVariancePreset(0)">0° (3:14 Flat)</button>
+          <button type="button" class="btn active-sky" onclick="setVariancePreset(33)">33° (20k Leagues)</button>
+          <button type="button" class="btn" onclick="setVariancePreset(34.055)">34.06° (+1.055°)</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label class="field-label" for="slider-opacity">Limestone Shell Opacity</label>
+          <span class="coord-label" id="opacity-readout">34%</span>
+        </div>
+        <div class="input-row">
+          <input type="range" id="slider-opacity" min="8" max="90" step="1" value="34" oninput="syncOpacityFromSlider(this.value)">
+          <input type="number" id="input-opacity" min="8" max="90" step="1" value="34" oninput="syncOpacityFromNumber(this.value)" aria-label="Limestone shell opacity percentage">
+        </div>
+      </div>
+
+      <div class="control-block">
+        <label class="field-label">Water &amp; Ray Layers</label>
+        <div class="toggle-row">
+          <button type="button" class="btn active-sky" id="btn-water-anim" onclick="toggleWaterFlow()">Water Flow: On</button>
+          <button type="button" class="btn active-sky" id="btn-rays" onclick="toggleOpticalRays()">33° Rays: On</button>
+        </div>
+        <div class="status-msg" id="control-status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel panel-compact">
+      <p class="coord-label">Grounded Geodetic Ledger</p>
+      <h2 class="section-heading">Scale &amp; Optical Ratios</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th class="num">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Great Pyramid Base / Height</td>
+            <td class="num">230.33 m / +146.60 m</td>
+          </tr>
+          <tr>
+            <td>Pyramid Slope &amp; π Ratio (P/2H)</td>
+            <td class="num">51.84° · 3.14229</td>
+          </tr>
+          <tr>
+            <td>Upright Tetrahedron Span</td>
+            <td class="num">−146.60 m → 0.00 m</td>
+          </tr>
+          <tr>
+            <td>4-to-3 Simplex Reduction</td>
+            <td class="num">5V / 8E / 5F → 4V / 6E / 4F</td>
+          </tr>
+          <tr>
+            <td>20,000 Leagues (3 nmi/league)</td>
+            <td class="num">111,120 km (1,000°)</td>
+          </tr>
+          <tr>
+            <td>33° Horizontal (R cos θ)</td>
+            <td class="num" id="tbl-h-span">93,193.1 km</td>
+          </tr>
+          <tr>
+            <td>33° Deep Vertical (R sin θ)</td>
+            <td class="num" id="tbl-v-span">60,520.3 km</td>
+          </tr>
+          <tr>
+            <td>Fresnel Water (n₁=1.0 → n₂=1.333)</td>
+            <td class="num" id="tbl-fresnel">R = 2.18% (θₜ = 24.11°)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </aside>
+</main>
+
+<footer class="source-footer">
+  Sources: 3D Shadow Reflection Model (Great Pyramid 230.33 m × 146.6 m proportions, 51.84° slope, P/2H ≈ π, 4-to-3 tetrahedral simplex) &amp; Genesis Sphere Simulation (z = 0 waterline datum, 20,000 leagues = 111,120 km scale, 33° variance Fresnel optics at n₂ = 1.333).
+</footer>
+
+<api-shim></api-shim>
+
+<script>
+// --- STATE & CONSTANTS ---
+var STATE = {
+  orientation: 'upright', // 'upright' | 'inverted'
+  flipProgress: 1.0,      // 1.0 = upright (apex at 0, base at -H), 0.0 = inverted (base at 0, apex at -H)
+  targetFlip: 1.0,
+  varianceDeg: 33.0,
+  shellOpacity: 0.34,
+  cutaway: true,
+  showLabels: true,
+  waterFlow: true,
+  showRays: true,
+  selectedChamber: 'kings',
+  cameraPreset: 'overview'
+};
+
+var PYR_HALF_BASE = 4.2; // 115.165 m -> total base 230.33 m
+var PYR_HEIGHT = PYR_HALF_BASE * (146.6 / 115.165); // 5.3464 units = 146.6 m
+var METERS_PER_UNIT = 146.6 / PYR_HEIGHT; // ~27.42 m/unit
+var LEAGUES_20K_KM = 111120.0;
+
+var CHAMBERS = [
+  {
+    id: 'entrance',
+    name: `North Entrance`,
+    zone: 'dry',
+    elevLabel: `+17.0 m (Dry)`,
+    desc: `Located on the North face (−Z) roughly 17 m above the z = 0 land datum. Entry into the dry upper circulation route remains well above the waterline.`,
+    pos: new THREE.Vector3(0, 0.62, -3.71),
+    size: [0.36, 0.24, 0.28]
+  },
+  {
+    id: 'junction',
+    name: `Descending–Ascending Junction`,
+    zone: 'dry',
+    elevLabel: `+5.0 m (Dry Pivot)`,
+    desc: `Dry bifurcation point positioned just above the z = 0 waterline: the Ascending Passage climbs cleanly into the upper pyramid while the Descending Passage plunges downward toward the waterline.`,
+    pos: new THREE.Vector3(0, 0.18, -2.15),
+    size: [0.32, 0.26, 0.32]
+  },
+  {
+    id: 'ascending',
+    name: `Ascending Passage`,
+    zone: 'dry',
+    elevLabel: `+5.0 m → +29.6 m (Dry)`,
+    desc: `Rises at ~26.3° from the dry Junction to the base of the Grand Gallery, kept completely clear of subterranean water.`,
+    pos: new THREE.Vector3(0, 0.63, -1.25),
+    size: [0.24, 0.22, 0.24]
+  },
+  {
+    id: 'queens',
+    name: `Queen’s Chamber`,
+    zone: 'dry',
+    elevLabel: `+23.3 m (Dry)`,
+    desc: `Centered directly on the vertical polar axis (x = 0, z = 0) via the dry horizontal passage above the z = 0 waterline.`,
+    pos: new THREE.Vector3(0, 0.85, 0.05),
+    size: [0.58, 0.38, 0.52]
+  },
+  {
+    id: 'gallery',
+    name: `Grand Gallery`,
+    zone: 'dry',
+    elevLabel: `+29.6 m → +43.0 m (Dry)`,
+    desc: `Corbelled dry monumental hall ascending from the Queen’s Chamber level up to the King’s Chamber sanctuary.`,
+    pos: new THREE.Vector3(0, 1.50, 0.40),
+    size: [0.34, 0.48, 0.40]
+  },
+  {
+    id: 'kings',
+    name: `King’s Chamber`,
+    zone: 'dry',
+    elevLabel: `+43.0 m (~+H/3, Dry)`,
+    desc: `Primary dry upper sanctuary at roughly +H/3 inside the Great Pyramid, reached exclusively along dry passages above the z = 0 waterline.`,
+    pos: new THREE.Vector3(0, 1.92, 1.45),
+    size: [0.74, 0.42, 0.48]
+  },
+  {
+    id: 'lower_desc',
+    name: `Lower Descending Passage`,
+    zone: 'flooded',
+    elevLabel: `0.0 m → −39.8 m (Flooded)`,
+    desc: `Below the dry Junction, the Descending Passage crosses the z = 0 waterline at z = −1.78 and fills completely with water descending into the bedrock.`,
+    pos: new THREE.Vector3(0, -0.72, -0.58),
+    size: [0.26, 0.22, 0.26]
+  },
+  {
+    id: 'subterranean',
+    name: `Subterranean Chamber`,
+    zone: 'flooded',
+    elevLabel: `−39.8 m (Flooded Bedrock)`,
+    desc: `Unfinished subterranean bedrock chamber beneath the pyramid base, submerged below z = 0 and linked directly to the water-filled foundation cavities.`,
+    pos: new THREE.Vector3(0, -1.45, 0.60),
+    size: [0.96, 0.44, 0.66]
+  },
+  {
+    id: 'tet_cavities',
+    name: `Virtual Tetrahedron Cavities`,
+    zone: 'flooded',
+    elevLabel: `−14.0 m → −136.0 m (20k Leagues)`,
+    desc: `Three radial water-filled chambers and a central axial reservoir housed inside the upright Virtual Tetrahedron foundation (−H to 0), holding 20,000 leagues of water at a 33° variance.`,
+    pos: new THREE.Vector3(0, -3.25, 0.0),
+    size: [1.1, 0.8, 1.1]
+  }
+];
+
+// --- THREE.JS GLOBALS ---
+var scene, camera, renderer;
+var pyrGroup, tetGroup, waterLineGroup, varianceGroup, dryGroup, floodedGroup;
+var pyrHalfEast, pyrHalfWest, pyrWire, tetMesh, tetWire;
+var waterSurfaceMesh, variancePlaneMesh, varianceLineMesh, refractedLineMesh;
+var waterParticles, waterParticleBase;
+var chamberHighlightMesh;
+var pinElements = {};
+
+// Spherical Orbit Controller State
+var orbitState = {
+  theta: 0.92,
+  phi: 1.24,
+  radius: 17.8,
+  target: new THREE.Vector3(0, 0.0, 0),
+  desiredTheta: 0.92,
+  desiredPhi: 1.24,
+  desiredRadius: 17.8,
+  desiredTarget: new THREE.Vector3(0, 0.0, 0),
+  isDragging: false,
+  isPanning: false,
+  lastX: 0,
+  lastY: 0,
+  pinchDist: 0
+};
+
+// --- PHYSICS / GEODESY MATH ---
+function computeFresnelAtAngle(angleDeg) {
+  var n1 = 1.0;
+  var n2 = 1.333;
+  var ti = (angleDeg * Math.PI) / 180.0;
+  var sinTt = (n1 / n2) * Math.sin(ti);
+  var tt = Math.asin(Math.min(1.0, sinTt));
+  var rs = 0;
+  var rp = 0;
+  if (angleDeg > 0.001) {
+    var denomS = n1 * Math.cos(ti) + n2 * Math.cos(tt);
+    var numS = n1 * Math.cos(ti) - n2 * Math.cos(tt);
+    rs = Math.pow(numS / denomS, 2);
+
+    var denomP = n1 * Math.cos(tt) + n2 * Math.cos(ti);
+    var numP = n1 * Math.cos(tt) - n2 * Math.cos(ti);
+    rp = Math.pow(numP / denomP, 2);
+  } else {
+    var r0 = Math.pow((n1 - n2) / (n1 + n2), 2);
+    rs = r0;
+    rp = r0;
+  }
+  return {
+    R: 0.5 * (rs + rp),
+    Rs: rs,
+    Rp: rp,
+    thetaTDeg: (tt * 180.0) / Math.PI
+  };
+}
+
+// --- CUSTOM PYRAMID & TETRAHEDRON GEOMETRY BUILDERS ---
+function createSquarePyramidHalfGeometry(halfWidth, height, sideSign) {
+  // sideSign = +1 keeps East (+X) half; -1 keeps West (-X) half
+  var w = halfWidth;
+  var h = height;
+  var apex = [0, h, 0];
+  var cNE = [w, 0, -w];
+  var cSE = [w, 0, w];
+  var cSW = [-w, 0, w];
+  var cNW = [-w, 0, -w];
+  var mN = [0, 0, -w];
+  var mS = [0, 0, w];
+
+  var positions = [];
+  function pushTri(a, b, c) {
+    positions.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+  }
+
+  if (sideSign > 0) {
+    // East half (+X)
+    pushTri(apex, cSE, cNE); // East face
+    pushTri(apex, cNE, mN);  // North-East half face
+    pushTri(apex, mS, cSE);  // South-East half face
+    pushTri(mN, cNE, cSE);   // Base tri 1
+    pushTri(mN, cSE, mS);    // Base tri 2
+    pushTri(apex, mN, mS);   // Cut plane face at x=0
+  } else {
+    // West half (-X)
+    pushTri(apex, cNW, cSW); // West face
+    pushTri(apex, mN, cNW);  // North-West half face
+    pushTri(apex, cSW, mS);  // South-West half face
+    pushTri(mN, cSW, cNW);   // Base tri 1
+    pushTri(mN, mS, cSW);    // Base tri 2
+    pushTri(apex, mS, mN);   // Cut plane face at x=0
+  }
+
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createUprightTetrahedronGeometry(radius, height) {
+  // Centered vertically around y = 0 so flipping around y = -H/2 is seamless:
+  // Upright local coordinates: base at y = -height/2, apex at y = +height/2
+  var hy = height / 2;
+  var verts = [];
+  // Align one vertex along +Z (South) or 30 deg offset so cutaway reveals interior cleanly
+  for (var i = 0; i < 3; i++) {
+    var ang = (i * 2 * Math.PI) / 3 + Math.PI / 6;
+    verts.push([Math.cos(ang) * radius, -hy, Math.sin(ang) * radius]);
+  }
+  var apex = [0, hy, 0];
+  var positions = [];
+  function pushTri(a, b, c) {
+    positions.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+  }
+  // 3 lateral faces
+  pushTri(apex, verts[1], verts[0]);
+  pushTri(apex, verts[2], verts[1]);
+  pushTri(apex, verts[0], verts[2]);
+  // Base face
+  pushTri(verts[0], verts[1], verts[2]);
+
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createTubeBetween(p1, p2, radius, colorHex, opacity) {
+  var curve = new THREE.LineCurve3(p1, p2);
+  var geo = new THREE.TubeGeometry(curve, 8, radius, 12, false);
+  var mat = new THREE.MeshStandardMaterial({
+    color: colorHex,
+    emissive: colorHex,
+    emissiveIntensity: 0.45,
+    roughness: 0.35,
+    metalness: 0.15,
+    transparent: true,
+    opacity: opacity
+  });
+  return new THREE.Mesh(geo, mat);
+}
+
+// --- INITIALIZE 3D SCENE ---
+function initThreeScene() {
+  var canvas = document.getElementById('webgl-canvas');
+  var container = document.getElementById('viewport-container');
+  if (!canvas || !container || typeof THREE === 'undefined') {
+    var statusEl = document.getElementById('control-status');
+    if (statusEl) statusEl.textContent = `3D engine could not initialize; tabular metrics remain active.`;
+    return false;
+  }
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0a101d);
+  scene.fog = new THREE.FogExp2(0x0a101d, 0.015);
+
+  var w = container.clientWidth || 800;
+  var h = container.clientHeight || 520;
+  camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 200);
+
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setSize(w, h, false);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  // Lighting
+  scene.add(new THREE.AmbientLight(0x9ba8bf, 0.72));
+  var sunLight = new THREE.DirectionalLight(0xf5dcb0, 1.45);
+  sunLight.position.set(11, 14, 9);
+  scene.add(sunLight);
+
+  var abyssLight = new THREE.PointLight(0x7cc4e8, 2.2, 26);
+  abyssLight.position.set(0, -2.6, 0);
+  scene.add(abyssLight);
+
+  var brassCoreLight = new THREE.PointLight(0xdfaa5b, 1.4, 16);
+  brassCoreLight.position.set(0, 2.2, 0.5);
+  scene.add(brassCoreLight);
+
+  // --- 1. UPPER GREAT PYRAMID (0 to +H) ---
+  pyrGroup = new THREE.Group();
+  scene.add(pyrGroup);
+
+  var eastGeo = createSquarePyramidHalfGeometry(PYR_HALF_BASE, PYR_HEIGHT, +1);
+  var westGeo = createSquarePyramidHalfGeometry(PYR_HALF_BASE, PYR_HEIGHT, -1);
+
+  var pyrMatEast = new THREE.MeshStandardMaterial({
+    color: 0xc9a265,
+    roughness: 0.72,
+    metalness: 0.08,
+    transparent: true,
+    opacity: STATE.shellOpacity,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  var pyrMatWest = pyrMatEast.clone();
+
+  pyrHalfEast = new THREE.Mesh(eastGeo, pyrMatEast);
+  pyrHalfWest = new THREE.Mesh(westGeo, pyrMatWest);
+  pyrGroup.add(pyrHalfEast);
+  pyrGroup.add(pyrHalfWest);
+
+  var fullPyrGeo = new THREE.ConeGeometry(PYR_HALF_BASE * Math.SQRT2, PYR_HEIGHT, 4, 1, false);
+  fullPyrGeo.rotateY(Math.PI / 4);
+  fullPyrGeo.translate(0, PYR_HEIGHT / 2, 0);
+  pyrWire = new THREE.LineSegments(
+    new THREE.EdgesGeometry(fullPyrGeo),
+    new THREE.LineBasicMaterial({ color: 0xdfaa5b, transparent: true, opacity: 0.85 })
+  );
+  pyrGroup.add(pyrWire);
+
+  // --- 2. UPRIGHT VIRTUAL TETRAHEDRON FOUNDATION (-H to 0) ---
+  // Upright: base at -H, apex at 0 supporting the Pyramid base center!
+  tetGroup = new THREE.Group();
+  tetGroup.position.set(0, -PYR_HEIGHT / 2, 0);
+  scene.add(tetGroup);
+
+  var tetRadius = PYR_HALF_BASE * Math.SQRT2;
+  var tetGeo = createUprightTetrahedronGeometry(tetRadius, PYR_HEIGHT);
+  var tetMat = new THREE.MeshStandardMaterial({
+    color: 0x1e4e79,
+    emissive: 0x0b2d48,
+    emissiveIntensity: 0.55,
+    roughness: 0.45,
+    metalness: 0.22,
+    transparent: true,
+    opacity: 0.26,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  tetMesh = new THREE.Mesh(tetGeo, tetMat);
+  tetGroup.add(tetMesh);
+
+  tetWire = new THREE.LineSegments(
+    new THREE.EdgesGeometry(tetGeo),
+    new THREE.LineBasicMaterial({ color: 0x7cc4e8, transparent: true, opacity: 0.9 })
+  );
+  tetGroup.add(tetWire);
+
+  // Structural apex fulcrum pad at local +H/2 (which sits at world y = 0 when upright)
+  var fulcrumRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.18, 0.55, 24),
+    new THREE.MeshBasicMaterial({ color: 0x52d19c, side: THREE.DoubleSide })
+  );
+  fulcrumRing.rotation.x = -Math.PI / 2;
+  fulcrumRing.position.set(0, PYR_HEIGHT / 2 - 0.02, 0);
+  tetGroup.add(fulcrumRing);
+
+  // Subterranean Virtual Tetrahedron Water-Filled Cavities (inside tetGroup so they follow its structural frame)
+  var cavityMat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8,
+    emissive: 0x0ea5e9,
+    emissiveIntensity: 0.65,
+    roughness: 0.2,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.62
+  });
+  var cavityWireMat = new THREE.LineBasicMaterial({ color: 0x7cc4e8, transparent: true, opacity: 0.85 });
+
+  // Central flooded cavity inside the Virtual Tetrahedron
+  var centralTetCavGeo = createUprightTetrahedronGeometry(1.55, 1.85);
+  var centralTetCav = new THREE.Mesh(centralTetCavGeo, cavityMat);
+  centralTetCav.position.set(0, -0.58, 0);
+  tetGroup.add(centralTetCav);
+  tetGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(centralTetCavGeo), cavityWireMat).translateY(-0.58));
+
+  // Three radial flooded foundation cavities aligned to the 3 base corners
+  for (var c = 0; c < 3; c++) {
+    var angC = (c * 2 * Math.PI) / 3 + Math.PI / 6;
+    var lobeGeo = createUprightTetrahedronGeometry(0.95, 1.25);
+    var lobeMesh = new THREE.Mesh(lobeGeo, cavityMat);
+    var lx = Math.cos(angC) * 2.15;
+    var lz = Math.sin(angC) * 2.15;
+    lobeMesh.position.set(lx, -1.65, lz);
+    tetGroup.add(lobeMesh);
+
+    var lobeWire = new THREE.LineSegments(new THREE.EdgesGeometry(lobeGeo), cavityWireMat);
+    lobeWire.position.set(lx, -1.65, lz);
+    tetGroup.add(lobeWire);
+
+    // Water-filled connecting conduit from central cavity to each foundation lobe
+    var conduit = createTubeBetween(
+      new THREE.Vector3(0, -0.95, 0),
+      new THREE.Vector3(lx, -1.65, lz),
+      0.065,
+      0x38bdf8,
+      0.75
+    );
+    tetGroup.add(conduit);
+  }
+
+  // --- 3. DRY UPPER CHAMBERS & PASSAGES (y > 0) ---
+  dryGroup = new THREE.Group();
+  scene.add(dryGroup);
+
+  var pEntrance = new THREE.Vector3(0, 0.62, -3.71);
+  var pJunction = new THREE.Vector3(0, 0.18, -2.15);
+  var pWaterCross = new THREE.Vector3(0, 0.0, -1.78);
+  var pAscTop = new THREE.Vector3(0, 1.08, -0.35);
+  var pQueen = new THREE.Vector3(0, 0.85, 0.05);
+  var pGalleryTop = new THREE.Vector3(0, 1.92, 1.15);
+  var pKing = new THREE.Vector3(0, 1.92, 1.45);
+
+  // Dry passages in warm celestial brass
+  dryGroup.add(createTubeBetween(pEntrance, pJunction, 0.075, 0xdfaa5b, 0.92));
+  dryGroup.add(createTubeBetween(pJunction, pWaterCross, 0.075, 0xdfaa5b, 0.92));
+  dryGroup.add(createTubeBetween(pJunction, pAscTop, 0.075, 0xdfaa5b, 0.95));
+  dryGroup.add(createTubeBetween(pAscTop, new THREE.Vector3(0, 0.85, -0.35), 0.065, 0xdfaa5b, 0.92));
+  dryGroup.add(createTubeBetween(new THREE.Vector3(0, 0.85, -0.35), pQueen, 0.065, 0xdfaa5b, 0.92));
+  dryGroup.add(createTubeBetween(pAscTop, pGalleryTop, 0.125, 0xf5dcb0, 0.95));
+  dryGroup.add(createTubeBetween(pGalleryTop, pKing, 0.075, 0xdfaa5b, 0.95));
+
+  var dryMat = new THREE.MeshStandardMaterial({
+    color: 0xdfaa5b,
+    emissive: 0xdfaa5b,
+    emissiveIntensity: 0.4,
+    roughness: 0.35,
+    metalness: 0.25
+  });
+
+  // Dry chamber boxes
+  var dryIds = ['entrance', 'junction', 'queens', 'kings'];
+  for (var i = 0; i < CHAMBERS.length; i++) {
+    var ch = CHAMBERS[i];
+    if (dryIds.indexOf(ch.id) !== -1) {
+      var box = new THREE.Mesh(
+        new THREE.BoxGeometry(ch.size[0], ch.size[1], ch.size[2]),
+        dryMat
+      );
+      box.position.copy(ch.pos);
+      dryGroup.add(box);
+    }
+  }
+
+  // --- 4. FLOODED SUBTERRANEAN PASSAGES & CHAMBER (y < 0) ---
+  floodedGroup = new THREE.Group();
+  scene.add(floodedGroup);
+
+  var pSub = new THREE.Vector3(0, -1.45, 0.60);
+  var pSubShaftBottom = new THREE.Vector3(0, -3.25, 0.0);
+
+  // Lower Descending Passage below z = 0 (water-filled cyan)
+  floodedGroup.add(createTubeBetween(pWaterCross, pSub, 0.085, 0x38bdf8, 0.92));
+  // Vertical conduit linking Subterranean Chamber to Virtual Tetrahedron axial reservoir
+  floodedGroup.add(createTubeBetween(pSub, pSubShaftBottom, 0.075, 0x38bdf8, 0.85));
+
+  var floodedChamberMat = new THREE.MeshStandardMaterial({
+    color: 0x7cc4e8,
+    emissive: 0x0ea5e9,
+    emissiveIntensity: 0.75,
+    roughness: 0.2,
+    metalness: 0.15,
+    transparent: true,
+    opacity: 0.88
+  });
+  var subChamberMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(0.96, 0.44, 0.66),
+    floodedChamberMat
+  );
+  subChamberMesh.position.copy(pSub);
+  floodedGroup.add(subChamberMesh);
+
+  // --- 5. Z = 0 WATERLINE DATUM PLANE ---
+  waterLineGroup = new THREE.Group();
+  scene.add(waterLineGroup);
+
+  var waterDiskGeo = new THREE.CircleGeometry(9.2, 64);
+  waterDiskGeo.rotateX(-Math.PI / 2);
+  var waterDiskMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0b2d48,
+    emissive: 0x072038,
+    emissiveIntensity: 0.5,
+    roughness: 0.18,
+    metalness: 0.3,
+    transparent: true,
+    opacity: 0.46,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  waterSurfaceMesh = new THREE.Mesh(waterDiskGeo, waterDiskMat);
+  waterLineGroup.add(waterSurfaceMesh);
+
+  // z = 0 Perimeter Ring & Cardinal Axes
+  var ringPts = [];
+  for (var rIdx = 0; rIdx <= 96; rIdx++) {
+    var a = (rIdx / 96) * Math.PI * 2;
+    ringPts.push(new THREE.Vector3(Math.cos(a) * 9.2, 0.01, Math.sin(a) * 9.2));
+  }
+  waterLineGroup.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(ringPts),
+    new THREE.LineBasicMaterial({ color: 0x52d19c, transparent: true, opacity: 0.85 })
+  ));
+
+  // Waterline cross-hair at x=0, z=-1.78 where Descending Passage crosses z=0
+  var crossMark = new THREE.Mesh(
+    new THREE.RingGeometry(0.14, 0.24, 24),
+    new THREE.MeshBasicMaterial({ color: 0x7cc4e8, side: THREE.DoubleSide })
+  );
+  crossMark.rotation.x = -Math.PI / 2;
+  crossMark.position.set(0, 0.02, -1.78);
+  waterLineGroup.add(crossMark);
+
+  // --- 6. 33° VARIANCE WATER PLANE & 20,000-LEAGUE OPTICAL RAYS ---
+  varianceGroup = new THREE.Group();
+  scene.add(varianceGroup);
+
+  var varPlaneGeo = new THREE.PlaneGeometry(17.5, 13.5, 24, 24);
+  varPlaneGeo.rotateX(-Math.PI / 2);
+  var varPlaneMat = new THREE.MeshBasicMaterial({
+    color: 0xe07a5f,
+    transparent: true,
+    opacity: 0.14,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  variancePlaneMesh = new THREE.Mesh(varPlaneGeo, varPlaneMat);
+  varianceGroup.add(variancePlaneMesh);
+
+  var varBorderPts = [
+    new THREE.Vector3(-8.75, 0, -6.75),
+    new THREE.Vector3(8.75, 0, -6.75),
+    new THREE.Vector3(8.75, 0, 6.75),
+    new THREE.Vector3(-8.75, 0, 6.75),
+    new THREE.Vector3(-8.75, 0, -6.75)
+  ];
+  variancePlaneMesh.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(varBorderPts),
+    new THREE.LineBasicMaterial({ color: 0xe07a5f, transparent: true, opacity: 0.72 })
+  ));
+
+  // Optical rays (Incident at variance theta from vertical / variance plane, Refracted at theta_t into water)
+  varianceLineMesh = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+    new THREE.LineBasicMaterial({ color: 0xe07a5f, transparent: true, opacity: 0.92 })
+  );
+  varianceGroup.add(varianceLineMesh);
+
+  refractedLineMesh = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+    new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 })
+  );
+  varianceGroup.add(refractedLineMesh);
+
+  // Subterranean 20,000-league water particles inside the lower hemisphere
+  var pCount = 260;
+  var pGeo = new THREE.BufferGeometry();
+  var pArr = new Float32Array(pCount * 3);
+  waterParticleBase = new Float32Array(pCount * 3);
+  for (var p = 0; p < pCount; p++) {
+    var radP = 0.4 + Math.random() * 4.6;
+    var angP = Math.random() * Math.PI * 2;
+    var depthY = -0.35 - Math.random() * (PYR_HEIGHT - 0.65);
+    // Keep roughly inside the foundation envelope
+    var scaleByDepth = Math.max(0.2, Math.abs(depthY) / PYR_HEIGHT);
+    var rx = Math.cos(angP) * radP * scaleByDepth;
+    var rz = Math.sin(angP) * radP * scaleByDepth;
+    waterParticleBase[p * 3] = rx;
+    waterParticleBase[p * 3 + 1] = depthY;
+    waterParticleBase[p * 3 + 2] = rz;
+    pArr[p * 3] = rx;
+    pArr[p * 3 + 1] = depthY;
+    pArr[p * 3 + 2] = rz;
+  }
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
+  waterParticles = new THREE.Points(
+    pGeo,
+    new THREE.PointsMaterial({
+      color: 0x7cc4e8,
+      size: 0.085,
+      transparent: true,
+      opacity: 0.78
+    })
+  );
+  scene.add(waterParticles);
+
+  // Chamber Selection Highlight Wireframe Box
+  chamberHighlightMesh = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
+    new THREE.LineBasicMaterial({ color: 0xf2ece1 })
+  );
+  scene.add(chamberHighlightMesh);
+
+  buildPinElements();
+  bindViewportInteractions(container);
+  updateSceneParameters();
+  selectChamber(STATE.selectedChamber);
+  return true;
+}
+
+function buildPinElements() {
+  var layer = document.getElementById('labels-layer');
+  if (!layer) return;
+  layer.innerHTML = '';
+  pinElements = {};
+
+  var pinConfigs = [
+    { id: 'kings', title: `King’s Chamber`, sub: `Dry · +43.0 m`, cls: 'dry' },
+    { id: 'queens', title: `Queen’s Chamber`, sub: `Dry · +23.3 m`, cls: 'dry' },
+    { id: 'junction', title: `Junction`, sub: `Dry Pivot · +5.0 m`, cls: 'dry' },
+    { id: 'subterranean', title: `Subterranean Chamber`, sub: `Water-Filled · −39.8 m`, cls: 'flooded' },
+    { id: 'tet_cavities', title: `Tetrahedron Cavities`, sub: `Water-Filled · −H to 0`, cls: 'flooded' }
+  ];
+
+  for (var i = 0; i < pinConfigs.length; i++) {
+    var cfg = pinConfigs[i];
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pin-label ' + cfg.cls;
+    btn.setAttribute('data-chamber-id', cfg.id);
+    btn.innerHTML = cfg.title + `<span class="pin-sub">` + cfg.sub + `</span>`;
+    btn.onclick = (function(cid) {
+      return function() { selectChamber(cid); };
+    })(cfg.id);
+    layer.appendChild(btn);
+    pinElements[cfg.id] = btn;
+  }
+
+  // Static z = 0 fulcrum pin
+  var e0Pin = document.createElement('div');
+  e0Pin.className = 'pin-label datum';
+  e0Pin.innerHTML = `z = 0 Waterline · e₀ Apex<span class="pin-sub">Pyramid Base Meets Foundation</span>`;
+  layer.appendChild(e0Pin);
+  pinElements['datum_e0'] = e0Pin;
+}
+
+function updateSceneParameters() {
+  if (!scene) return;
+
+  // Pyramid cutaway & opacity
+  pyrHalfEast.material.opacity = STATE.shellOpacity;
+  pyrHalfWest.material.opacity = STATE.shellOpacity;
+  pyrHalfWest.visible = !STATE.cutaway;
+
+  // Variance plane & optical rays
+  var varRad = (STATE.varianceDeg * Math.PI) / 180.0;
+  variancePlaneMesh.rotation.z = varRad;
+
+  var opt = computeFresnelAtAngle(STATE.varianceDeg);
+  var ttRad = (opt.thetaTDeg * Math.PI) / 180.0;
+
+  // Incident ray striking z = 0 from above at variance angle from vertical
+  var rayLen = 6.2;
+  var incStart = new THREE.Vector3(-Math.sin(varRad) * rayLen, Math.cos(varRad) * rayLen, 0);
+  var origin = new THREE.Vector3(0, 0, 0);
+  var refEnd = new THREE.Vector3(Math.sin(ttRad) * rayLen, -Math.cos(ttRad) * rayLen, 0);
+
+  varianceLineMesh.geometry.setFromPoints([incStart, origin]);
+  refractedLineMesh.geometry.setFromPoints([origin, refEnd]);
+  varianceGroup.visible = STATE.showRays;
+
+  // Update Telemetry UI
+  var radEl = document.getElementById('variance-rad-label');
+  if (radEl) radEl.textContent = varRad.toFixed(5) + ` rad`;
+
+  var kpiVar = document.getElementById('kpi-variance');
+  if (kpiVar) kpiVar.textContent = STATE.varianceDeg.toFixed(2) + `°`;
+
+  var kpiFresnel = document.getElementById('kpi-fresnel');
+  if (kpiFresnel) {
+    kpiFresnel.textContent = `R = ` + (opt.R * 100).toFixed(2) + `% · θₜ = ` + opt.thetaTDeg.toFixed(2) + `°`;
+  }
+
+  var hSpan = LEAGUES_20K_KM * Math.cos(varRad);
+  var vSpan = LEAGUES_20K_KM * Math.sin(varRad);
+
+  var kpiDepth = document.getElementById('kpi-depth-span');
+  if (kpiDepth) kpiDepth.textContent = vSpan.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ` km`;
+
+  var kpiHoriz = document.getElementById('kpi-horiz-span');
+  if (kpiHoriz) kpiHoriz.textContent = `Horiz: ` + hSpan.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ` km`;
+
+  var tblH = document.getElementById('tbl-h-span');
+  if (tblH) tblH.textContent = hSpan.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ` km`;
+
+  var tblV = document.getElementById('tbl-v-span');
+  if (tblV) tblV.textContent = vSpan.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ` km`;
+
+  var tblF = document.getElementById('tbl-fresnel');
+  if (tblF) tblF.textContent = `R = ` + (opt.R * 100).toFixed(2) + `% (θₜ = ` + opt.thetaTDeg.toFixed(2) + `°)`;
+
+  var opOut = document.getElementById('opacity-readout');
+  if (opOut) opOut.textContent = Math.round(STATE.shellOpacity * 100) + `%`;
+}
+
+// --- ORBIT & INPUT HANDLING ---
+function bindViewportInteractions(container) {
+  container.addEventListener('pointerdown', function(e) {
+    orbitState.isDragging = true;
+    orbitState.isPanning = e.shiftKey || e.button === 2;
+    orbitState.lastX = e.clientX;
+    orbitState.lastY = e.clientY;
+    container.setPointerCapture(e.pointerId);
+  });
+
+  container.addEventListener('pointermove', function(e) {
+    if (!orbitState.isDragging) return;
+    var dx = e.clientX - orbitState.lastX;
+    var dy = e.clientY - orbitState.lastY;
+    orbitState.lastX = e.clientX;
+    orbitState.lastY = e.clientY;
+
+    if (orbitState.isPanning) {
+      var panSpeed = orbitState.desiredRadius * 0.0014;
+      var right = new THREE.Vector3(Math.cos(orbitState.theta), 0, -Math.sin(orbitState.theta));
+      orbitState.desiredTarget.addScaledVector(right, -dx * panSpeed);
+      orbitState.desiredTarget.y += dy * panSpeed;
+    } else {
+      orbitState.desiredTheta -= dx * 0.007;
+      orbitState.desiredPhi = Math.max(0.18, Math.min(Math.PI - 0.18, orbitState.desiredPhi - dy * 0.007));
+    }
+  });
+
+  container.addEventListener('pointerup', function(e) {
+    orbitState.isDragging = false;
+    orbitState.isPanning = false;
+    try { container.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  container.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+  container.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    orbitState.desiredRadius = Math.max(5.5, Math.min(34, orbitState.desiredRadius + e.deltaY * 0.012));
+  }, { passive: false });
+
+  window.addEventListener('resize', handleResize);
+}
+
+function handleResize() {
+  var container = document.getElementById('viewport-container');
+  if (!container || !renderer || !camera) return;
+  var w = container.clientWidth || 800;
+  var h = container.clientHeight || 520;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+
+// --- CHAMBER LIST & SELECTION ---
+function renderChamberLists() {
+  var dryContainer = document.getElementById('dry-chamber-list');
+  var floodedContainer = document.getElementById('flooded-chamber-list');
+  if (!dryContainer || !floodedContainer) return;
+
+  dryContainer.innerHTML = '';
+  floodedContainer.innerHTML = '';
+
+  for (var i = 0; i < CHAMBERS.length; i++) {
+    var ch = CHAMBERS[i];
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chamber-btn' + (ch.id === STATE.selectedChamber ? ' selected' : '');
+    btn.setAttribute('data-chamber-id', ch.id);
+    btn.onclick = (function(cid) {
+      return function() { selectChamber(cid); };
+    })(ch.id);
+
+    var pillClass = ch.zone === 'dry' ? 'dry' : 'flooded';
+    var pillLabel = ch.zone === 'dry' ? 'Dry' : 'Water';
+
+    btn.innerHTML =
+      `<span><span class="chamber-name">` + ch.name + `</span><span class="chamber-meta">` + ch.elevLabel + `</span></span>` +
+      `<span class="state-pill ` + pillClass + `">` + pillLabel + `</span>`;
+
+    if (ch.zone === 'dry') {
+      dryContainer.appendChild(btn);
+    } else {
+      floodedContainer.appendChild(btn);
+    }
+  }
+}
+
+function selectChamber(chamberId) {
+  STATE.selectedChamber = chamberId;
+  var found = null;
+  for (var i = 0; i < CHAMBERS.length; i++) {
+    if (CHAMBERS[i].id === chamberId) {
+      found = CHAMBERS[i];
+      break;
+    }
+  }
+  if (!found) return;
+
+  renderChamberLists();
+
+  var nameEl = document.getElementById('inspector-name');
+  var descEl = document.getElementById('inspector-desc');
+  var pillEl = document.getElementById('inspector-pill');
+  var boxEl = document.getElementById('chamber-inspector');
+  var badgeEl = document.getElementById('selected-elev-badge');
+
+  if (nameEl) nameEl.textContent = found.name;
+  if (descEl) descEl.textContent = found.desc;
+  if (badgeEl) badgeEl.textContent = found.name + ` · ` + found.elevLabel;
+
+  if (pillEl && boxEl) {
+    if (found.zone === 'dry') {
+      pillEl.className = 'state-pill dry';
+      pillEl.textContent = 'Dry · Above z = 0';
+      boxEl.className = 'inspector-box';
+    } else {
+      pillEl.className = 'state-pill flooded';
+      pillEl.textContent = 'Water-Filled · Below z = 0';
+      boxEl.className = 'inspector-box flooded-box';
+    }
+  }
+
+  if (chamberHighlightMesh) {
+    chamberHighlightMesh.position.copy(found.pos);
+    chamberHighlightMesh.scale.set(found.size[0] + 0.16, found.size[1] + 0.16, found.size[2] + 0.16);
+    chamberHighlightMesh.material.color.setHex(found.zone === 'dry' ? 0xf5dcb0 : 0x7cc4e8);
+  }
+
+  for (var key in pinElements) {
+    if (Object.prototype.hasOwnProperty.call(pinElements, key)) {
+      if (key === chamberId) {
+        pinElements[key].classList.add('active-pin');
+      } else {
+        pinElements[key].classList.remove('active-pin');
+      }
+    }
+  }
+
+  saveCurrentState();
+}
+
+// --- INTERACTIVE HANDLERS (HOISTED FUNCTIONS) ---
+function setCameraPreset(preset) {
+  STATE.cameraPreset = preset;
+  var buttons = ['overview', 'foundation', 'dry', 'flooded', 'variance'];
+  for (var i = 0; i < buttons.length; i++) {
+    var el = document.getElementById('cam-' + buttons[i]);
+    if (el) {
+      if (buttons[i] === preset) el.classList.add('active');
+      else el.classList.remove('active');
+    }
+  }
+
+  if (preset === 'overview') {
+    orbitState.desiredTheta = 0.92;
+    orbitState.desiredPhi = 1.24;
+    orbitState.desiredRadius = 17.8;
+    orbitState.desiredTarget.set(0, 0.0, 0);
+  } else if (preset === 'foundation') {
+    orbitState.desiredTheta = 1.15;
+    orbitState.desiredPhi = 1.48;
+    orbitState.desiredRadius = 13.5;
+    orbitState.desiredTarget.set(0, -2.55, 0);
+  } else if (preset === 'dry') {
+    orbitState.desiredTheta = 1.42;
+    orbitState.desiredPhi = 1.32;
+    orbitState.desiredRadius = 8.4;
+    orbitState.desiredTarget.set(0, 1.35, -0.35);
+  } else if (preset === 'flooded') {
+    orbitState.desiredTheta = 1.38;
+    orbitState.desiredPhi = 1.46;
+    orbitState.desiredRadius = 9.2;
+    orbitState.desiredTarget.set(0, -1.85, 0.15);
+  } else if (preset === 'variance') {
+    orbitState.desiredTheta = 0.02;
+    orbitState.desiredPhi = 1.54;
+    orbitState.desiredRadius = 16.5;
+    orbitState.desiredTarget.set(0, -0.5, 0);
+  }
+  saveCurrentState();
+}
+
+function setOrientation(mode) {
+  STATE.orientation = mode;
+  STATE.targetFlip = (mode === 'upright') ? 1.0 : 0.0;
+
+  var btnUp = document.getElementById('btn-upright');
+  var btnInv = document.getElementById('btn-inverted');
+  var kpiOrient = document.getElementById('kpi-orientation');
+  var kpiNote = document.getElementById('kpi-orient-note');
+  var statusEl = document.getElementById('control-status');
+
+  if (btnUp) btnUp.classList.toggle('active', mode === 'upright');
+  if (btnInv) btnInv.classList.toggle('active', mode === 'inverted');
+
+  if (kpiOrient && kpiNote) {
+    if (mode === 'upright') {
+      kpiOrient.textContent = `Upright`;
+      kpiNote.textContent = `Apex at 0 · Base at −H`;
+    } else {
+      kpiOrient.textContent = `Inverted`;
+      kpiNote.textContent = `Base at 0 · Apex at −H`;
+    }
+  }
+  if (statusEl) {
+    statusEl.textContent = mode === 'upright'
+      ? `Virtual Tetrahedron set upright (−H to 0), supporting Great Pyramid at z = 0.`
+      : `Showing prior inverted state (apex down at −H) for comparison.`;
+  }
+  saveCurrentState();
+}
+
+function replayFlip() {
+  STATE.flipProgress = 0.0;
+  setOrientation('upright');
+  var statusEl = document.getElementById('control-status');
+  if (statusEl) {
+    statusEl.textContent = `Animating 180° flip from inverted (−H apex) to upright structural foundation (0 apex).`;
+  }
+}
+
+function syncVarianceFromSlider(val) {
+  var num = Math.max(0, Math.min(45, parseFloat(val) || 0));
+  var inputEl = document.getElementById('input-variance');
+  if (inputEl) inputEl.value = num.toFixed(2);
+  STATE.varianceDeg = num;
+  updateSceneParameters();
+  saveCurrentState();
+}
+
+function syncVarianceFromNumber(val) {
+  var num = parseFloat(val);
+  if (isNaN(num)) return;
+  num = Math.max(0, Math.min(45, num));
+  var sliderEl = document.getElementById('slider-variance');
+  if (sliderEl) sliderEl.value = num;
+  STATE.varianceDeg = num;
+  updateSceneParameters();
+  saveCurrentState();
+}
+
+function setVariancePreset(deg) {
+  STATE.varianceDeg = deg;
+  var sliderEl = document.getElementById('slider-variance');
+  var inputEl = document.getElementById('input-variance');
+  if (sliderEl) sliderEl.value = deg;
+  if (inputEl) inputEl.value = deg.toFixed(2);
+  updateSceneParameters();
+  var statusEl = document.getElementById('control-status');
+  if (statusEl) {
+    statusEl.textContent = `Waterline variance locked to ` + deg.toFixed(2) + `°.`;
+  }
+  saveCurrentState();
+}
+
+function syncOpacityFromSlider(val) {
+  var pct = Math.max(8, Math.min(90, parseInt(val, 10) || 34));
+  var inputEl = document.getElementById('input-opacity');
+  if (inputEl) inputEl.value = pct;
+  STATE.shellOpacity = pct / 100.0;
+  updateSceneParameters();
+  saveCurrentState();
+}
+
+function syncOpacityFromNumber(val) {
+  var pct = parseInt(val, 10);
+  if (isNaN(pct)) return;
+  pct = Math.max(8, Math.min(90, pct));
+  var sliderEl = document.getElementById('slider-opacity');
+  if (sliderEl) sliderEl.value = pct;
+  STATE.shellOpacity = pct / 100.0;
+  updateSceneParameters();
+  saveCurrentState();
+}
+
+function toggleCutaway() {
+  STATE.cutaway = !STATE.cutaway;
+  var btn = document.getElementById('btn-cutaway');
+  if (btn) {
+    btn.textContent = STATE.cutaway ? `Cutaway: On` : `Cutaway: Off`;
+    btn.classList.toggle('active-sky', STATE.cutaway);
+  }
+  updateSceneParameters();
+  saveCurrentState();
+}
+
+function toggleLabels() {
+  STATE.showLabels = !STATE.showLabels;
+  var btn = document.getElementById('btn-labels');
+  var layer = document.getElementById('labels-layer');
+  if (btn) {
+    btn.textContent = STATE.showLabels ? `Pins: On` : `Pins: Off`;
+    btn.classList.toggle('active-sky', STATE.showLabels);
+  }
+  if (layer) layer.style.display = STATE.showLabels ? 'block' : 'none';
+  saveCurrentState();
+}
+
+function toggleWaterFlow() {
+  STATE.waterFlow = !STATE.waterFlow;
+  var btn = document.getElementById('btn-water-anim');
+  if (btn) {
+    btn.textContent = STATE.waterFlow ? `Water Flow: On` : `Water Flow: Off`;
+    btn.classList.toggle('active-sky', STATE.waterFlow);
+  }
+  saveCurrentState();
+}
+
+function toggleOpticalRays() {
+  STATE.showRays = !STATE.showRays;
+  var btn = document.getElementById('btn-rays');
+  if (btn) {
+    btn.textContent = STATE.showRays ? `33° Rays: On` : `33° Rays: Off`;
+    btn.classList.toggle('active-sky', STATE.showRays);
+  }
+  updateSceneParameters();
+  saveCurrentState();
+}
+
+// --- 3D PROJECTED PINS ---
+function projectPins() {
+  if (!STATE.showLabels || !camera || !renderer) return;
+  var container = document.getElementById('viewport-container');
+  if (!container) return;
+  var w = container.clientWidth;
+  var h = container.clientHeight;
+
+  for (var i = 0; i < CHAMBERS.length; i++) {
+    var ch = CHAMBERS[i];
+    var el = pinElements[ch.id];
+    if (!el) continue;
+
+    var pos = ch.pos.clone();
+    if (ch.id === 'tet_cavities') {
+      // Follow upright/inverted pivot nicely
+      var rotAngle = (1.0 - STATE.flipProgress) * Math.PI;
+      pos.y = -PYR_HEIGHT / 2 + Math.cos(rotAngle) * (-0.55);
+    }
+    var proj = pos.project(camera);
+    if (proj.z > 1.0) {
+      el.style.display = 'none';
+    } else {
+      el.style.display = 'block';
+      el.style.left = ((proj.x * 0.5 + 0.5) * w) + 'px';
+      el.style.top = ((-proj.y * 0.5 + 0.5) * h) + 'px';
+    }
+  }
+
+  var e0El = pinElements['datum_e0'];
+  if (e0El) {
+    var e0Proj = new THREE.Vector3(2.9, 0.05, 2.9).project(camera);
+    if (e0Proj.z > 1.0) {
+      e0El.style.display = 'none';
+    } else {
+      e0El.style.display = 'block';
+      e0El.style.left = ((e0Proj.x * 0.5 + 0.5) * w) + 'px';
+      e0El.style.top = ((-e0Proj.y * 0.5 + 0.5) * h) + 'px';
+    }
+  }
+}
+
+// --- ANIMATION LOOP ---
+var animTime = 0;
+var lastTimestamp = 0;
+var rafId = null;
+
+function animateScene(ts) {
+  rafId = requestAnimationFrame(animateScene);
+  if (!renderer || !scene || !camera) return;
+
+  var dt = lastTimestamp ? Math.min(0.05, (ts - lastTimestamp) / 1000) : 0.016;
+  lastTimestamp = ts;
+
+  // Smooth camera damping
+  orbitState.theta += (orbitState.desiredTheta - orbitState.theta) * 0.12;
+  orbitState.phi += (orbitState.desiredPhi - orbitState.phi) * 0.12;
+  orbitState.radius += (orbitState.desiredRadius - orbitState.radius) * 0.12;
+  orbitState.target.lerp(orbitState.desiredTarget, 0.12);
+
+  camera.position.x = orbitState.target.x + orbitState.radius * Math.sin(orbitState.phi) * Math.sin(orbitState.theta);
+  camera.position.y = orbitState.target.y + orbitState.radius * Math.cos(orbitState.phi);
+  camera.position.z = orbitState.target.z + orbitState.radius * Math.sin(orbitState.phi) * Math.cos(orbitState.theta);
+  camera.lookAt(orbitState.target);
+
+  // Smooth 180-degree Tetrahedron flip interpolation
+  if (Math.abs(STATE.targetFlip - STATE.flipProgress) > 0.001) {
+    STATE.flipProgress += (STATE.targetFlip - STATE.flipProgress) * 0.1;
+  } else {
+    STATE.flipProgress = STATE.targetFlip;
+  }
+  if (tetGroup) {
+    tetGroup.rotation.z = (1.0 - STATE.flipProgress) * Math.PI;
+  }
+
+  // Water flow animation
+  if (STATE.waterFlow) {
+    animTime += dt;
+    if (waterParticles && waterParticleBase) {
+      var arr = waterParticles.geometry.attributes.position.array;
+      var varRad = (STATE.varianceDeg * Math.PI) / 180.0;
+      var count = arr.length / 3;
+      for (var p = 0; p < count; p++) {
+        var bx = waterParticleBase[p * 3];
+        var by = waterParticleBase[p * 3 + 1];
+        var bz = waterParticleBase[p * 3 + 2];
+        var drift = Math.sin(animTime * 1.1 + p * 0.37) * 0.12;
+        arr[p * 3] = bx + drift * Math.cos(varRad);
+        arr[p * 3 + 1] = by - drift * Math.sin(varRad) * 0.5;
+        arr[p * 3 + 2] = bz + Math.cos(animTime * 0.9 + p * 0.21) * 0.08;
+      }
+      waterParticles.geometry.attributes.position.needsUpdate = true;
+    }
+    if (waterSurfaceMesh) {
+      waterSurfaceMesh.position.y = Math.sin(animTime * 1.4) * 0.015;
+    }
+  }
+
+  projectPins();
+  renderer.render(scene, camera);
+}
+
+// --- STATE PERSISTENCE VIA SHIM API ---
+async function loadSavedState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+  try {
+    var saved = await window.notebookAppApi.getAppState();
+    if (!saved) return;
+    if (saved.orientation === 'upright' || saved.orientation === 'inverted') {
+      STATE.orientation = saved.orientation;
+      STATE.targetFlip = (saved.orientation === 'upright') ? 1.0 : 0.0;
+      STATE.flipProgress = STATE.targetFlip;
+      setOrientation(saved.orientation);
+    }
+    if (typeof saved.varianceDeg === 'number') {
+      setVariancePreset(Math.max(0, Math.min(45, saved.varianceDeg)));
+    }
+    if (typeof saved.shellOpacity === 'number') {
+      syncOpacityFromSlider(Math.round(saved.shellOpacity * 100));
+    }
+    if (typeof saved.cutaway === 'boolean' && saved.cutaway !== STATE.cutaway) {
+      toggleCutaway();
+    }
+    if (typeof saved.showLabels === 'boolean' && saved.showLabels !== STATE.showLabels) {
+      toggleLabels();
+    }
+    if (typeof saved.waterFlow === 'boolean' && saved.waterFlow !== STATE.waterFlow) {
+      toggleWaterFlow();
+    }
+    if (typeof saved.showRays === 'boolean' && saved.showRays !== STATE.showRays) {
+      toggleOpticalRays();
+    }
+    if (typeof saved.selectedChamber === 'string') {
+      selectChamber(saved.selectedChamber);
+    }
+    if (typeof saved.cameraPreset === 'string') {
+      setCameraPreset(saved.cameraPreset);
+    }
+  } catch (err) {
+    // Graceful no-op if unavailable
+  }
+}
+
+async function saveCurrentState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+  try {
+    await window.notebookAppApi.setAppState({
+      orientation: STATE.orientation,
+      varianceDeg: STATE.varianceDeg,
+      shellOpacity: STATE.shellOpacity,
+      cutaway: STATE.cutaway,
+      showLabels: STATE.showLabels,
+      waterFlow: STATE.waterFlow,
+      showRays: STATE.showRays,
+      selectedChamber: STATE.selectedChamber,
+      cameraPreset: STATE.cameraPreset
+    });
+  } catch (err) {
+    // Graceful no-op
+  }
+}
+
+// --- BOOTSTRAP ---
+async function bootApp() {
+  renderChamberLists();
+  initThreeScene();
+  await loadSavedState();
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(animateScene);
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', bootApp);
+</script>
+</body>
+</html>
